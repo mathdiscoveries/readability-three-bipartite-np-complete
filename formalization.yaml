@@ -18,12 +18,12 @@ sources:
   - title: "NP-completeness of recognizing bipartite graphs of overlap readability at most 3"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/readability-three-bipartite-np-complete"
+    id: "https://doi.org/10.5281/zenodo.24751116"
     type: paper
-    location: "https://mathdiscoveries.org/results/readability-three-bipartite-np-complete"
+    location: "https://doi.org/10.5281/zenodo.24751116"
     relationship: formalizes
     author_endorsement: participated
-    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/readability-three-bipartite-np-complete."
 
 related_formalizations: []
 
