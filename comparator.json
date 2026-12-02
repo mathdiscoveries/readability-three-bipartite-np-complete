@@ -1,0 +1,30 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ReadabilityThreeBipartiteNpComplete.padding",
+    "ReadabilityThreeBipartiteNpComplete.readLe_three_iff_certificate",
+    "ReadabilityThreeBipartiteNpComplete.thm1_nec",
+    "ReadabilityThreeBipartiteNpComplete.thm1_suf",
+    "ReadabilityThreeBipartiteNpComplete.reduction",
+    "ReadabilityThreeBipartiteNpComplete.gap_one_sided",
+    "ReadabilityThreeBipartiteNpComplete.gap_two_sided",
+    "ReadabilityThreeBipartiteNpComplete.automaton_exact",
+    "ReadabilityThreeBipartiteNpComplete.states_G53",
+    "ReadabilityThreeBipartiteNpComplete.rootState_attached",
+    "ReadabilityThreeBipartiteNpComplete.mode_dichotomy",
+    "ReadabilityThreeBipartiteNpComplete.inverter",
+    "ReadabilityThreeBipartiteNpComplete.fanout_one",
+    "ReadabilityThreeBipartiteNpComplete.fanout_zero",
+    "ReadabilityThreeBipartiteNpComplete.clause_sound",
+    "ReadabilityThreeBipartiteNpComplete.lower2_D",
+    "ReadabilityThreeBipartiteNpComplete.t61_read_ge_four",
+    "ReadabilityThreeBipartiteNpComplete.t32_read_ge_four"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

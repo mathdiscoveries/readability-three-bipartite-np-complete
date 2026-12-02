@@ -1,0 +1,1078 @@
+'ReadabilityThreeBipartiteNpComplete.CFH.IsCopy.adj' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.IsCopy.big_iff' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.IsCopy.ex_iff' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.IsCopy.inj' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.IsCopy.iso_iff' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.IsCopy.leaf_iff' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.IsCopy.noP4_iff' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.IsCopy.rng' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.NbrKind.many.sizeOf_spec' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.NbrKind.one.inj' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.NbrKind.one.injEq' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.CFH.NbrKind.one.sizeOf_spec' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.NbrKind.zero.sizeOf_spec' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.RS_copy' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.CFH.RS_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.RS_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.RS_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.RS_unique' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.CFH.Split.RS_merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.Split.T1_merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.Split.T1_of_isoA' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.CFH.Split.T2_merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.Split.T2_of_isoA' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.CFH.Split.T3_merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.Split.T3_of_isoA' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.CFH.Split.adjA' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.Split.adj_r' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.Split.adj_r_of_isoA' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.CFH.Split.bigA' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.Split.big_r' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.Split.big_r_of_isoA' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.CFH.Split.centreA_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.Split.edge' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.Split.good_merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.Split.inter' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.Split.isoA' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.Split.iso_r_of_isoA' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.CFH.Split.leafA' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.Split.leaf_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.Split.leaf_r_of_isoA' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.CFH.Split.memA' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.Split.memB' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.Split.merge_of_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.Split.nbrA' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.Split.noP4_merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.Split.noP4_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.Split.swap' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.T1_copy' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.CFH.T1_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.T1_unique' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.T1_zero_iff' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.T2_copy' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.CFH.T2_eq_L2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.T2_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.T2_unique' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.T2_zero_iff' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.T32_twinFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.T3_cond4' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.T3_copy' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.CFH.T3_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.T3_match' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.T3_unique' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.T3_zero_iff' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.T61_twinFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.adj_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.adj_of_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.adj_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.adj_or_col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.big_of_restr' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.big_of_two_le_encard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.big_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.bool_ne' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.CFH.bool_three' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.CFH.bwd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.c4Free_of_noC4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.centre_T1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.centre_T2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.centre_of_big' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.centre_of_iso' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.centre_of_leaf' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.col_of_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.colf_comm' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.CFH.colourClass_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.copy_colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.ctr_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.ctr_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.ctr_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.e1_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.e2_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.e3_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.edge_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.edge_iso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.edges_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.eight_le_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.eq_of_overlaps_start' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.ex_ex' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.exists3' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.CFH.exists_adj_of_not_iso' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.exists_starAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.fanout_one_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.filterMap_nodup_inj' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.fin3_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.fwd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.g53_ext' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.gap_one_sided_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.gap_two_sided_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.good_copy' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.CFH.good_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.good_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.good_restr' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.CFH.graph_adj' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.gsh_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.gsh_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.hasS1_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.hasS2_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.hasS3_iff' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.ia_injective' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.ia_zero' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.ib_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.ib_zero' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.isBip_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.isStarForest_of_noP4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.iso_big_false' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.iso_ex_false' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.iso_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.iso_restr' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.key1_of_key2' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.CFH.key_iff' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.CFH.leaf_big_false' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.leaf_new' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.leaf_no_adj' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.leaf_of_big' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.leaf_of_not_big' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.leaf_old' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.len_le_two_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.liftStates_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.liftStates_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.lift_adj_sc' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.lift_adj_zero' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.lift_build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.lift_mem' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.lift_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.m1_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.m1_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.m2_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.m2_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.m2_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.m3_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.m3_some' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.mem_nbrs' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.mem_range_ia' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.mem_range_ib' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.mem_range_sc' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.mem_sym1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.mergeState_of' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.CFH.mergeState_some' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.CFH.merge_adj_ia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.merge_adj_ib' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.merge_build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.merge_mem' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.merge_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.modeOne_centre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.modeOne_no_other_e1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.modeOne_not_iso0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.modeZero_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.nb3_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.nb_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.nbrKind_many' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.nbrKind_one' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.nbr_empty_iff' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.nbr_eq' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.nbr_single_iff' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.ne_of_sides' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.CFH.necCol_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.necCol_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.noC4_rtree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.noP4' depends on axioms: [Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.noP4_of_key' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.noP4_restr' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.no_three_blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.no_two_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.notMem_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.not_big_of_leaf' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.not_c4Free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.not_centre_T1' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.not_centre_T2' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.not_centre_of_big' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.not_iso_of_adj' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.not_readLe_three_of_empty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.not_readLe_two_of_star3' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.not_readLe_two_of_star3_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.overlaps3' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.overlaps_nil_left' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.CFH.overlaps_of_end_start' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.CFH.overlaps_pair_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.overlaps_reverse' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.CFH.overlaps_single_left' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.CFH.path_rho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.path_tau' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.reach_starAt' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.CFH.readLe_flip' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.CFH.restr_adj' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.CFH.restr_colour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.rho_else' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.rho_eq_sig_of_adj3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.rho_of' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.rs_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.sat_iff_readability_of' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.sc_injective' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.sc_ne_zero' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.side_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.sig_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.sig_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.sig_fst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.sig_of_E1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.sig_of_big' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.sig_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.spec_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.split_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.split_merge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.starAt_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.star_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.sym1_cases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.sym1_eq_of_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.sym1_eq_of_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.tD_twinFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.tau_else' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.tau_eq_of_adj3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.tau_eq_of_adj3_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.tau_eq_sig_of_adj2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.tau_of_E2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.tau_of_E3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.tau_of_E3'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.twinFree_flip' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.CFH.twinFree_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.two_le_encard_of_big' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.two_le_iff_big' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.val_ia' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.val_ib' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.val_sc' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.CFH.valid_of_good' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.GG_not_readLe_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.GPhi_bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.GPhi_bipartite_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.GPhi_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.GPhi_connected_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.GPhi_not_readLe_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.GPhi_not_readLe_two_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.GPhi_sat_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.GPhi_sat_iff_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.GPhi_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.GPhi_size_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.GPhi_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.GPhi_structure_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.IsAttached.adj_iff' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.IsAttached.closed' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.IsAttached.injective' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.RTree.brecOn.eq' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.RTree.edges.eq_def' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.RTree.leaf.sizeOf_spec' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.RTree.lift.inj' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.RTree.lift.injEq' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.RTree.lift.sizeOf_spec' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.RTree.merge.inj' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.RTree.merge.injEq' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.RTree.merge.sizeOf_spec' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.RTree.states.eq_def' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.AE_ne' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.AE_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.AE_valid_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.G53_edges' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.G53_n' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.GG_bipartite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.GG_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.GG_egirth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.GG_goodPartition_of_sat' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.GG_maxDegreeLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.GG_sat_of_goodPartition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.GG_twinFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.GPhi_egirth_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.GPhi_eq_GG' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.HP_eq' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.LP_eq' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.LT_ge' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.NA.tr.inj' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.NA.tr.injEq' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.NA.tr.sizeOf_spec' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.NA.wh.inj' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.NA.wh.injEq' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.NA.wh.sizeOf_spec' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.PL_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.PL_port' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.PL_port_eq' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.TO_end' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.TO_le' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.TO_true_le' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.TS_eq' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.VA.f.inj' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.VA.f.injEq' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.VA.f.sizeOf_spec' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.VA.f0.inj' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.VA.f0.injEq' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.VA.f0.sizeOf_spec' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.VA.nd.inj' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.VA.nd.injEq' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.VA.nd.sizeOf_spec' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.VA.port.inj' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.VA.port.injEq' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.VA.port.sizeOf_spec' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.VA.q.inj' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.VA.q.injEq' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.VA.q.sizeOf_spec' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.VA.ta.inj' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.VA.ta.injEq' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.VA.ta.sizeOf_spec' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.VA.tb.inj' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.VA.tb.injEq' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.VA.tb.sizeOf_spec' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.VA.u.inj' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.VA.u.injEq' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.VA.u.sizeOf_spec' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.VA.z.inj' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.VA.z.injEq' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.VA.z.sizeOf_spec' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.VS_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.adj_of_AE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.anchor_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.anchor_adj_cl_var' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.anchor_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.bfind.eq_def' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.bfind_pre' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.bfind_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.bnot_false_of' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.bnot_true_of' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.c4Free_of_egirth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.card_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.cc_vars' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.clE_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.clEdgeCol_one_uniq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.clEdgeCol_two_uniq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.clEdgeCol_zero_iff' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.clLitTrue_of_PL' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.colAdj_e1_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.colAdj_e1_leaf_dir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.colAdj_e2_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.colAdj_e2_dichotomy_dir' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.colAdj_e2_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.colAdj_e3_props' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.colAdj_e3_props_dir' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.colAdj_modeOne_root_e3' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.colAdj_modeOne_root_no_e2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.colAdj_modeZero_root_e1' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.colAdj_modeZero_root_e2_uniq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.colAdj_modeZero_root_e3_uniq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.colAdj_nd_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.colAdj_symm' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.colourClass_gcol_adj' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.connectify_eq' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.count_le_maxOcc' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.cycle_meets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.dec_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.dec_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.dec_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.dec_var' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.dec_vfin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.encard_le_four_of_list' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.eq_of_label_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.exists_starAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.fanL.eq_def' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.foldl_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.foldl_edges' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.foldl_unit' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.foldl_wloop' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.foldr_max_le' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.fsz.eq_def' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.fsz_add' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.g53Col_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.g53Col_e1_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.g53Col_e1_modeOne_ne_zero' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.g53Col_e2_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.g53Col_e2_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.g53Col_e3_cond4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.g53Col_e3_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.g53Col_e3_modeZero_ne_zero' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.g53Col_zero_e1_modeOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.g53Col_zero_e2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.g53Col_zero_e3_modeZero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.g53E_parent' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.g53E_valid' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.g53E_zero_left' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.g53E_zero_right' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.g53Emb_attached' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.g53Emb_le' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.g53Emb_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.g53Nb_leaf_parent_ne_zero' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.g53Nb_length_le' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.g53Nb_length_pos' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.g53Nb_nodup' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.g53Nb_unique_leaf' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.g53Par_edges' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.g53Par_zero' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.g53Parent_spec' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.gadgetCode_bwd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.gadgetCode_eq' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.gadgetCode_fwd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.gadgetCode_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.getElem_connectify_left' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.getElem_connectify_right' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.getElem_leavesOf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.gg_adj_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.gg_adj_vfin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.incidence_adj' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.ind_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.isBip_flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.isFanout_tr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.isG53Node_of_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.isG53Node_symm' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.isStarForest_of_noP4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.jo.eq_def' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.jo_add_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.jo_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.ldecA_step' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.le_foldr_max' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.leavesOf.eq_def' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.length_connectify' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.length_flatMap_lits' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.length_leavesOf' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.length_leavesOf'' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.length_portsOf' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.length_portsOf_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.length_vars_le' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.length_vsz' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.litAt_cons_succ' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.litAt_cons_zero' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.llPre_le' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.llRun_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.llStep_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.llsz_tail' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.llsz_wire' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.lsz_pre' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.lsz_sum' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.lt_pow_split' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.mapS.eq_def' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.mapS_clStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.maxOcc_le' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.maxOcc_le_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.mem_fanL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.mem_flatMap_lits' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.mem_g53ColNb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.mem_g53Nb' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.mem_gadgetCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.mem_junL' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.mem_nodeL' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.mem_occL' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.mem_of_fan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.mem_of_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.mem_of_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.mem_of_varE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.mem_of_wire' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.mem_portsOf' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.mem_range_g53Emb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.mem_vars' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.mem_vars_connectify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.mem_vars_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.mem_wireL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.mem_wloopL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.modeOne_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.nb_list_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.ndAt_top' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.neighborSet_f' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.neighborSet_f0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.neighborSet_pair_vfin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.neighborSet_port' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.neighborSet_q' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.neighborSet_triple_vfin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.neighborSet_u0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.neighborSet_uS' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.neighborSet_z' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.noP4_of_edge_leaf' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.no_square' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.nodeModeOne_hub_opp' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.nodeModeOne_tr_indep' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.nodeModeOne_wh_last' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.nodeModeOne_wh_succ' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.nodeModeOne_wh_zero' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.node_tr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.node_wh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.node_wh_last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.node_wh_mid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.not_readLe_two_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.not_readLe_two_of_hub' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.np_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.npos_child' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.npos_tr' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.nvalid_tr' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.nvalid_wh' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.occL.eq_def' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.occL_fst' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.occL_pairwise' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.occL_snd_gt' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.one_le_depth' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.overlaps_head_of_len_le_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.overlaps_of_last_head' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.overlaps_pair_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.overlaps_reverse' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.overlaps_single_left' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.port_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.port_unique' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.portsOf_nodup' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.pos_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.pos_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.pos_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.pot_AE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.pot_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.pot_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.pow_depth_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.pow_succ_two' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.prv_ne' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.prv_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.reach_anchor_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.reach_hub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.reach_node_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.reach_starAt' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.reach_tree_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.reach_wire_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.readLe_flip' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.rk1_AE_gt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.rk1_AE_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.rk1_lower_uniq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.rk2_AE_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.rk2_lower_uniq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.run_attach' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.run_bind' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.run_clause' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.run_edge' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.run_fanout' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.run_forIn' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.run_fresh' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.run_mapM' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.run_node' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.run_pure' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.run_wire' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.sat_clause' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.sideRun_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.side_fwd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.starAt_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.sum_count_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.sum_llsz' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.sum_ports_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.sum_vszv_le' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.take_succ_sum' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.take_sum_le' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.tdec.eq_def' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.tdecA_jo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.tdec_jo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.tdec_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.trIn_ne_trOut' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.trIn_valid' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.trOut_valid' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.twinFree_flip' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.two_mul_le_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.two_nb_or_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.vaColDir_disjoint' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.vaCol_cl' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.vaCol_comm' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.vaCol_hubF' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.vaCol_hubT' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.vaCol_jf' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.vaCol_jr' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.vaCol_jz' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.vaCol_node' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.vaCol_of_dir' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.vaCol_ta' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.vaCol_tb' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.vaCol_we' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.vaCol_wh' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.vaCol_wl' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.vaCol_wu' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.valid_f' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.valid_f0' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.valid_nd' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.valid_port' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.valid_q' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.valid_u' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.valid_z' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.varE_iff' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.varRun_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.var_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.vars_ne_nil' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.vars_nodup' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.vdec_leaf' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.vdec_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.vdec_tree' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.vfin.congr_simp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.vfin_dec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.vfin_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.vr_eq' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.vs_take' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.vside_AE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.vsz_get' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.vszv_eq' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.vszv_le' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.wb_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.whOut_valid' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Red.wlast.eq_def' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Red.wlast_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Red.wloopL.eq_def' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.S1.C.sizeOf_spec' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.S1.L1.sizeOf_spec' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.S1.L2.sizeOf_spec' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.S1.ofNat_ctorIdx' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.S1.zero.sizeOf_spec' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.S2.C.sizeOf_spec' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.S2.L1F.sizeOf_spec' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.S2.L1L.sizeOf_spec' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.S2.L2.sizeOf_spec' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.S2.ofNat_ctorIdx' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.S2.zero.sizeOf_spec' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.S3.MF.sizeOf_spec' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.S3.ML.sizeOf_spec' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.S3.ofNat_ctorIdx' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.S3.zero.sizeOf_spec' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.GPhi_bipartite_nonvacuous' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.GPhi_connected_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.GPhi_not_readLe_two_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.GPhi_sat_iff_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.GPhi_size_nonvacuous' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.GPhi_structure_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.Rules.mk.inj' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.Rules.mk.injEq' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Sanity.Rules.mk.sizeOf_spec' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.T32_bip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.T32_not_readLe_three_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.T61_bip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.T61_not_readLe_three_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.all8_unsat' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Sanity.attach_neg' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Sanity.attach_pos' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Sanity.automaton_exact_nonvacuous' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.bld_neg' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.bld_pos' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.build_neg' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Sanity.build_pos' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Sanity.c4Free_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.certCheck_iff_nonvacuous' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.cert_good' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.cert_one_symbol_caught' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.cl_f₁' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.cl_f₂' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.cl_f₃' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.cl_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.cl_node₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.cl_node₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.cl_node₃' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.cl_q' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.clause_lits_neg' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.clause_lits_pos' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.clause_sound_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.colOf_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.colourClass_adj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.colourClass_cgraph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.colourClass_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.colourClass_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.cond4_dropped_caught' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.connectify_connected_nonvacuous' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.connectify_neg' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.connectify_sample' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.connectify_sat_nonvacuous' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.delta5_caught' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.depth_neg' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.depth_pos' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.e2_not_star_caught' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.edgeGraph_adj' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.edge_neg' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.edge_pos' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.exists_starAt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.fan0_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.fan0_graph' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.fan0_not_modeOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.fan1_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.fan1_isFanout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.fan1_modeOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.fanout_neg' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Sanity.fanout_one_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.fanout_pos' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Sanity.fanout_zero_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.four_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.fresh_neg' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.fresh_pos' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.g53_edge_moved_caught' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.g53_le' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.g53_neg' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.g53_not_twinFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.g53_pos' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.gadgetCode_neg' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Sanity.gadgetCode_sizes' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Sanity.gap_one_sided_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.gap_two_sided_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.good_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.gp0_bip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.gp_bip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.hasRootState_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.hasRootState_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.hasS1_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.hasS1_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.hasS2_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.hasS2_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.hasS3_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.hasS3_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.incid_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.inv_f' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.inv_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.inv_ne' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.inv_node₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.inv_node₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.inverter_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.isAcyclic_of_card_le_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.isAttached_emb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.isAttached_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.isBip_edgeGraph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.isFanout_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.isFanout_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.isG53Node_emb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.isG53Node_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.isG53Node_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.isGood_of_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.isLabeling_neg' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.isLabeling_pos' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.isStarForest_neg' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.isStarForest_of_noP4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.isStarForest_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.k2_bip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.k2_c4Free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.k2_girth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.k2_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.k2_readLe' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.k2_twinFree' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.leaf_rule_dropped_caught' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.liftR_std' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.liftStates_neg' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.liftStates_pos' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.lift_with_leaf_caught' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.local_of_isGood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.maxDegreeLe_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.maxOcc_neg' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.maxOcc_pos' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.md_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.md_node' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.mem_nb' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.mem_pnb' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.mem_range_emb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.mem_zip_take_map' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Sanity.merge1_neg' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Sanity.merge1_pos' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Sanity.merge2_neg' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Sanity.merge2_pos' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Sanity.merge3_neg' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Sanity.merge3_pos' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Sanity.mergeStateR_std' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.mergeState_neg' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Sanity.mergeState_pos' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Sanity.modeOne_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.modeOne_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.mode_dichotomy_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.nbrSet_pair' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.nbrSet_triple' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.noExt.eq_def' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Sanity.noExt_sound' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.noP4_of_isStarForest' depends on axioms: [Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.node_neg' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Sanity.node_pos' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Sanity.not_overlaps_12_31' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.not_overlaps_nil' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.overlapsB_iff_nonvacuous' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.overlapsB_samples' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.overlaps_iff_tails' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.overlaps_whole' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Sanity.padK_neg' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.padK_samples' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.padding_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.reach_starAt' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Sanity.readLe_iff_readability_le_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.readLe_three_iff_certificate_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.readability_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.red0_bip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.red0_card' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Sanity.red0_readability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.redCode_neg' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Sanity.red_neg' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.reduction_nonvacuous' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.rootState_attached_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.rootState_valid_neg' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.rootState_valid_pos' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.rtree_edges_neg' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.rtree_edges_pos' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.rtree_graph_neg' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.rtree_graph_pos' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.rtree_states_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.sat_iff_readability_le_three_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.sat_repeat' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.six_cycle_caught' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.starAt_of_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.statesR.eq_def' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.statesR_std' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.states_attached_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.states_spec_nonvacuous' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.string_no_len3_caught' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.t32_neg' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.t32_pos' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.t32_with_la_caught' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.t61_neg' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.t61_pos' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.tA_neg' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.tA_pos' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.tB_neg' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.tB_pos' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.tC_neg' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.tC_pos' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.tD_bip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.tD_neg' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.tD_pos' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.tLA_neg' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.tLA_pos' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.tLB_neg' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.tLB_pos' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.tLC_neg' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.tLC_pos' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.tP2_attached' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.tP3_neg' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.tP3_pos' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.thm1_nec_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.thm1_nonvacuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.thm1_suf_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.treeD_not_readLe_two_nonvacuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.tt_bip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.twin_tail_caught' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.vars_neg' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.Sanity.wS_search' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Sanity.wS_spec' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.w_bip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.w_no_good' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.w_not_c4Free' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.w_readLe' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.w_twinFree' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.Sanity.wire_neg' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Sanity.wire_pos' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.Sanity.wrong_s_g53_caught' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.T32_not_readLe_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.T32_not_readLe_three_aux' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.T61_not_readLe_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.T61_not_readLe_three_aux' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.automaton_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.c4Free_of_girth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.card_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.card_valid_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.certCheck_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.certCheck_iff_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.cert_entry_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.clause_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.clause_sound_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.connectify_connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.connectify_connected_aux' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.connectify_sat' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.connectify_sat_aux' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.dropWhile_ne_of_mem' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.exists_fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.exists_labeling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.exists_readLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.fanout.eq_def' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.fanout_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.fanout_one_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.fanout_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.fanout_zero_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.flatMap_fresh_eq' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.g53E_hub_edges' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.gap_one_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.gap_one_sided_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.gap_two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.gap_two_sided_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.inverter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.inverter_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.labelsOn_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.le_sum_of_mem_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.lower2_D' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.map_inj_of_injOn' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.mem_of_suffix_concat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.mode_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.mode_dichotomy_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.overlapsB_iff' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.overlapsB_iff_aux' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.overlaps_append_fresh' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.overlaps_map_iff' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.overlaps_of_suffix_prefix' depends on axioms: [propext]
+'ReadabilityThreeBipartiteNpComplete.overlaps_pad' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.padding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.padding_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.prefix_of_append_replicate' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.readLe_iff_readability_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.readLe_iff_readability_le_aux' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.readLe_mono' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.readLe_three_iff_certificate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.readLe_three_iff_certificate_aux' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.reduction_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.rootState_attached' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.sat_iff_readability_le_three' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.sat_iff_readability_le_three_aux' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.states_G53' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.states_G53_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.states_LA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.states_LA_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.states_LB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.states_LB_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.states_LC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.states_LC_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.states_P2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.states_P2_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.states_P3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.states_P3_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.states_T32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.states_T32_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.states_T61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.states_T61_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.states_attached' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.states_attached_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.states_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.states_spec_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.suffix_of_replicate_append' depends on axioms: [propext, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.t32_read_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.t61_read_ge_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.thm1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.thm1_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.thm1_nec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.thm1_nec_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.thm1_suf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.thm1_suf_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.treeD_not_readLe_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.treeD_not_readLe_two_aux' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ReadabilityThreeBipartiteNpComplete.tree_sizes' does not depend on any axioms
+'ReadabilityThreeBipartiteNpComplete.tree_sizes_aux' does not depend on any axioms

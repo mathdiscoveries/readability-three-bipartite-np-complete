@@ -1,0 +1,108 @@
+{
+ "job": "sgcp-r3-freeze-build-1201-104123",
+ "runner": ".runs/lean-factory/cloud-build.sh -k r3-freeze-build -c 148cdee -L 0.5",
+ "commit": "148cdeeb02fbb07f2cebb26fa84c3cafe0c28016",
+ "image": "sanegcp-lean-py-v1",
+ "machine": "c2-standard-8 (spot)",
+ "pool": "role lean-factory",
+ "cost_usd": 0.0131,
+ "vm_deleted": true,
+ "command": "lake build ReadabilityThreeBipartiteNpComplete ReadabilityThreeBipartiteNpComplete.Spec ReadabilityThreeBipartiteNpComplete.SpecBlind ReadabilityThreeBipartiteNpComplete.SpecEquiv ReadabilityThreeBipartiteNpComplete.Sanity Challenge",
+ "status_txt": [
+  "cache exit=0",
+  "build exit=0",
+  "lean-toolchain: OK",
+  "lake-manifest.json: OK",
+  "lakefile.toml: OK"
+ ],
+ "exit_code": 0,
+ "last_line": "Build completed successfully (1460 jobs).",
+ "modules_built": [
+  "ReadabilityThreeBipartiteNpComplete.Basic",
+  "ReadabilityThreeBipartiteNpComplete.SpecBlind",
+  "ReadabilityThreeBipartiteNpComplete.Spec",
+  "Challenge",
+  "ReadabilityThreeBipartiteNpComplete.SpecEquiv",
+  "ReadabilityThreeBipartiteNpComplete.Sanity",
+  "ReadabilityThreeBipartiteNpComplete"
+ ],
+ "sorry_warning_lines": {
+  "ReadabilityThreeBipartiteNpComplete/SpecBlind.lean": [
+   172,
+   184,
+   200,
+   215,
+   239,
+   265,
+   285
+  ],
+  "ReadabilityThreeBipartiteNpComplete/Spec.lean": [
+   114,
+   120,
+   127,
+   134,
+   141,
+   147,
+   177,
+   181,
+   337,
+   341,
+   345,
+   350,
+   356,
+   362,
+   368,
+   374,
+   379,
+   383,
+   423,
+   440,
+   457,
+   467,
+   484,
+   492,
+   500,
+   513,
+   518,
+   523,
+   676,
+   680,
+   686,
+   691,
+   696,
+   702,
+   707,
+   711,
+   721,
+   749,
+   757,
+   764,
+   772
+  ],
+  "Challenge.lean": [
+   28,
+   38,
+   46
+  ]
+ },
+ "sorry_free_modules": [
+  "ReadabilityThreeBipartiteNpComplete.SpecEquiv",
+  "ReadabilityThreeBipartiteNpComplete.Sanity",
+  "ReadabilityThreeBipartiteNpComplete"
+ ],
+ "outputs_dir": ".runs/sanegcp/r3-freeze-build-20261201T034123",
+ "manifest_sha256": {
+  "build.log": "b1ace1466867a1a834f241534319ed6f2f7a55d697413c236a50fd0176199ec6",
+  "cache.log": "10c18ddc64706e3753c307c4aed329c8b9542fb757fc42feab64583825b3e6a0",
+  "config.before": "d425244191ff4b727533e41961650becfc5385efba646832092efe69730b86b9",
+  "exit_code.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+  "job.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "sanegcp-sync.log": "ee645b7c92c85d14e67f5252460984ac87b9b7793dcb01f4aebee4300f0498ee",
+  "status.txt": "30ac153fed268dbe2726d05a0be1fcc4caa89bb83ec3b7d0c7ddd505a2711e4d",
+  "versions.txt": "58b4c54b65feabcafaab19f4ebad41569dc784dd7ac7f4ef1d84d782e90450a6"
+ },
+ "versions": [
+  "Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "Lake version 5.0.0-src+eb6cafb (Lean version 4.35.0)"
+ ]
+}

@@ -1,0 +1,97 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "NP-completeness of recognizing bipartite graphs of overlap readability at most 3"
+  description: "Let G = (V_s, V_p, E) be a finite simple bipartite graph. Its overlap readability r(G) is the least maximum string length in an unrestricted-alphabet labeling where edges are nonempty suffix-prefix overlaps from V_s to V_p. For every fixed g >= 8, deciding r(G) <= 3 is NP-complete on connected, twin-free bipartite graphs of girth at least g and maximum degree at most 4; thus computing r(G) is NP-hard with no polynomial-time (4/3 - eps)-approximation (one-sided) or (sqrt(4/3) - eps)-approximation (two-sided) unless P = NP. On twin-free graphs of girth >= 8, r(G) <= 3 is equivalent to partitioning E into two star forests and a matching with two local rules. A 38-state tree automaton isolates a 21-vertex forcing tree powering a polynomial-size 3-SAT reduction; constant k >= 4, variable k, fixed alphabets, and digraphs remain open. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page and archive: https://mathdiscoveries.org/results/readability-three-bipartite-np-complete"
+  authors:
+    - "Tyler B. Hughes"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Tyler B. Hughes"
+
+classification:
+  arxiv: ["cs.CC", "math.CO"]
+  msc2020: ["05C62", "68Q17"]
+
+sources:
+  - title: "NP-completeness of recognizing bipartite graphs of overlap readability at most 3"
+    authors:
+      - "Tyler B. Hughes"
+    id: "https://mathdiscoveries.org/results/readability-three-bipartite-np-complete"
+    type: paper
+    location: "https://mathdiscoveries.org/results/readability-three-bipartite-np-complete"
+    relationship: formalizes
+    author_endorsement: participated
+    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+related_formalizations: []
+
+status:
+  scope: "Lean 4 + Mathlib formalization (zero sorry, zero native_decide, standard axioms only)."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: agent
+      models: []
+      framework: "AI systems"
+      tool_setup: "AI systems for mathematical discovery and Lean 4 formalization."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+  spend_usd: "not tracked"
+  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+
+fidelity:
+  divergences: "None."
+
+review:
+  status: agent-reviewed
+  reviewers:
+    - "AI systems (automated review)"
+  notes: "Checked via ReadabilityThreeBipartiteNpComplete/Verify.lean (zero sorry, zero native_decide, standard axioms only). No human mathematician has yet refereed the proof."
+
+alignment:
+  namespace: "ReadabilityThreeBipartiteNpComplete"
+  theorems:
+    - name: "padding"
+      informal: "Lemma 1 (padding): `r(G) ≤ 3` iff `G` has an overlap labeling with every string of length exactly 3."
+    - name: "readLe_three_iff_certificate"
+      informal: "Proposition 1 (certificate): `r(G) ≤ 3` iff there is a labeling by strings of length 3 over the `3|V|` symbols `0, …, 3|V| - 1`."
+    - name: "thm1_nec"
+      informal: "Theorem 1 (⇒): a twin-free `C₄`-free bipartite graph with `r(G) ≤ 3` has a partition with conditions (1)-(4)."
+    - name: "thm1_suf"
+      informal: "Theorem 1 (⇐): a bipartite graph of girth at least 8 with a partition satisfying (1)-(4) has `r(G) ≤ 3`."
+    - name: "reduction"
+      informal: "Theorem 2, reduction half: for `g ≥ 8` and every 3-CNF `Φ` with at least one clause, the graph `red Φ g` is connected and bipartite; for every bipartition it is twin-free, has maximum degree at most 4 and girth at least `g`, satisfies `r ≤ 3` iff `Φ` is satisfiable, and has `r ≥ 3`; and it has at most `32000 m (m + g)` vertices for `m` clauses."
+    - name: "gap_one_sided"
+      informal: "Corollary 2, one-sided convention: an output `A` with `r ≤ A ≤ ρ r` and `ρ < 4/3` decides satisfiability by `A < 4`."
+    - name: "gap_two_sided"
+      informal: "Corollary 2, two-sided convention: an output `A` with `r / ρ ≤ A ≤ ρ r` and `ρ² < 4/3` decides satisfiability by `A < 4 / ρ`."
+    - name: "automaton_exact"
+      informal: "Proposition (Exactness of the 38-State Automaton): for every rooted tree `T` and root state `s`, `s ∈ S(T)` iff `T` admits a good partition with root state `s`."
+    - name: "states_G53"
+      informal: "Lemma (Surviving States of G_53): the 21-vertex forcing tree `G_53` has surviving root-state set `{(0, 0, M_L), (0, L_2, 0), (L_2, 0, 0)}`."
+    - name: "rootState_attached"
+      informal: "Lemma (Root-State Heritability): in any good partition of a host graph containing a privately attached copy of a rooted tree `T`, the restriction to the copy has a root state in `S(T)`."
+    - name: "mode_dichotomy"
+      informal: "Lemma (Mode Dichotomy): in every good partition, every `G_53`-node is exclusively either in mode 1 (root state `(0, 0, M_L)` with both outside edges in `E_1`) or in mode 0 (root state `(L_2, 0, 0)` with neither outside edge in `E_1`)."
+    - name: "inverter"
+      informal: "Lemma (Wire Inverter and Variable Hub): two `G_53`-nodes joined through a degree-2 vertex take opposite modes in every good partition."
+    - name: "fanout_one"
+      informal: "Lemma (Fan-Out Soundness at Mode One): in a fan-out junction under any good partition, if `g_in` is in mode 1 then both `g_L` and `g_R` are in mode 1."
+    - name: "fanout_zero"
+      informal: "Lemma (Fan-Out Exactness at Mode Zero): in a fan-out junction under any good partition, if `g_in` is in mode 0 then `g_L` and `g_R` cannot both be in mode 1."
+    - name: "clause_sound"
+      informal: "Lemma (Clause Soundness): in a clause gadget under any good partition, the three terminal `G_53`-nodes cannot all be in mode 1."
+    - name: "lower2_D"
+      informal: "Proposition (Length-2 Lower Bound on D): the 20-vertex rooted tree `D` satisfies `r(D) ≥ 3` under every bipartition."
+    - name: "t61_read_ge_four"
+      informal: "Proposition (61-Vertex Witness T_61): the 61-vertex rooted tree `T_61` satisfies `r(T_61) ≥ 4` under every bipartition."
+    - name: "t32_read_ge_four"
+      informal: "Proposition (32-Vertex Witness T_32): the 32-vertex rooted tree `T_32` satisfies `r(T_32) ≥ 4` under every bipartition."

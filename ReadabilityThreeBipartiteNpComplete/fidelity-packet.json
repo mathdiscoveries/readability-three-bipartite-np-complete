@@ -1,0 +1,856 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.Bld",
+      "type": "Type → Type",
+      "value": "StateM (ℕ × List (ℕ × ℕ))"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.C4Free",
+      "type": "{V : Type u_1} → SimpleGraph V → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) => (SimpleGraph.cycleGraph 4).Free G"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.CNF3",
+      "type": "Type",
+      "value": "List ReadabilityThreeBipartiteNpComplete.Clause"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.Clause",
+      "type": "Type",
+      "value": "ReadabilityThreeBipartiteNpComplete.Lit ×\n  ReadabilityThreeBipartiteNpComplete.Lit × ReadabilityThreeBipartiteNpComplete.Lit"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.Clause.lits",
+      "type": "ReadabilityThreeBipartiteNpComplete.Clause → List ReadabilityThreeBipartiteNpComplete.Lit",
+      "value": "fun (C : ReadabilityThreeBipartiteNpComplete.Clause) => [C.1, C.2.1, C.2.2]"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.G53",
+      "type": "ReadabilityThreeBipartiteNpComplete.RTree",
+      "value": "ReadabilityThreeBipartiteNpComplete.tD.lift"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.HasRootState",
+      "type": "{V : Type u_1} → SimpleGraph V → (Sym2 V → Fin 3) → V → ReadabilityThreeBipartiteNpComplete.RootState → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (c : Sym2 V → Fin 3) (r : V)\n    (s : ReadabilityThreeBipartiteNpComplete.RootState) =>\n  ReadabilityThreeBipartiteNpComplete.HasS1 (ReadabilityThreeBipartiteNpComplete.colourClass G c 0) r s.1 ∧\n    ReadabilityThreeBipartiteNpComplete.HasS2 (ReadabilityThreeBipartiteNpComplete.colourClass G c 0)\n        (ReadabilityThreeBipartiteNpComplete.colourClass G c 1) r s.2.1 ∧\n      ReadabilityThreeBipartiteNpComplete.HasS3 (ReadabilityThreeBipartiteNpComplete.colourClass G c 1)\n        (ReadabilityThreeBipartiteNpComplete.colourClass G c 2) r s.2.2"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.HasS1",
+      "type": "{V : Type u_1} → SimpleGraph V → V → ReadabilityThreeBipartiteNpComplete.S1 → Prop",
+      "value": "fun {V : Type u_1} (H₁ : SimpleGraph V) (r : V) (x : ReadabilityThreeBipartiteNpComplete.S1) =>\n  match x with\n  | ReadabilityThreeBipartiteNpComplete.S1.zero => H₁.neighborSet r = ∅\n  | ReadabilityThreeBipartiteNpComplete.S1.L1 => ∃ (u : V), H₁.neighborSet r = {u} ∧ H₁.neighborSet u = {r}\n  | ReadabilityThreeBipartiteNpComplete.S1.L2 => ∃ (u : V), H₁.neighborSet r = {u} ∧ 2 ≤ (H₁.neighborSet u).encard\n  | ReadabilityThreeBipartiteNpComplete.S1.C => 2 ≤ (H₁.neighborSet r).encard"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.HasS2",
+      "type": "{V : Type u_1} → SimpleGraph V → SimpleGraph V → V → ReadabilityThreeBipartiteNpComplete.S2 → Prop",
+      "value": "fun {V : Type u_1} (H₁ H₂ : SimpleGraph V) (r : V) (x : ReadabilityThreeBipartiteNpComplete.S2) =>\n  match x with\n  | ReadabilityThreeBipartiteNpComplete.S2.zero => H₂.neighborSet r = ∅\n  | ReadabilityThreeBipartiteNpComplete.S2.L1F =>\n    ∃ (u : V), H₂.neighborSet r = {u} ∧ H₂.neighborSet u = {r} ∧ H₁.neighborSet u = ∅\n  | ReadabilityThreeBipartiteNpComplete.S2.L1L =>\n    ∃ (u : V), H₂.neighborSet r = {u} ∧ H₂.neighborSet u = {r} ∧ H₁.neighborSet u ≠ ∅\n  | ReadabilityThreeBipartiteNpComplete.S2.L2 => ∃ (u : V), H₂.neighborSet r = {u} ∧ 2 ≤ (H₂.neighborSet u).encard\n  | ReadabilityThreeBipartiteNpComplete.S2.C => 2 ≤ (H₂.neighborSet r).encard"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.HasS3",
+      "type": "{V : Type u_1} → SimpleGraph V → SimpleGraph V → V → ReadabilityThreeBipartiteNpComplete.S3 → Prop",
+      "value": "fun {V : Type u_1} (H₂ H₃ : SimpleGraph V) (r : V) (x : ReadabilityThreeBipartiteNpComplete.S3) =>\n  match x with\n  | ReadabilityThreeBipartiteNpComplete.S3.zero => H₃.neighborSet r = ∅\n  | ReadabilityThreeBipartiteNpComplete.S3.MF => ∃ (u : V), H₃.neighborSet r = {u} ∧ H₂.neighborSet u = ∅\n  | ReadabilityThreeBipartiteNpComplete.S3.ML => ∃ (u : V), H₃.neighborSet r = {u} ∧ H₂.neighborSet u ≠ ∅"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "injective",
+              "type": "Function.Injective φ"
+            },
+            {
+              "binder": "explicit",
+              "name": "adj_iff",
+              "type": "∀ (i j : Fin (T.n + 1)), T.graph.Adj i j ↔ G.Adj (φ i) (φ j)"
+            },
+            {
+              "binder": "explicit",
+              "name": "closed",
+              "type": "∀ (i : Fin (T.n + 1)), i ≠ 0 → ∀ (w : V), G.Adj (φ i) w → w ∈ Set.range φ"
+            }
+          ],
+          "name": "ReadabilityThreeBipartiteNpComplete.IsAttached.mk",
+          "type": "∀ {V : Type u_1} {G : SimpleGraph V} {T : ReadabilityThreeBipartiteNpComplete.RTree} {φ : Fin (T.n + 1) → V},\n  Function.Injective φ →\n    (∀ (i j : Fin (T.n + 1)), T.graph.Adj i j ↔ G.Adj (φ i) (φ j)) →\n      (∀ (i : Fin (T.n + 1)), i ≠ 0 → ∀ (w : V), G.Adj (φ i) w → w ∈ Set.range φ) →\n        ReadabilityThreeBipartiteNpComplete.IsAttached G T φ"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "injective",
+          "projection": "ReadabilityThreeBipartiteNpComplete.IsAttached.injective",
+          "type": "Function.Injective φ"
+        },
+        {
+          "binder": "explicit",
+          "name": "adj_iff",
+          "projection": "ReadabilityThreeBipartiteNpComplete.IsAttached.adj_iff",
+          "type": "∀ (i j : Fin (T.n + 1)), T.graph.Adj i j ↔ G.Adj (φ i) (φ j)"
+        },
+        {
+          "binder": "explicit",
+          "name": "closed",
+          "projection": "ReadabilityThreeBipartiteNpComplete.IsAttached.closed",
+          "type": "∀ (i : Fin (T.n + 1)), i ≠ 0 → ∀ (w : V), G.Adj (φ i) w → w ∈ Set.range φ"
+        }
+      ],
+      "kind": "structure",
+      "name": "ReadabilityThreeBipartiteNpComplete.IsAttached",
+      "type": "{V : Type u_1} → SimpleGraph V → (T : ReadabilityThreeBipartiteNpComplete.RTree) → (Fin (T.n + 1) → V) → Prop"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.IsBip",
+      "type": "{V : Type u_1} → SimpleGraph V → (V → Bool) → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (side : V → Bool) =>\n  G.IsBipartiteWith {v : V | side v = false} {v : V | side v = true}"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.IsFanout",
+      "type": "{V : Type u_1} →\n  SimpleGraph V →\n    (Fin (ReadabilityThreeBipartiteNpComplete.G53.n + 1) → V) →\n      (Fin (ReadabilityThreeBipartiteNpComplete.G53.n + 1) → V) →\n        (Fin (ReadabilityThreeBipartiteNpComplete.G53.n + 1) → V) → V → V → V → V → V → V → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (φ₀ φL φR : Fin (ReadabilityThreeBipartiteNpComplete.G53.n + 1) → V)\n    (z fL fR x₀ yL yR : V) =>\n  ReadabilityThreeBipartiteNpComplete.IsG53Node G φ₀ z x₀ ∧\n    ReadabilityThreeBipartiteNpComplete.IsG53Node G φL fL yL ∧\n      ReadabilityThreeBipartiteNpComplete.IsG53Node G φR fR yR ∧\n        G.neighborSet z = {φ₀ 0, fL, fR} ∧\n          φ₀ 0 ≠ fL ∧\n            φ₀ 0 ≠ fR ∧ fL ≠ fR ∧ G.neighborSet fL = {z, φL 0} ∧ z ≠ φL 0 ∧ G.neighborSet fR = {z, φR 0} ∧ z ≠ φR 0"
+    },
+    {
+      "equations": [
+        {
+          "name": "ReadabilityThreeBipartiteNpComplete.IsG53Node.eq_1",
+          "statement": "∀ {V : Type u_1} (G : SimpleGraph V) (φ : Fin (ReadabilityThreeBipartiteNpComplete.G53.n + 1) → V) (e₁ e₂ : V), ReadabilityThreeBipartiteNpComplete.IsG53Node G φ e₁ e₂ = (ReadabilityThreeBipartiteNpComplete.IsAttached G ReadabilityThreeBipartiteNpComplete.G53 φ ∧ e₁ ≠ e₂ ∧ G.neighborSet (φ 0) \\ Set.range φ = {e₁, e₂})"
+        }
+      ],
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.IsG53Node",
+      "type": "{V : Type u_1} → SimpleGraph V → (Fin (ReadabilityThreeBipartiteNpComplete.G53.n + 1) → V) → V → V → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (φ : Fin (ReadabilityThreeBipartiteNpComplete.G53.n + 1) → V) (e₁ e₂ : V) =>\n  ReadabilityThreeBipartiteNpComplete.IsAttached G ReadabilityThreeBipartiteNpComplete.G53 φ ∧\n    e₁ ≠ e₂ ∧ G.neighborSet (φ 0) \\ Set.range φ = {e₁, e₂}"
+    },
+    {
+      "equations": [
+        {
+          "name": "ReadabilityThreeBipartiteNpComplete.IsGoodPartition.eq_1",
+          "statement": "∀ {V : Type u_1} (G : SimpleGraph V) (c : Sym2 V → Fin 3), ReadabilityThreeBipartiteNpComplete.IsGoodPartition G c = (ReadabilityThreeBipartiteNpComplete.IsStarForest (ReadabilityThreeBipartiteNpComplete.colourClass G c 0) ∧ (ReadabilityThreeBipartiteNpComplete.IsStarForest (ReadabilityThreeBipartiteNpComplete.colourClass G c 1) ∧ ∀ (x y : V), (ReadabilityThreeBipartiteNpComplete.colourClass G c 1).Adj x y → 2 ≤ ((ReadabilityThreeBipartiteNpComplete.colourClass G c 1).neighborSet y).encard → (ReadabilityThreeBipartiteNpComplete.colourClass G c 0).neighborSet x = ∅) ∧ (∀ (x : V), ((ReadabilityThreeBipartiteNpComplete.colourClass G c 2).neighborSet x).Subsingleton) ∧ ∀ (u v : V), (ReadabilityThreeBipartiteNpComplete.colourClass G c 2).Adj u v → (ReadabilityThreeBipartiteNpComplete.colourClass G c 1).neighborSet u = ∅ ∨ (ReadabilityThreeBipartiteNpComplete.colourClass G c 1).neighborSet v = ∅)"
+        }
+      ],
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.IsGoodPartition",
+      "type": "{V : Type u_1} → SimpleGraph V → (Sym2 V → Fin 3) → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (c : Sym2 V → Fin 3) =>\n  ReadabilityThreeBipartiteNpComplete.IsStarForest (ReadabilityThreeBipartiteNpComplete.colourClass G c 0) ∧\n    (ReadabilityThreeBipartiteNpComplete.IsStarForest (ReadabilityThreeBipartiteNpComplete.colourClass G c 1) ∧\n        ∀ (x y : V),\n          (ReadabilityThreeBipartiteNpComplete.colourClass G c 1).Adj x y →\n            2 ≤ ((ReadabilityThreeBipartiteNpComplete.colourClass G c 1).neighborSet y).encard →\n              (ReadabilityThreeBipartiteNpComplete.colourClass G c 0).neighborSet x = ∅) ∧\n      (∀ (x : V), ((ReadabilityThreeBipartiteNpComplete.colourClass G c 2).neighborSet x).Subsingleton) ∧\n        ∀ (u v : V),\n          (ReadabilityThreeBipartiteNpComplete.colourClass G c 2).Adj u v →\n            (ReadabilityThreeBipartiteNpComplete.colourClass G c 1).neighborSet u = ∅ ∨\n              (ReadabilityThreeBipartiteNpComplete.colourClass G c 1).neighborSet v = ∅"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.IsLabeling",
+      "type": "{V : Type u_1} → SimpleGraph V → (V → Bool) → (V → List ℕ) → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (side : V → Bool) (ℓ : V → List ℕ) =>\n  ∀ (u v : V), side u = false → side v = true → (G.Adj u v ↔ ReadabilityThreeBipartiteNpComplete.Overlaps (ℓ u) (ℓ v))"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.IsStarForest",
+      "type": "{V : Type u_1} → SimpleGraph V → Prop",
+      "value": "fun {V : Type u_1} (H : SimpleGraph V) =>\n  ∀ (C : H.ConnectedComponent), ∃ (x : V), ∀ (u v : V), H.Adj u v → H.connectedComponentMk u = C → u = x ∨ v = x"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.Lit",
+      "type": "Type",
+      "value": "ℕ × Bool"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℕ∞"
+      ],
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.MaxDegreeLe",
+      "type": "{V : Type u_1} → SimpleGraph V → ℕ → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (d : ℕ) => ∀ (v : V), (G.neighborSet v).encard ≤ ↑d",
+      "value_typed": "fun {V : Type u_1} (G : SimpleGraph V) (d : ℕ) => ∀ (v : V), (G.neighborSet v).encard ≤ (↑d : ℕ∞)"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.ModeOne",
+      "type": "{V : Type u_1} → SimpleGraph V → (Sym2 V → Fin 3) → V → V → V → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (c : Sym2 V → Fin 3) (g e₁ e₂ : V) =>\n  (ReadabilityThreeBipartiteNpComplete.colourClass G c 0).Adj g e₁ ∧\n    (ReadabilityThreeBipartiteNpComplete.colourClass G c 0).Adj g e₂"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.Overlaps",
+      "type": "List ℕ → List ℕ → Prop",
+      "value": "fun (x y : List ℕ) => ∃ (z : List ℕ), z ≠ [] ∧ z <:+ x ∧ z <+: y"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [],
+          "name": "ReadabilityThreeBipartiteNpComplete.RTree.leaf",
+          "type": "ReadabilityThreeBipartiteNpComplete.RTree"
+        },
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "t",
+              "type": "ReadabilityThreeBipartiteNpComplete.RTree"
+            }
+          ],
+          "name": "ReadabilityThreeBipartiteNpComplete.RTree.lift",
+          "type": "ReadabilityThreeBipartiteNpComplete.RTree → ReadabilityThreeBipartiteNpComplete.RTree"
+        },
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "a",
+              "type": "ReadabilityThreeBipartiteNpComplete.RTree"
+            },
+            {
+              "binder": "explicit",
+              "name": "b",
+              "type": "ReadabilityThreeBipartiteNpComplete.RTree"
+            }
+          ],
+          "name": "ReadabilityThreeBipartiteNpComplete.RTree.merge",
+          "type": "ReadabilityThreeBipartiteNpComplete.RTree →\n  ReadabilityThreeBipartiteNpComplete.RTree → ReadabilityThreeBipartiteNpComplete.RTree"
+        }
+      ],
+      "kind": "inductive",
+      "name": "ReadabilityThreeBipartiteNpComplete.RTree",
+      "type": "Type"
+    },
+    {
+      "equations": [
+        {
+          "name": "ReadabilityThreeBipartiteNpComplete.RTree.edges.eq_1",
+          "statement": "ReadabilityThreeBipartiteNpComplete.RTree.leaf.edges = []"
+        },
+        {
+          "name": "ReadabilityThreeBipartiteNpComplete.RTree.edges.eq_2",
+          "statement": "∀ (t : ReadabilityThreeBipartiteNpComplete.RTree), t.lift.edges = (0, 1) :: List.map (fun (e : ℕ × ℕ) => (e.1 + 1, e.2 + 1)) t.edges"
+        },
+        {
+          "name": "ReadabilityThreeBipartiteNpComplete.RTree.edges.eq_3",
+          "statement": "∀ (a b : ReadabilityThreeBipartiteNpComplete.RTree), (a.merge b).edges = a.edges ++ List.map (fun (e : ℕ × ℕ) => (if e.1 = 0 then 0 else e.1 + a.n, if e.2 = 0 then 0 else e.2 + a.n)) b.edges"
+        }
+      ],
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.RTree.edges",
+      "type": "ReadabilityThreeBipartiteNpComplete.RTree → List (ℕ × ℕ)",
+      "value": "fun (x : ReadabilityThreeBipartiteNpComplete.RTree) =>\n  ReadabilityThreeBipartiteNpComplete.RTree.brecOn x ReadabilityThreeBipartiteNpComplete.RTree.edges._f"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.RTree.graph",
+      "type": "(T : ReadabilityThreeBipartiteNpComplete.RTree) → SimpleGraph (Fin (T.n + 1))",
+      "value": "fun (T : ReadabilityThreeBipartiteNpComplete.RTree) => ReadabilityThreeBipartiteNpComplete.edgeGraph (T.n + 1) T.edges"
+    },
+    {
+      "equations": [
+        {
+          "name": "ReadabilityThreeBipartiteNpComplete.RTree.n.eq_1",
+          "statement": "ReadabilityThreeBipartiteNpComplete.RTree.leaf.n = 0"
+        },
+        {
+          "name": "ReadabilityThreeBipartiteNpComplete.RTree.n.eq_2",
+          "statement": "∀ (t : ReadabilityThreeBipartiteNpComplete.RTree), t.lift.n = t.n + 1"
+        },
+        {
+          "name": "ReadabilityThreeBipartiteNpComplete.RTree.n.eq_3",
+          "statement": "∀ (a b : ReadabilityThreeBipartiteNpComplete.RTree), (a.merge b).n = a.n + b.n"
+        }
+      ],
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.RTree.n",
+      "type": "ReadabilityThreeBipartiteNpComplete.RTree → ℕ",
+      "value": "fun (x : ReadabilityThreeBipartiteNpComplete.RTree) =>\n  ReadabilityThreeBipartiteNpComplete.RTree.brecOn x ReadabilityThreeBipartiteNpComplete.RTree.n._f"
+    },
+    {
+      "equations": [
+        {
+          "name": "ReadabilityThreeBipartiteNpComplete.RTree.states.eq_1",
+          "statement": "ReadabilityThreeBipartiteNpComplete.RTree.leaf.states = {(ReadabilityThreeBipartiteNpComplete.S1.zero, ReadabilityThreeBipartiteNpComplete.S2.zero, ReadabilityThreeBipartiteNpComplete.S3.zero)}"
+        },
+        {
+          "name": "ReadabilityThreeBipartiteNpComplete.RTree.states.eq_2",
+          "statement": "∀ (t : ReadabilityThreeBipartiteNpComplete.RTree), t.lift.states = t.states.biUnion fun (u : ReadabilityThreeBipartiteNpComplete.RootState) => (ReadabilityThreeBipartiteNpComplete.liftStates u).toFinset"
+        },
+        {
+          "name": "ReadabilityThreeBipartiteNpComplete.RTree.states.eq_3",
+          "statement": "∀ (a b : ReadabilityThreeBipartiteNpComplete.RTree), (a.merge b).states = (a.states ×ˢ b.states).biUnion fun (p : ReadabilityThreeBipartiteNpComplete.RootState × ReadabilityThreeBipartiteNpComplete.RootState) => (ReadabilityThreeBipartiteNpComplete.mergeState p.1 p.2).toFinset"
+        }
+      ],
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.RTree.states",
+      "type": "ReadabilityThreeBipartiteNpComplete.RTree → Finset ReadabilityThreeBipartiteNpComplete.RootState",
+      "value": "fun (x : ReadabilityThreeBipartiteNpComplete.RTree) =>\n  ReadabilityThreeBipartiteNpComplete.RTree.brecOn x ReadabilityThreeBipartiteNpComplete.RTree.states._f"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.ReadLe",
+      "type": "{V : Type u_1} → SimpleGraph V → (V → Bool) → ℕ → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (side : V → Bool) (k : ℕ) =>\n  ∃ (ℓ : V → List ℕ), ReadabilityThreeBipartiteNpComplete.IsLabeling G side ℓ ∧ ∀ (x : V), (ℓ x).length ≤ k"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.RootState",
+      "type": "Type",
+      "value": "ReadabilityThreeBipartiteNpComplete.S1 × ReadabilityThreeBipartiteNpComplete.S2 × ReadabilityThreeBipartiteNpComplete.S3"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.RootState.Valid",
+      "type": "ReadabilityThreeBipartiteNpComplete.RootState → Prop",
+      "value": "fun (s : ReadabilityThreeBipartiteNpComplete.RootState) =>\n  (s.2.1 = ReadabilityThreeBipartiteNpComplete.S2.L2 → s.1 = ReadabilityThreeBipartiteNpComplete.S1.zero) ∧\n    (s.2.2 = ReadabilityThreeBipartiteNpComplete.S3.ML → s.2.1 = ReadabilityThreeBipartiteNpComplete.S2.zero)"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [],
+          "name": "ReadabilityThreeBipartiteNpComplete.S1.zero",
+          "type": "ReadabilityThreeBipartiteNpComplete.S1"
+        },
+        {
+          "arguments": [],
+          "name": "ReadabilityThreeBipartiteNpComplete.S1.L1",
+          "type": "ReadabilityThreeBipartiteNpComplete.S1"
+        },
+        {
+          "arguments": [],
+          "name": "ReadabilityThreeBipartiteNpComplete.S1.L2",
+          "type": "ReadabilityThreeBipartiteNpComplete.S1"
+        },
+        {
+          "arguments": [],
+          "name": "ReadabilityThreeBipartiteNpComplete.S1.C",
+          "type": "ReadabilityThreeBipartiteNpComplete.S1"
+        }
+      ],
+      "kind": "inductive",
+      "name": "ReadabilityThreeBipartiteNpComplete.S1",
+      "type": "Type"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [],
+          "name": "ReadabilityThreeBipartiteNpComplete.S2.zero",
+          "type": "ReadabilityThreeBipartiteNpComplete.S2"
+        },
+        {
+          "arguments": [],
+          "name": "ReadabilityThreeBipartiteNpComplete.S2.L1F",
+          "type": "ReadabilityThreeBipartiteNpComplete.S2"
+        },
+        {
+          "arguments": [],
+          "name": "ReadabilityThreeBipartiteNpComplete.S2.L1L",
+          "type": "ReadabilityThreeBipartiteNpComplete.S2"
+        },
+        {
+          "arguments": [],
+          "name": "ReadabilityThreeBipartiteNpComplete.S2.L2",
+          "type": "ReadabilityThreeBipartiteNpComplete.S2"
+        },
+        {
+          "arguments": [],
+          "name": "ReadabilityThreeBipartiteNpComplete.S2.C",
+          "type": "ReadabilityThreeBipartiteNpComplete.S2"
+        }
+      ],
+      "kind": "inductive",
+      "name": "ReadabilityThreeBipartiteNpComplete.S2",
+      "type": "Type"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [],
+          "name": "ReadabilityThreeBipartiteNpComplete.S3.zero",
+          "type": "ReadabilityThreeBipartiteNpComplete.S3"
+        },
+        {
+          "arguments": [],
+          "name": "ReadabilityThreeBipartiteNpComplete.S3.MF",
+          "type": "ReadabilityThreeBipartiteNpComplete.S3"
+        },
+        {
+          "arguments": [],
+          "name": "ReadabilityThreeBipartiteNpComplete.S3.ML",
+          "type": "ReadabilityThreeBipartiteNpComplete.S3"
+        }
+      ],
+      "kind": "inductive",
+      "name": "ReadabilityThreeBipartiteNpComplete.S3",
+      "type": "Type"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.Sat",
+      "type": "ReadabilityThreeBipartiteNpComplete.CNF3 → Prop",
+      "value": "fun (Φ : ReadabilityThreeBipartiteNpComplete.CNF3) => ∃ (α : ℕ → Bool), ∀ C ∈ Φ, ∃ l ∈ C.lits, α l.1 = l.2"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.T32",
+      "type": "ReadabilityThreeBipartiteNpComplete.RTree",
+      "value": "ReadabilityThreeBipartiteNpComplete.tP2.merge\n  (ReadabilityThreeBipartiteNpComplete.tLB.merge\n    (ReadabilityThreeBipartiteNpComplete.tLB.merge ReadabilityThreeBipartiteNpComplete.tLB))"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.T61",
+      "type": "ReadabilityThreeBipartiteNpComplete.RTree",
+      "value": "ReadabilityThreeBipartiteNpComplete.G53.merge\n  (ReadabilityThreeBipartiteNpComplete.G53.merge ReadabilityThreeBipartiteNpComplete.G53)"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.TwinFree",
+      "type": "{V : Type u_1} → SimpleGraph V → (V → Bool) → Prop",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (side : V → Bool) =>\n  ∀ (x y : V), side x = side y → G.neighborSet x = G.neighborSet y → x = y"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.attach",
+      "type": "ReadabilityThreeBipartiteNpComplete.RTree → ℕ → ReadabilityThreeBipartiteNpComplete.Bld Unit",
+      "value": "fun (T : ReadabilityThreeBipartiteNpComplete.RTree) (h : ℕ) => do\n  let base ← modifyGet fun (s : ℕ × List (ℕ × ℕ)) => (s.1, s.1 + T.n, s.2)\n  forIn T.edges PUnit.unit fun (e : ℕ × ℕ) (__s : PUnit.{1}) => do\n      ReadabilityThreeBipartiteNpComplete.edge (if e.1 = 0 then h else base + e.1 - 1)\n          (if e.2 = 0 then h else base + e.2 - 1)\n      pure (ForInStep.yield PUnit.unit)\n  pure ()"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.build",
+      "type": "ReadabilityThreeBipartiteNpComplete.CNF3 → ℕ → ReadabilityThreeBipartiteNpComplete.Bld Unit",
+      "value": "fun (Φ : ReadabilityThreeBipartiteNpComplete.CNF3) (k : ℕ) => do\n  let occs ←\n    List.mapM\n        (fun (C : ReadabilityThreeBipartiteNpComplete.Clause) => do\n          let q ← ReadabilityThreeBipartiteNpComplete.fresh\n          List.mapM\n              (fun (l : ReadabilityThreeBipartiteNpComplete.Lit) => do\n                let f ← ReadabilityThreeBipartiteNpComplete.fresh\n                ReadabilityThreeBipartiteNpComplete.edge q f\n                pure (l, f))\n              C.lits)\n        Φ\n  have occ : List (ReadabilityThreeBipartiteNpComplete.Lit × ℕ) := occs.flatten\n  forIn (ReadabilityThreeBipartiteNpComplete.vars Φ) PUnit.unit fun (i : ℕ) (__s : PUnit.{1}) => do\n      let gp ← ReadabilityThreeBipartiteNpComplete.node\n      let f0 ← ReadabilityThreeBipartiteNpComplete.fresh\n      let gm ← ReadabilityThreeBipartiteNpComplete.node\n      ReadabilityThreeBipartiteNpComplete.edge gp f0\n      ReadabilityThreeBipartiteNpComplete.edge f0 gm\n      forIn [(gp, true), (gm, false)] PUnit.unit fun (x : ℕ × Bool) (__s : PUnit.{1}) =>\n          match x with\n          | (root, s) => do\n            let leaves ← ReadabilityThreeBipartiteNpComplete.fanout root (ReadabilityThreeBipartiteNpComplete.depth Φ)\n            have ports : List ℕ :=\n              List.map Prod.snd\n                (List.filter (fun (o : ReadabilityThreeBipartiteNpComplete.Lit × ℕ) => o.1 == (i, s)) occ)\n            forIn (List.range leaves.length) PUnit.unit fun (t : ℕ) (__s : PUnit.{1}) =>\n                match ports[t]? with\n                | some f => do\n                  ReadabilityThreeBipartiteNpComplete.wire leaves[t]! f k\n                  pure (ForInStep.yield PUnit.unit)\n                | none => do\n                  let a ← ReadabilityThreeBipartiteNpComplete.fresh\n                  let b ← ReadabilityThreeBipartiteNpComplete.fresh\n                  ReadabilityThreeBipartiteNpComplete.edge leaves[t]! a\n                  ReadabilityThreeBipartiteNpComplete.edge a b\n                  pure (ForInStep.yield PUnit.unit)\n            pure (ForInStep.yield PUnit.unit)\n      pure (ForInStep.yield PUnit.unit)\n  pure ()"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.colourClass",
+      "type": "{V : Type u_1} → SimpleGraph V → (Sym2 V → Fin 3) → Fin 3 → SimpleGraph V",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (c : Sym2 V → Fin 3) (i : Fin 3) =>\n  SimpleGraph.fromEdgeSet {e : Sym2 V | e ∈ G.edgeSet ∧ c e = i}"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.connectify",
+      "type": "ReadabilityThreeBipartiteNpComplete.CNF3 → ReadabilityThreeBipartiteNpComplete.CNF3",
+      "value": "fun (Φ : ReadabilityThreeBipartiteNpComplete.CNF3) =>\n  Φ ++\n    List.map\n      (fun (i : ℕ) => ((i, true), (i, false), List.foldr max 0 (ReadabilityThreeBipartiteNpComplete.vars Φ) + 1, true))\n      (ReadabilityThreeBipartiteNpComplete.vars Φ)"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.depth",
+      "type": "ReadabilityThreeBipartiteNpComplete.CNF3 → ℕ",
+      "value": "fun (Φ : ReadabilityThreeBipartiteNpComplete.CNF3) => max 1 (Nat.clog 2 (ReadabilityThreeBipartiteNpComplete.maxOcc Φ))"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.edge",
+      "type": "ℕ → ℕ → ReadabilityThreeBipartiteNpComplete.Bld Unit",
+      "value": "fun (a b : ℕ) => modify fun (s : ℕ × List (ℕ × ℕ)) => (s.1, (a, b) :: s.2)"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.edgeGraph",
+      "type": "(n : ℕ) → List (ℕ × ℕ) → SimpleGraph (Fin n)",
+      "value": "fun (n : ℕ) (E : List (ℕ × ℕ)) => SimpleGraph.fromRel fun (a b : Fin n) => (↑a, ↑b) ∈ E",
+      "value_typed": "fun (n : ℕ) (E : List (ℕ × ℕ)) => SimpleGraph.fromRel fun (a b : Fin n) => ((↑a : ℕ), (↑b : ℕ)) ∈ E"
+    },
+    {
+      "equations": [
+        {
+          "name": "ReadabilityThreeBipartiteNpComplete.fanout.eq_1",
+          "statement": "∀ (root : ℕ), ReadabilityThreeBipartiteNpComplete.fanout root 0 = pure [root]"
+        },
+        {
+          "name": "ReadabilityThreeBipartiteNpComplete.fanout.eq_2",
+          "statement": "∀ (root d : ℕ),\n  ReadabilityThreeBipartiteNpComplete.fanout root d.succ = do\n    let z ← ReadabilityThreeBipartiteNpComplete.fresh\n    ReadabilityThreeBipartiteNpComplete.edge root z\n    let fL ← ReadabilityThreeBipartiteNpComplete.fresh\n    let gL ← ReadabilityThreeBipartiteNpComplete.node\n    ReadabilityThreeBipartiteNpComplete.edge z fL\n    ReadabilityThreeBipartiteNpComplete.edge fL gL\n    let fR ← ReadabilityThreeBipartiteNpComplete.fresh\n    let gR ← ReadabilityThreeBipartiteNpComplete.node\n    ReadabilityThreeBipartiteNpComplete.edge z fR\n    ReadabilityThreeBipartiteNpComplete.edge fR gR\n    let __do_lift ← ReadabilityThreeBipartiteNpComplete.fanout gL d\n    let __do_lift_1 ← ReadabilityThreeBipartiteNpComplete.fanout gR d\n    pure (__do_lift ++ __do_lift_1)"
+        }
+      ],
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.fanout",
+      "type": "ℕ → ℕ → ReadabilityThreeBipartiteNpComplete.Bld (List ℕ)",
+      "value": "fun (root x : ℕ) =>\n  Nat.brecOn (motive := fun (x : ℕ) => ℕ → ReadabilityThreeBipartiteNpComplete.Bld (List ℕ)) x\n    ReadabilityThreeBipartiteNpComplete.fanout._f root"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.fresh",
+      "type": "ReadabilityThreeBipartiteNpComplete.Bld ℕ",
+      "value": "modifyGet fun (s : ℕ × List (ℕ × ℕ)) => (s.1, s.1 + 1, s.2)"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.gadgetCode",
+      "type": "ReadabilityThreeBipartiteNpComplete.CNF3 → ℕ → ℕ × List (ℕ × ℕ)",
+      "value": "fun (Φ : ReadabilityThreeBipartiteNpComplete.CNF3) (k : ℕ) =>\n  (StateT.run (ReadabilityThreeBipartiteNpComplete.build Φ k) (0, [])).2"
+    },
+    {
+      "equations": [
+        {
+          "name": "ReadabilityThreeBipartiteNpComplete.instDecidableEqS1.eq_1",
+          "statement": "∀ (x y : ReadabilityThreeBipartiteNpComplete.S1), ReadabilityThreeBipartiteNpComplete.instDecidableEqS1 x y = if h : x.ctorIdx = y.ctorIdx then isTrue ⋯ else isFalse ⋯"
+        }
+      ],
+      "kind": "instance",
+      "name": "ReadabilityThreeBipartiteNpComplete.instDecidableEqS1",
+      "type": "DecidableEq ReadabilityThreeBipartiteNpComplete.S1",
+      "value": "fun (x y : ReadabilityThreeBipartiteNpComplete.S1) => if h : x.ctorIdx = y.ctorIdx then isTrue ⋯ else isFalse ⋯"
+    },
+    {
+      "equations": [
+        {
+          "name": "ReadabilityThreeBipartiteNpComplete.instDecidableEqS2.eq_1",
+          "statement": "∀ (x y : ReadabilityThreeBipartiteNpComplete.S2), ReadabilityThreeBipartiteNpComplete.instDecidableEqS2 x y = if h : x.ctorIdx = y.ctorIdx then isTrue ⋯ else isFalse ⋯"
+        }
+      ],
+      "kind": "instance",
+      "name": "ReadabilityThreeBipartiteNpComplete.instDecidableEqS2",
+      "type": "DecidableEq ReadabilityThreeBipartiteNpComplete.S2",
+      "value": "fun (x y : ReadabilityThreeBipartiteNpComplete.S2) => if h : x.ctorIdx = y.ctorIdx then isTrue ⋯ else isFalse ⋯"
+    },
+    {
+      "equations": [
+        {
+          "name": "ReadabilityThreeBipartiteNpComplete.instDecidableEqS3.eq_1",
+          "statement": "∀ (x y : ReadabilityThreeBipartiteNpComplete.S3), ReadabilityThreeBipartiteNpComplete.instDecidableEqS3 x y = if h : x.ctorIdx = y.ctorIdx then isTrue ⋯ else isFalse ⋯"
+        }
+      ],
+      "kind": "instance",
+      "name": "ReadabilityThreeBipartiteNpComplete.instDecidableEqS3",
+      "type": "DecidableEq ReadabilityThreeBipartiteNpComplete.S3",
+      "value": "fun (x y : ReadabilityThreeBipartiteNpComplete.S3) => if h : x.ctorIdx = y.ctorIdx then isTrue ⋯ else isFalse ⋯"
+    },
+    {
+      "equations": [
+        {
+          "name": "ReadabilityThreeBipartiteNpComplete.instDecidablePredRootStateValid.eq_1",
+          "statement": "∀ (s : ReadabilityThreeBipartiteNpComplete.RootState), ReadabilityThreeBipartiteNpComplete.instDecidablePredRootStateValid s = { decide := decide (s.2.1 = ReadabilityThreeBipartiteNpComplete.S2.L2 → s.1 = ReadabilityThreeBipartiteNpComplete.S1.zero) && decide (s.2.2 = ReadabilityThreeBipartiteNpComplete.S3.ML → s.2.1 = ReadabilityThreeBipartiteNpComplete.S2.zero), reflects_decide := ⋯ }"
+        }
+      ],
+      "kind": "instance",
+      "name": "ReadabilityThreeBipartiteNpComplete.instDecidablePredRootStateValid",
+      "type": "DecidablePred ReadabilityThreeBipartiteNpComplete.RootState.Valid",
+      "value": "fun (s : ReadabilityThreeBipartiteNpComplete.RootState) =>\n  {\n    decide :=\n      decide (s.2.1 = ReadabilityThreeBipartiteNpComplete.S2.L2 → s.1 = ReadabilityThreeBipartiteNpComplete.S1.zero) &&\n        decide\n          (s.2.2 = ReadabilityThreeBipartiteNpComplete.S3.ML → s.2.1 = ReadabilityThreeBipartiteNpComplete.S2.zero),\n    reflects_decide := ⋯ }"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.liftStates",
+      "type": "ReadabilityThreeBipartiteNpComplete.RootState → List ReadabilityThreeBipartiteNpComplete.RootState",
+      "value": "fun (u : ReadabilityThreeBipartiteNpComplete.RootState) =>\n  ((if u.1 ≠ ReadabilityThreeBipartiteNpComplete.S1.L2 ∧ u.2.1 ≠ ReadabilityThreeBipartiteNpComplete.S2.L2 then\n        [(if u.1 = ReadabilityThreeBipartiteNpComplete.S1.zero then ReadabilityThreeBipartiteNpComplete.S1.L1\n            else ReadabilityThreeBipartiteNpComplete.S1.L2,\n            ReadabilityThreeBipartiteNpComplete.S2.zero, ReadabilityThreeBipartiteNpComplete.S3.zero)]\n      else []) ++\n      if\n          u.2.1 ≠ ReadabilityThreeBipartiteNpComplete.S2.L2 ∧\n            u.2.1 ≠ ReadabilityThreeBipartiteNpComplete.S2.L1L ∧ u.2.2 ≠ ReadabilityThreeBipartiteNpComplete.S3.ML then\n        [(ReadabilityThreeBipartiteNpComplete.S1.zero,\n            if u.2.1 = ReadabilityThreeBipartiteNpComplete.S2.zero then\n              if u.1 = ReadabilityThreeBipartiteNpComplete.S1.zero then ReadabilityThreeBipartiteNpComplete.S2.L1F\n              else ReadabilityThreeBipartiteNpComplete.S2.L1L\n            else ReadabilityThreeBipartiteNpComplete.S2.L2,\n            ReadabilityThreeBipartiteNpComplete.S3.zero)]\n      else []) ++\n    if u.2.2 = ReadabilityThreeBipartiteNpComplete.S3.zero then\n      [(ReadabilityThreeBipartiteNpComplete.S1.zero, ReadabilityThreeBipartiteNpComplete.S2.zero,\n          if u.2.1 = ReadabilityThreeBipartiteNpComplete.S2.zero then ReadabilityThreeBipartiteNpComplete.S3.MF\n          else ReadabilityThreeBipartiteNpComplete.S3.ML)]\n    else []"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.maxOcc",
+      "type": "ReadabilityThreeBipartiteNpComplete.CNF3 → ℕ",
+      "value": "fun (Φ : ReadabilityThreeBipartiteNpComplete.CNF3) =>\n  List.foldr max 0\n    (List.map\n      (fun (l : ReadabilityThreeBipartiteNpComplete.Lit) =>\n        List.count l (List.flatMap ReadabilityThreeBipartiteNpComplete.Clause.lits Φ))\n      (List.flatMap ReadabilityThreeBipartiteNpComplete.Clause.lits Φ))"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.merge1",
+      "type": "ReadabilityThreeBipartiteNpComplete.S1 →\n  ReadabilityThreeBipartiteNpComplete.S1 → Option ReadabilityThreeBipartiteNpComplete.S1",
+      "value": "fun (x x_1 : ReadabilityThreeBipartiteNpComplete.S1) =>\n  match x, x_1 with\n  | ReadabilityThreeBipartiteNpComplete.S1.zero, b => some b\n  | a, ReadabilityThreeBipartiteNpComplete.S1.zero => some a\n  | ReadabilityThreeBipartiteNpComplete.S1.L1, ReadabilityThreeBipartiteNpComplete.S1.L1 =>\n    some ReadabilityThreeBipartiteNpComplete.S1.C\n  | ReadabilityThreeBipartiteNpComplete.S1.L1, ReadabilityThreeBipartiteNpComplete.S1.C =>\n    some ReadabilityThreeBipartiteNpComplete.S1.C\n  | ReadabilityThreeBipartiteNpComplete.S1.C, ReadabilityThreeBipartiteNpComplete.S1.L1 =>\n    some ReadabilityThreeBipartiteNpComplete.S1.C\n  | ReadabilityThreeBipartiteNpComplete.S1.C, ReadabilityThreeBipartiteNpComplete.S1.C =>\n    some ReadabilityThreeBipartiteNpComplete.S1.C\n  | x, x_2 => none"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.merge2",
+      "type": "ReadabilityThreeBipartiteNpComplete.S2 →\n  ReadabilityThreeBipartiteNpComplete.S2 → Option ReadabilityThreeBipartiteNpComplete.S2",
+      "value": "fun (x x_1 : ReadabilityThreeBipartiteNpComplete.S2) =>\n  match x, x_1 with\n  | ReadabilityThreeBipartiteNpComplete.S2.zero, b => some b\n  | a, ReadabilityThreeBipartiteNpComplete.S2.zero => some a\n  | ReadabilityThreeBipartiteNpComplete.S2.L1F, ReadabilityThreeBipartiteNpComplete.S2.L1F =>\n    some ReadabilityThreeBipartiteNpComplete.S2.C\n  | ReadabilityThreeBipartiteNpComplete.S2.L1F, ReadabilityThreeBipartiteNpComplete.S2.C =>\n    some ReadabilityThreeBipartiteNpComplete.S2.C\n  | ReadabilityThreeBipartiteNpComplete.S2.C, ReadabilityThreeBipartiteNpComplete.S2.L1F =>\n    some ReadabilityThreeBipartiteNpComplete.S2.C\n  | ReadabilityThreeBipartiteNpComplete.S2.C, ReadabilityThreeBipartiteNpComplete.S2.C =>\n    some ReadabilityThreeBipartiteNpComplete.S2.C\n  | x, x_2 => none"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.merge3",
+      "type": "ReadabilityThreeBipartiteNpComplete.S3 →\n  ReadabilityThreeBipartiteNpComplete.S3 → Option ReadabilityThreeBipartiteNpComplete.S3",
+      "value": "fun (x x_1 : ReadabilityThreeBipartiteNpComplete.S3) =>\n  match x, x_1 with\n  | ReadabilityThreeBipartiteNpComplete.S3.zero, b => some b\n  | a, ReadabilityThreeBipartiteNpComplete.S3.zero => some a\n  | x, x_2 => none"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.mergeState",
+      "type": "ReadabilityThreeBipartiteNpComplete.RootState →\n  ReadabilityThreeBipartiteNpComplete.RootState → Option ReadabilityThreeBipartiteNpComplete.RootState",
+      "value": "fun (a b : ReadabilityThreeBipartiteNpComplete.RootState) =>\n  match ReadabilityThreeBipartiteNpComplete.merge1 a.1 b.1, ReadabilityThreeBipartiteNpComplete.merge2 a.2.1 b.2.1,\n    ReadabilityThreeBipartiteNpComplete.merge3 a.2.2 b.2.2 with\n  | some x, some y, some z =>\n    if ReadabilityThreeBipartiteNpComplete.RootState.Valid (x, y, z) then some (x, y, z) else none\n  | x, x_1, x_2 => none"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.node",
+      "type": "ReadabilityThreeBipartiteNpComplete.Bld ℕ",
+      "value": "do\n  let h ← ReadabilityThreeBipartiteNpComplete.fresh\n  ReadabilityThreeBipartiteNpComplete.attach ReadabilityThreeBipartiteNpComplete.G53 h\n  pure h"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.padK",
+      "type": "ℕ → ℕ",
+      "value": "fun (g : ℕ) => (g + 7) / 8"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.readability",
+      "type": "{V : Type u_1} → SimpleGraph V → (V → Bool) → ℕ",
+      "value": "fun {V : Type u_1} (G : SimpleGraph V) (side : V → Bool) =>\n  sInf {k : ℕ | ReadabilityThreeBipartiteNpComplete.ReadLe G side k}"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.red",
+      "type": "(Φ : ReadabilityThreeBipartiteNpComplete.CNF3) →\n  (g : ℕ) → SimpleGraph (Fin (ReadabilityThreeBipartiteNpComplete.redCode Φ g).1)",
+      "value": "fun (Φ : ReadabilityThreeBipartiteNpComplete.CNF3) (g : ℕ) =>\n  ReadabilityThreeBipartiteNpComplete.edgeGraph (ReadabilityThreeBipartiteNpComplete.redCode Φ g).1\n    (ReadabilityThreeBipartiteNpComplete.redCode Φ g).2"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.redCode",
+      "type": "ReadabilityThreeBipartiteNpComplete.CNF3 → ℕ → ℕ × List (ℕ × ℕ)",
+      "value": "fun (Φ : ReadabilityThreeBipartiteNpComplete.CNF3) (g : ℕ) =>\n  ReadabilityThreeBipartiteNpComplete.gadgetCode (ReadabilityThreeBipartiteNpComplete.connectify Φ)\n    (ReadabilityThreeBipartiteNpComplete.padK g)"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.tA",
+      "type": "ReadabilityThreeBipartiteNpComplete.RTree",
+      "value": "ReadabilityThreeBipartiteNpComplete.tP2.merge ReadabilityThreeBipartiteNpComplete.tP3"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.tB",
+      "type": "ReadabilityThreeBipartiteNpComplete.RTree",
+      "value": "ReadabilityThreeBipartiteNpComplete.tP2.merge\n  (ReadabilityThreeBipartiteNpComplete.tLA.merge ReadabilityThreeBipartiteNpComplete.tLA)"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.tC",
+      "type": "ReadabilityThreeBipartiteNpComplete.RTree",
+      "value": "ReadabilityThreeBipartiteNpComplete.tP2.merge\n  (ReadabilityThreeBipartiteNpComplete.tLA.merge ReadabilityThreeBipartiteNpComplete.tLB)"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.tD",
+      "type": "ReadabilityThreeBipartiteNpComplete.RTree",
+      "value": "ReadabilityThreeBipartiteNpComplete.tP2.merge\n  (ReadabilityThreeBipartiteNpComplete.tP3.merge ReadabilityThreeBipartiteNpComplete.tLC)"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.tLA",
+      "type": "ReadabilityThreeBipartiteNpComplete.RTree",
+      "value": "ReadabilityThreeBipartiteNpComplete.tA.lift"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.tLB",
+      "type": "ReadabilityThreeBipartiteNpComplete.RTree",
+      "value": "ReadabilityThreeBipartiteNpComplete.tB.lift"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.tLC",
+      "type": "ReadabilityThreeBipartiteNpComplete.RTree",
+      "value": "ReadabilityThreeBipartiteNpComplete.tC.lift"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.tP2",
+      "type": "ReadabilityThreeBipartiteNpComplete.RTree",
+      "value": "ReadabilityThreeBipartiteNpComplete.RTree.leaf.lift"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.tP3",
+      "type": "ReadabilityThreeBipartiteNpComplete.RTree",
+      "value": "ReadabilityThreeBipartiteNpComplete.tP2.lift"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.vars",
+      "type": "ReadabilityThreeBipartiteNpComplete.CNF3 → List ℕ",
+      "value": "fun (Φ : ReadabilityThreeBipartiteNpComplete.CNF3) =>\n  (List.map Prod.fst (List.flatMap ReadabilityThreeBipartiteNpComplete.Clause.lits Φ)).dedup"
+    },
+    {
+      "kind": "def",
+      "name": "ReadabilityThreeBipartiteNpComplete.wire",
+      "type": "ℕ → ℕ → ℕ → ReadabilityThreeBipartiteNpComplete.Bld Unit",
+      "value": "fun (leaf port k : ℕ) =>\n  have prev := leaf;\n  do\n  let __s ←\n    forIn (List.range (2 * k)) prev fun (x __s : ℕ) =>\n        have prev := __s;\n        do\n        let u ← ReadabilityThreeBipartiteNpComplete.fresh\n        let h ← ReadabilityThreeBipartiteNpComplete.node\n        ReadabilityThreeBipartiteNpComplete.edge prev u\n        ReadabilityThreeBipartiteNpComplete.edge u h\n        have prev : ℕ := h\n        pure (ForInStep.yield prev)\n  have prev : ℕ := __s\n  ReadabilityThreeBipartiteNpComplete.edge prev port"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "ReadabilityThreeBipartiteNpComplete.HasS1",
+      "details": [
+        "Set.encard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ReadabilityThreeBipartiteNpComplete.HasS2",
+      "details": [
+        "Set.encard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ReadabilityThreeBipartiteNpComplete.IsGoodPartition",
+      "details": [
+        "Set.encard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ReadabilityThreeBipartiteNpComplete.MaxDegreeLe",
+      "details": [
+        "Set.encard"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ReadabilityThreeBipartiteNpComplete.attach",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ReadabilityThreeBipartiteNpComplete.build",
+      "details": [
+        "GetElem?.getElem!"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "ReadabilityThreeBipartiteNpComplete.gap_one_sided",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ReadabilityThreeBipartiteNpComplete.gap_two_sided",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ReadabilityThreeBipartiteNpComplete.overlapsB",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "ReadabilityThreeBipartiteNpComplete.padK",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "ReadabilityThreeBipartiteNpComplete.readability",
+      "details": [
+        "InfSet.sInf"
+      ],
+      "kind": "junk_value_api"
+    }
+  ],
+  "kind": "ourotrix-fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "ReadabilityThreeBipartiteNpComplete.Spec",
+  "theorems": [
+    {
+      "name": "ReadabilityThreeBipartiteNpComplete.automaton_exact",
+      "statement": "∀ (T : ReadabilityThreeBipartiteNpComplete.RTree) (s : ReadabilityThreeBipartiteNpComplete.RootState), s ∈ T.states ↔ ∃ (c : Sym2 (Fin (T.n + 1)) → Fin 3), ReadabilityThreeBipartiteNpComplete.IsGoodPartition T.graph c ∧ ReadabilityThreeBipartiteNpComplete.HasRootState T.graph c 0 s",
+      "statement_sha256": "28b116cad8778208bd8bd5415bf7061e26b6f55bad1f16f6129c3eaf7c68a91a"
+    },
+    {
+      "name": "ReadabilityThreeBipartiteNpComplete.clause_sound",
+      "statement": "∀ {V : Type u_1} (G : SimpleGraph V) (φ₁ φ₂ φ₃ : Fin (ReadabilityThreeBipartiteNpComplete.G53.n + 1) → V) (q f₁ f₂ f₃ a₁ a₂ a₃ : V), G.neighborSet q = {f₁, f₂, f₃} → f₁ ≠ f₂ → f₁ ≠ f₃ → f₂ ≠ f₃ → G.neighborSet f₁ = {q, φ₁ 0} → q ≠ φ₁ 0 → G.neighborSet f₂ = {q, φ₂ 0} → q ≠ φ₂ 0 → G.neighborSet f₃ = {q, φ₃ 0} → q ≠ φ₃ 0 → ReadabilityThreeBipartiteNpComplete.IsG53Node G φ₁ f₁ a₁ → ReadabilityThreeBipartiteNpComplete.IsG53Node G φ₂ f₂ a₂ → ReadabilityThreeBipartiteNpComplete.IsG53Node G φ₃ f₃ a₃ → ∀ (c : Sym2 V → Fin 3), ReadabilityThreeBipartiteNpComplete.IsGoodPartition G c → ¬(ReadabilityThreeBipartiteNpComplete.ModeOne G c (φ₁ 0) f₁ a₁ ∧ ReadabilityThreeBipartiteNpComplete.ModeOne G c (φ₂ 0) f₂ a₂ ∧ ReadabilityThreeBipartiteNpComplete.ModeOne G c (φ₃ 0) f₃ a₃)",
+      "statement_sha256": "df0d406fa33077681c10287b2d8aba8a3bfc50ccda7168324baa9a872a735047"
+    },
+    {
+      "name": "ReadabilityThreeBipartiteNpComplete.fanout_one",
+      "statement": "∀ {V : Type u_1} (G : SimpleGraph V) (φ₀ φL φR : Fin (ReadabilityThreeBipartiteNpComplete.G53.n + 1) → V) (z fL fR x₀ yL yR : V), ReadabilityThreeBipartiteNpComplete.IsFanout G φ₀ φL φR z fL fR x₀ yL yR → ∀ (c : Sym2 V → Fin 3), ReadabilityThreeBipartiteNpComplete.IsGoodPartition G c → ReadabilityThreeBipartiteNpComplete.ModeOne G c (φ₀ 0) z x₀ → ReadabilityThreeBipartiteNpComplete.ModeOne G c (φL 0) fL yL ∧ ReadabilityThreeBipartiteNpComplete.ModeOne G c (φR 0) fR yR",
+      "statement_sha256": "e5a82b56c93990e9415d18102a66de02b21950701178c291feda53d728ce4a92"
+    },
+    {
+      "name": "ReadabilityThreeBipartiteNpComplete.fanout_zero",
+      "statement": "∀ {V : Type u_1} (G : SimpleGraph V) (φ₀ φL φR : Fin (ReadabilityThreeBipartiteNpComplete.G53.n + 1) → V) (z fL fR x₀ yL yR : V), ReadabilityThreeBipartiteNpComplete.IsFanout G φ₀ φL φR z fL fR x₀ yL yR → ∀ (c : Sym2 V → Fin 3), ReadabilityThreeBipartiteNpComplete.IsGoodPartition G c → ¬ReadabilityThreeBipartiteNpComplete.ModeOne G c (φ₀ 0) z x₀ → ¬(ReadabilityThreeBipartiteNpComplete.ModeOne G c (φL 0) fL yL ∧ ReadabilityThreeBipartiteNpComplete.ModeOne G c (φR 0) fR yR)",
+      "statement_sha256": "d1b9f6c44cf7b96770f827c1546c8451312140c94be8715f3bf8ab19d6bd393c"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ReadabilityThreeBipartiteNpComplete.gap_one_sided",
+      "statement": "∀ (Φ : ReadabilityThreeBipartiteNpComplete.CNF3) (g : ℕ), 8 ≤ g → ∀ (side : Fin (ReadabilityThreeBipartiteNpComplete.redCode Φ g).1 → Bool), ReadabilityThreeBipartiteNpComplete.IsBip (ReadabilityThreeBipartiteNpComplete.red Φ g) side → ∀ (ρ A : ℝ), ρ < 4 / 3 → ↑(ReadabilityThreeBipartiteNpComplete.readability (ReadabilityThreeBipartiteNpComplete.red Φ g) side) ≤ A → A ≤ ρ * ↑(ReadabilityThreeBipartiteNpComplete.readability (ReadabilityThreeBipartiteNpComplete.red Φ g) side) → (ReadabilityThreeBipartiteNpComplete.Sat Φ ↔ A < 4)",
+      "statement_sha256": "6544d78b7b8566e085d0f2e017025d5b9bc033bc7cf1de32bf50c1da3977f0cc",
+      "statement_typed": "∀ (Φ : ReadabilityThreeBipartiteNpComplete.CNF3) (g : ℕ), 8 ≤ g → ∀ (side : Fin (ReadabilityThreeBipartiteNpComplete.redCode Φ g).1 → Bool), ReadabilityThreeBipartiteNpComplete.IsBip (ReadabilityThreeBipartiteNpComplete.red Φ g) side → ∀ (ρ A : ℝ), ρ < 4 / 3 → (↑(ReadabilityThreeBipartiteNpComplete.readability (ReadabilityThreeBipartiteNpComplete.red Φ g) side) : ℝ) ≤ A → A ≤ ρ * (↑(ReadabilityThreeBipartiteNpComplete.readability (ReadabilityThreeBipartiteNpComplete.red Φ g) side) : ℝ) → (ReadabilityThreeBipartiteNpComplete.Sat Φ ↔ A < 4)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "ReadabilityThreeBipartiteNpComplete.gap_two_sided",
+      "statement": "∀ (Φ : ReadabilityThreeBipartiteNpComplete.CNF3) (g : ℕ), 8 ≤ g → ∀ (side : Fin (ReadabilityThreeBipartiteNpComplete.redCode Φ g).1 → Bool), ReadabilityThreeBipartiteNpComplete.IsBip (ReadabilityThreeBipartiteNpComplete.red Φ g) side → ∀ (ρ A : ℝ), 0 < ρ → ρ ^ 2 < 4 / 3 → ↑(ReadabilityThreeBipartiteNpComplete.readability (ReadabilityThreeBipartiteNpComplete.red Φ g) side) / ρ ≤ A → A ≤ ρ * ↑(ReadabilityThreeBipartiteNpComplete.readability (ReadabilityThreeBipartiteNpComplete.red Φ g) side) → (ReadabilityThreeBipartiteNpComplete.Sat Φ ↔ A < 4 / ρ)",
+      "statement_sha256": "bc6c18d5db0f9d1df07f75fd060f5b93f6c95a699891f9b30a0ad8cfda4eb952",
+      "statement_typed": "∀ (Φ : ReadabilityThreeBipartiteNpComplete.CNF3) (g : ℕ), 8 ≤ g → ∀ (side : Fin (ReadabilityThreeBipartiteNpComplete.redCode Φ g).1 → Bool), ReadabilityThreeBipartiteNpComplete.IsBip (ReadabilityThreeBipartiteNpComplete.red Φ g) side → ∀ (ρ A : ℝ), 0 < ρ → ρ ^ 2 < 4 / 3 → (↑(ReadabilityThreeBipartiteNpComplete.readability (ReadabilityThreeBipartiteNpComplete.red Φ g) side) : ℝ) / ρ ≤ A → A ≤ ρ * (↑(ReadabilityThreeBipartiteNpComplete.readability (ReadabilityThreeBipartiteNpComplete.red Φ g) side) : ℝ) → (ReadabilityThreeBipartiteNpComplete.Sat Φ ↔ A < 4 / ρ)"
+    },
+    {
+      "name": "ReadabilityThreeBipartiteNpComplete.inverter",
+      "statement": "∀ {V : Type u_1} (G : SimpleGraph V) (φ₁ φ₂ : Fin (ReadabilityThreeBipartiteNpComplete.G53.n + 1) → V) (f a₁ a₂ : V), ReadabilityThreeBipartiteNpComplete.IsG53Node G φ₁ f a₁ → ReadabilityThreeBipartiteNpComplete.IsG53Node G φ₂ f a₂ → φ₁ 0 ≠ φ₂ 0 → G.neighborSet f = {φ₁ 0, φ₂ 0} → ∀ (c : Sym2 V → Fin 3), ReadabilityThreeBipartiteNpComplete.IsGoodPartition G c → (ReadabilityThreeBipartiteNpComplete.ModeOne G c (φ₁ 0) f a₁ ↔ ¬ReadabilityThreeBipartiteNpComplete.ModeOne G c (φ₂ 0) f a₂)",
+      "statement_sha256": "e6268616ac6d636d2fe12f72b463aad5392a9e3f7dabfb23bc0db919f203e72a"
+    },
+    {
+      "name": "ReadabilityThreeBipartiteNpComplete.lower2_D",
+      "statement": "ReadabilityThreeBipartiteNpComplete.tD.n + 1 = 20 ∧ ∀ (side : Fin (ReadabilityThreeBipartiteNpComplete.tD.n + 1) → Bool), ReadabilityThreeBipartiteNpComplete.IsBip ReadabilityThreeBipartiteNpComplete.tD.graph side → ¬ReadabilityThreeBipartiteNpComplete.ReadLe ReadabilityThreeBipartiteNpComplete.tD.graph side 2",
+      "statement_sha256": "a1c493c8f4d814155673022b4379c3aebd96a00b00a3dc1f21573fd7de9c2109"
+    },
+    {
+      "name": "ReadabilityThreeBipartiteNpComplete.mode_dichotomy",
+      "statement": "∀ {V : Type u_1} (G : SimpleGraph V) (φ : Fin (ReadabilityThreeBipartiteNpComplete.G53.n + 1) → V) (e₁ e₂ : V), ReadabilityThreeBipartiteNpComplete.IsG53Node G φ e₁ e₂ → ∀ (c : Sym2 V → Fin 3), ReadabilityThreeBipartiteNpComplete.IsGoodPartition G c → Xor' (ReadabilityThreeBipartiteNpComplete.HasRootState ReadabilityThreeBipartiteNpComplete.G53.graph (c ∘ Sym2.map φ) 0 (ReadabilityThreeBipartiteNpComplete.S1.zero, ReadabilityThreeBipartiteNpComplete.S2.zero, ReadabilityThreeBipartiteNpComplete.S3.ML) ∧ ReadabilityThreeBipartiteNpComplete.ModeOne G c (φ 0) e₁ e₂) (ReadabilityThreeBipartiteNpComplete.HasRootState ReadabilityThreeBipartiteNpComplete.G53.graph (c ∘ Sym2.map φ) 0 (ReadabilityThreeBipartiteNpComplete.S1.L2, ReadabilityThreeBipartiteNpComplete.S2.zero, ReadabilityThreeBipartiteNpComplete.S3.zero) ∧ ¬(ReadabilityThreeBipartiteNpComplete.colourClass G c 0).Adj (φ 0) e₁ ∧ ¬(ReadabilityThreeBipartiteNpComplete.colourClass G c 0).Adj (φ 0) e₂)",
+      "statement_sha256": "eac1470843f84b38949520c27c3e1c563302f7b079c76690137f8c00cc8b3009"
+    },
+    {
+      "name": "ReadabilityThreeBipartiteNpComplete.padding",
+      "statement": "∀ {V : Type u_1} [Finite V] (G : SimpleGraph V) (side : V → Bool), ReadabilityThreeBipartiteNpComplete.IsBip G side → (ReadabilityThreeBipartiteNpComplete.ReadLe G side 3 ↔ ∃ (ℓ : V → List ℕ), ReadabilityThreeBipartiteNpComplete.IsLabeling G side ℓ ∧ ∀ (x : V), (ℓ x).length = 3)",
+      "statement_sha256": "08770c775260976925a3a627c8ddd9b00cd2eb4d900bca103e2c04625774bc04"
+    },
+    {
+      "name": "ReadabilityThreeBipartiteNpComplete.readLe_three_iff_certificate",
+      "statement": "∀ {V : Type u_1} [inst : Fintype V] (G : SimpleGraph V) (side : V → Bool), ReadabilityThreeBipartiteNpComplete.IsBip G side → (ReadabilityThreeBipartiteNpComplete.ReadLe G side 3 ↔ ∃ (ℓ : V → List (Fin (3 * Fintype.card V))), (ReadabilityThreeBipartiteNpComplete.IsLabeling G side fun (x : V) => List.map Fin.val (ℓ x)) ∧ ∀ (x : V), (ℓ x).length = 3)",
+      "statement_sha256": "64247ef9130cbd20d47b391121474d903f08486fa6e609d0e304f606eb81f667"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℕ∞"
+      ],
+      "name": "ReadabilityThreeBipartiteNpComplete.reduction",
+      "statement": "∀ (Φ : ReadabilityThreeBipartiteNpComplete.CNF3), Φ ≠ [] → ∀ (g : ℕ), 8 ≤ g → (ReadabilityThreeBipartiteNpComplete.red Φ g).Connected ∧ (∃ (side : Fin (ReadabilityThreeBipartiteNpComplete.redCode Φ g).1 → Bool), ReadabilityThreeBipartiteNpComplete.IsBip (ReadabilityThreeBipartiteNpComplete.red Φ g) side) ∧ (∀ (side : Fin (ReadabilityThreeBipartiteNpComplete.redCode Φ g).1 → Bool), ReadabilityThreeBipartiteNpComplete.IsBip (ReadabilityThreeBipartiteNpComplete.red Φ g) side → ReadabilityThreeBipartiteNpComplete.TwinFree (ReadabilityThreeBipartiteNpComplete.red Φ g) side ∧ ReadabilityThreeBipartiteNpComplete.MaxDegreeLe (ReadabilityThreeBipartiteNpComplete.red Φ g) 4 ∧ ↑g ≤ (ReadabilityThreeBipartiteNpComplete.red Φ g).egirth ∧ (ReadabilityThreeBipartiteNpComplete.Sat Φ ↔ ReadabilityThreeBipartiteNpComplete.ReadLe (ReadabilityThreeBipartiteNpComplete.red Φ g) side 3) ∧ ¬ReadabilityThreeBipartiteNpComplete.ReadLe (ReadabilityThreeBipartiteNpComplete.red Φ g) side 2) ∧ (ReadabilityThreeBipartiteNpComplete.redCode Φ g).1 ≤ 32000 * List.length Φ * (List.length Φ + g)",
+      "statement_sha256": "196ce935ff96c1b3e7c276faa645e5aec763e97b8dd2163fe6389cb60f555645",
+      "statement_typed": "∀ (Φ : ReadabilityThreeBipartiteNpComplete.CNF3), Φ ≠ [] → ∀ (g : ℕ), 8 ≤ g → (ReadabilityThreeBipartiteNpComplete.red Φ g).Connected ∧ (∃ (side : Fin (ReadabilityThreeBipartiteNpComplete.redCode Φ g).1 → Bool), ReadabilityThreeBipartiteNpComplete.IsBip (ReadabilityThreeBipartiteNpComplete.red Φ g) side) ∧ (∀ (side : Fin (ReadabilityThreeBipartiteNpComplete.redCode Φ g).1 → Bool), ReadabilityThreeBipartiteNpComplete.IsBip (ReadabilityThreeBipartiteNpComplete.red Φ g) side → ReadabilityThreeBipartiteNpComplete.TwinFree (ReadabilityThreeBipartiteNpComplete.red Φ g) side ∧ ReadabilityThreeBipartiteNpComplete.MaxDegreeLe (ReadabilityThreeBipartiteNpComplete.red Φ g) 4 ∧ (↑g : ℕ∞) ≤ (ReadabilityThreeBipartiteNpComplete.red Φ g).egirth ∧ (ReadabilityThreeBipartiteNpComplete.Sat Φ ↔ ReadabilityThreeBipartiteNpComplete.ReadLe (ReadabilityThreeBipartiteNpComplete.red Φ g) side 3) ∧ ¬ReadabilityThreeBipartiteNpComplete.ReadLe (ReadabilityThreeBipartiteNpComplete.red Φ g) side 2) ∧ (ReadabilityThreeBipartiteNpComplete.redCode Φ g).1 ≤ 32000 * List.length Φ * (List.length Φ + g)"
+    },
+    {
+      "name": "ReadabilityThreeBipartiteNpComplete.rootState_attached",
+      "statement": "∀ {V : Type u_1} (G : SimpleGraph V) (T : ReadabilityThreeBipartiteNpComplete.RTree) (φ : Fin (T.n + 1) → V), ReadabilityThreeBipartiteNpComplete.IsAttached G T φ → ∀ (c : Sym2 V → Fin 3), ReadabilityThreeBipartiteNpComplete.IsGoodPartition G c → ∃ s ∈ T.states, ReadabilityThreeBipartiteNpComplete.HasRootState T.graph (c ∘ Sym2.map φ) 0 s",
+      "statement_sha256": "846090d2a46fdaf8b1e7fcde1a5a2a03548dda1293a18aab48708a2627c2aa93"
+    },
+    {
+      "name": "ReadabilityThreeBipartiteNpComplete.states_G53",
+      "statement": "ReadabilityThreeBipartiteNpComplete.G53.n + 1 = 21 ∧ ReadabilityThreeBipartiteNpComplete.G53.states = {(ReadabilityThreeBipartiteNpComplete.S1.zero, ReadabilityThreeBipartiteNpComplete.S2.zero, ReadabilityThreeBipartiteNpComplete.S3.ML), (ReadabilityThreeBipartiteNpComplete.S1.zero, ReadabilityThreeBipartiteNpComplete.S2.L2, ReadabilityThreeBipartiteNpComplete.S3.zero), (ReadabilityThreeBipartiteNpComplete.S1.L2, ReadabilityThreeBipartiteNpComplete.S2.zero, ReadabilityThreeBipartiteNpComplete.S3.zero)}",
+      "statement_sha256": "5171243b3dbb8f664a47c19a12c6bdd3bd2ae315428d8f7e7798ba7ab39d6ebb"
+    },
+    {
+      "name": "ReadabilityThreeBipartiteNpComplete.t32_read_ge_four",
+      "statement": "ReadabilityThreeBipartiteNpComplete.T32.n + 1 = 32 ∧ ∀ (side : Fin (ReadabilityThreeBipartiteNpComplete.T32.n + 1) → Bool), ReadabilityThreeBipartiteNpComplete.IsBip ReadabilityThreeBipartiteNpComplete.T32.graph side → ¬ReadabilityThreeBipartiteNpComplete.ReadLe ReadabilityThreeBipartiteNpComplete.T32.graph side 3",
+      "statement_sha256": "44c43b722bd063b8aecfd4c941c481d1d3072620b75ceadb6ada14f5c3fe7f20"
+    },
+    {
+      "name": "ReadabilityThreeBipartiteNpComplete.t61_read_ge_four",
+      "statement": "ReadabilityThreeBipartiteNpComplete.T61.n + 1 = 61 ∧ ∀ (side : Fin (ReadabilityThreeBipartiteNpComplete.T61.n + 1) → Bool), ReadabilityThreeBipartiteNpComplete.IsBip ReadabilityThreeBipartiteNpComplete.T61.graph side → ¬ReadabilityThreeBipartiteNpComplete.ReadLe ReadabilityThreeBipartiteNpComplete.T61.graph side 3",
+      "statement_sha256": "fb7934823960e0e0098ad90ba71a4e34186ee9934f294415174c351d9c39ac85"
+    },
+    {
+      "name": "ReadabilityThreeBipartiteNpComplete.thm1_nec",
+      "statement": "∀ {V : Type u_1} [Finite V] (G : SimpleGraph V) (side : V → Bool), ReadabilityThreeBipartiteNpComplete.IsBip G side → ReadabilityThreeBipartiteNpComplete.TwinFree G side → ReadabilityThreeBipartiteNpComplete.C4Free G → ReadabilityThreeBipartiteNpComplete.ReadLe G side 3 → ∃ (c : Sym2 V → Fin 3), ReadabilityThreeBipartiteNpComplete.IsGoodPartition G c",
+      "statement_sha256": "df7f82b737d2cf8d0a347d6bd8275d6a8db20b8ea32c314150944dbb97a51d5a"
+    },
+    {
+      "name": "ReadabilityThreeBipartiteNpComplete.thm1_suf",
+      "statement": "∀ {V : Type u_1} [Finite V] (G : SimpleGraph V) (side : V → Bool), ReadabilityThreeBipartiteNpComplete.IsBip G side → 8 ≤ G.egirth → (∃ (c : Sym2 V → Fin 3), ReadabilityThreeBipartiteNpComplete.IsGoodPartition G c) → ReadabilityThreeBipartiteNpComplete.ReadLe G side 3",
+      "statement_sha256": "4c9fb2c9f7aedfd38e99fa77578cd5ad3be5c9de26a96acff58fd8272bbbcb67"
+    }
+  ]
+}

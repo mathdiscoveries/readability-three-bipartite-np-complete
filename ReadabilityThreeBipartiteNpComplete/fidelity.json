@@ -1,0 +1,393 @@
+{
+  "schema_version": 2,
+  "target": "ReadabilityThreeBipartiteNpComplete",
+  "pinned_commit": "45a4ef8",
+  "spec_commit": "188f27d",
+  "sources_sha256": "ae0923d4ed7b6f66df8c83ee810380c63776fb2cae06d527b17c3dca27451107",
+  "packet_sha256": "9e23e03548b7ae46ebe75294e0136e8689e7680b4f5c37793cdb84e663af01a6",
+  "first_reading_sha256": "7b1d29a5df806a2afb3eff9dfb8ecb109d699f73c15f9fa1970796f5235ce1b9",
+  "spec_author": {
+    "model": "claude-opus-5-5",
+    "family": "anthropic"
+  },
+  "auditors": [
+    {
+      "seat": "lean-auditor-blind",
+      "model": "gemini-4-neon-xhigh",
+      "family": "google",
+      "verdict": "PASS",
+      "blocking_reds": 0,
+      "first_reading_sha256": "7b1d29a5df806a2afb3eff9dfb8ecb109d699f73c15f9fa1970796f5235ce1b9"
+    }
+  ],
+  "scope": {
+    "ceiling": "Constant k = 3 case of \"is r(G) <= k?\" and the hardness direction of Problem 1 (Milanic, IWOCA 2015; Chikhi et al.) on connected twin-free bipartite graphs of girth >= g (any fixed g >= 8) and maximum degree <= 4.",
+    "covered": [
+      "Explicit polynomial-size reduction red Φ g = GPhi (connectify Φ) g from arbitrary nonempty 3-CNF Φ to connected, twin-free, bipartite graphs with Δ ≤ 4, girth ≥ g (for any g ≥ 8), |V| ≤ 32000 * m * (m + g), Sat Φ ↔ r(red Φ g) ≤ 3, and r(red Φ g) ≥ 3 (hence r = 3 iff Sat Φ and r ≥ 4 otherwise)",
+      "Polynomial-size NP certificate characterization: r(G) ≤ 3 iff G admits an exact-length-3 overlap labeling over at most 3|V| symbols (Fin (3 * Fintype.card V))",
+      "One-sided approximation-gap separation on red Φ g for every ρ < 4/3 (subsuming both feasible overlap labelings of maximum length L and real estimates A via threshold A < 4)",
+      "Two-sided approximation-gap separation on red Φ g for every 0 < ρ with ρ^2 < 4/3 (i.e. 0 < ρ < sqrt(4/3)) via threshold A < 4 / ρ",
+      "Lemma 1 (exact length-3 padding over unrestricted alphabet ℕ for finite bipartite graphs)",
+      "Theorem 1 characterization: necessity (twin-free, C4-free, r(G) ≤ 3 ⇒ good star-and-matching edge partition) and sufficiency (girth ≥ 8 and good partition ⇒ r(G) ≤ 3)",
+      "Paper Draft 1 supporting statements C9–C19: exactness of the 38-state rooted-tree automaton (automaton_exact), 21-vertex forcing tree G_53 surviving root states (states_G53), private-attachment root-state heritability (rootState_attached), G_53-node mode dichotomy (mode_dichotomy), binary gadget soundness for wire inverter / variable hub (inverter), fan-out mode-1 soundness and mode-0 exactness (fanout_one, fanout_zero), and clause soundness (clause_sound), plus explicit readability lower bounds r(D) ≥ 3 (20 vertices, lower2_D), r(T_61) ≥ 4 (61 vertices, t61_read_ge_four), and r(T_32) ≥ 4 (32 vertices, t32_read_ge_four)"
+    ],
+    "not_covered": [
+      "Constant k >= 4",
+      "Membership in NP of \"r(G) <= k\" with k part of the input",
+      "Fixed finite alphabet sizes",
+      "Directed graphs",
+      "Complexity-class and Turing-machine polynomial-time wrapper (P, NP, NP-completeness, NP-hardness, Cook-Levin, and TM2 polynomial runtime of redCode / certCheck), isolated in outside-Lean claim C8 due to Mathlib v4.35.0 limitations"
+    ],
+    "rebind_2026_12_01": "Turn-2 diff-only rebind verified c8cb374..4716617 touched only Sanity.lean (import Defs -> Main plus 50 W2 surface-definition tests with zero sorry/admit/native_decide/custom axioms and all existing witnesses intact) and Verify.lean (+50 #print axioms lines, 893 total), leaving all Spec, SpecBlind, SpecEquiv, proof modules, claims, and footguns byte-identical to Turn 1 (896c88f0).",
+    "turn4_c9_c19_expansion": "Turn-4 audit at commit 45a4ef8 (spec_commit 188f27d) verified the append-only expansion from 7 to 18 compared statements (adding C9–C19 from sources/theorem-v2.md Part 2 alongside unchanged C1–C7 and outside-Lean C8): 18/18 exact Lean claims matching fresh locked cross-family Spec.lean (Anthropic claude-opus-5-5), independent blind SpecBlind.lean, 18/18 non-cheating SpecEquiv.lean bridges, 18/18 accurate backtranslation.json renderings, 16/16 non-blocking footgun sign-offs, 14 binder-bearing Sanity non-vacuity witnesses plus zero stubs for 4 unconditional 0-binder theorems, and 940 Verify.lean declarations using standard axioms only."
+  },
+  "claims": [
+    {
+      "claim_id": "C1",
+      "is_main": true,
+      "informal_statement": "From connected 3-SAT, the graph G(Phi) of source section 5 with padding k = ceil(g/8) is connected, bipartite, twin-free, has Delta <= 4 and girth >= g, has size polynomial in |Phi| for fixed g, and satisfies r(G(Phi)) <= 3 iff Phi is satisfiable. Moreover r(G(Phi)) >= 3 for every Phi (addendum section 5), so r(G(Phi)) = 3 iff Phi is satisfiable, and r(G(Phi)) >= 4 otherwise.",
+      "lean_theorem": "ReadabilityThreeBipartiteNpComplete.reduction",
+      "blind_theorem": "ReadabilityThreeBipartiteNpCompleteBlind.theorem2_reduction",
+      "equiv_bridge": "ReadabilityThreeBipartiteNpComplete.SpecEquiv.theorem2_of_reduction",
+      "lean_statement_sha256": "196ce935ff96c1b3e7c276faa645e5aec763e97b8dd2163fe6389cb60f555645",
+      "nonvacuous_witness": "ReadabilityThreeBipartiteNpComplete.Sanity.reduction_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Proves connectedness, existence of a bipartition, and for every valid bipartition: TwinFree, MaxDegreeLe 4, (g : ℕ∞) ≤ egirth, Sat Φ ↔ ReadLe _ _ 3, and ¬ReadLe _ _ 2 (equivalent on finite Fin n to r = 3 iff Sat Φ and r ≥ 4 otherwise), plus |V| ≤ 32000 * Φ.length * (Φ.length + g) (with Δ ≤ 4 giving |E| ≤ 2|V|). Composes connectify with the section-5 GPhi construction using padK g = (g + 7) / 8 = ⌈g/8⌉, strengthening the domain from connected 3-SAT to all nonempty 3-CNF (Φ ≠ []) for g ≥ 8. Direct GPhi_* lemmas also remain proved in Main.lean."
+    },
+    {
+      "claim_id": "C2",
+      "is_main": true,
+      "informal_statement": "certificate: a length-3 labeling over at most 3|V| symbols",
+      "lean_theorem": "ReadabilityThreeBipartiteNpComplete.readLe_three_iff_certificate",
+      "blind_theorem": "ReadabilityThreeBipartiteNpCompleteBlind.proposition1_np_certificate",
+      "equiv_bridge": "ReadabilityThreeBipartiteNpComplete.SpecEquiv.certificate_statement_iff",
+      "lean_statement_sha256": "64247ef9130cbd20d47b391121474d903f08486fa6e609d0e304f606eb81f667",
+      "nonvacuous_witness": "ReadabilityThreeBipartiteNpComplete.Sanity.readLe_three_iff_certificate_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Over [Fintype V] and IsBip G side, proves ReadLe G side 3 ↔ ∃ ℓ : V → List (Fin (3 * Fintype.card V)), IsLabeling G side (fun x => (ℓ x).map Fin.val) ∧ ∀ x, (ℓ x).length = 3. Cleanly captures the exact mathematical certificate characterization while leaving polynomial-time Turing-machine verification and the class NP to C8."
+    },
+    {
+      "claim_id": "C3",
+      "is_main": true,
+      "informal_statement": "on every connected twin-free bipartite graph G with Delta(G) <= 4 and girth(G) >= g (any fixed g >= 8), returns either (a) a feasible overlap labeling of G of maximum length L with r(G) <= L <= rho r(G), or (b) a number A with r(G) <= A <= rho r(G).",
+      "lean_theorem": "ReadabilityThreeBipartiteNpComplete.gap_one_sided",
+      "blind_theorem": "ReadabilityThreeBipartiteNpCompleteBlind.corollary2_one_sided_red",
+      "equiv_bridge": "ReadabilityThreeBipartiteNpComplete.SpecEquiv.gap_one_sided_bridge",
+      "lean_statement_sha256": "6544d78b7b8566e085d0f2e017025d5b9bc033bc7cf1de32bf50c1da3977f0cc",
+      "nonvacuous_witness": "ReadabilityThreeBipartiteNpComplete.Sanity.gap_one_sided_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "For 8 ≤ g, any valid bipartition hb : IsBip (red Φ g) side, ρ < 4/3, and real A with (readability (red Φ g) side : ℝ) ≤ A ≤ ρ * readability (red Φ g) side, proves Sat Φ ↔ A < 4. Subsumes both (a) by instantiating A = (L : ℝ) (since a feasible overlap labeling of maximum length L implies readability ≤ L) and (b) directly; relies on C1 (reduction) for red Φ g belonging to the graph class (for Φ ≠ []) and C8 for the P ≠ NP / polynomial-time algorithm wrapper. Also holds cleanly at the Φ = [] boundary (r = 0, A = 0 < 4, Sat [] = True). Sanity witness uses Φ = [], ρ = 1, A = 0; nontrivial non-vacuity follows from C1."
+    },
+    {
+      "claim_id": "C4",
+      "is_main": true,
+      "informal_statement": "For an algorithm returning a two-sided estimate A with r(G)/rho <= A <= rho r(G), the same holds for every rho < sqrt(4/3).",
+      "lean_theorem": "ReadabilityThreeBipartiteNpComplete.gap_two_sided",
+      "blind_theorem": "ReadabilityThreeBipartiteNpCompleteBlind.corollary2_two_sided_red",
+      "equiv_bridge": "ReadabilityThreeBipartiteNpComplete.SpecEquiv.gap_two_sided_bridge",
+      "lean_statement_sha256": "bc6c18d5db0f9d1df07f75fd060f5b93f6c95a699891f9b30a0ad8cfda4eb952",
+      "nonvacuous_witness": "ReadabilityThreeBipartiteNpComplete.Sanity.gap_two_sided_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "For 8 ≤ g, valid bipartition hb : IsBip (red Φ g) side, 0 < ρ, ρ ^ 2 < 4 / 3 (equivalent in ℝ to 0 < ρ < √(4/3)), and (readability (red Φ g) side : ℝ) / ρ ≤ A ≤ ρ * readability (red Φ g) side, proves Sat Φ ↔ A < 4 / ρ. Explicit 0 < ρ prevents Lean's x / 0 = 0 junk value and sign flips; relies on C1 for graph-class membership of red Φ g (Φ ≠ []) and C8 for the P ≠ NP / polynomial-time algorithm wrapper. Also holds cleanly at Φ = [] (r = 0, A = 0 < 4 / ρ, Sat [] = True). Verified backtranslation.json renders IsBip, 0 < ρ, ρ^2 < 4/3, and 4 / ρ accurately."
+    },
+    {
+      "claim_id": "C5",
+      "is_main": false,
+      "informal_statement": "**Lemma 1 (padding).** r(G) <= 3 iff G has an overlap labeling with every string of length exactly 3.",
+      "lean_theorem": "ReadabilityThreeBipartiteNpComplete.padding",
+      "blind_theorem": "ReadabilityThreeBipartiteNpCompleteBlind.lemma1_padding",
+      "equiv_bridge": "ReadabilityThreeBipartiteNpComplete.SpecEquiv.padding_iff",
+      "lean_statement_sha256": "08770c775260976925a3a627c8ddd9b00cd2eb4d900bca103e2c04625774bc04",
+      "nonvacuous_witness": "ReadabilityThreeBipartiteNpComplete.Sanity.padding_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match under [Finite V] and IsBip G side (matching the global finite simple bipartite graph convention of sources/theorem.md). Uses List ℕ for the unrestricted alphabet."
+    },
+    {
+      "claim_id": "C6",
+      "is_main": false,
+      "informal_statement": "(=>) If G is twin-free and C4-free and r(G) <= 3, then E has a partition E1 u E2 u E3 with: (1) every component of (V, E1) is a star; (2) every component of (V, E2) is a star, and every leaf x of an E2-star with at least 2 edges has deg_E1(x) = 0; (3) E3 is a matching; (4) every (u, v) in E3 has min(deg_E2(u), deg_E2(v)) = 0.",
+      "lean_theorem": "ReadabilityThreeBipartiteNpComplete.thm1_nec",
+      "blind_theorem": "ReadabilityThreeBipartiteNpCompleteBlind.theorem1_necessity",
+      "equiv_bridge": "ReadabilityThreeBipartiteNpComplete.SpecEquiv.necessity_iff",
+      "lean_statement_sha256": "df7f82b737d2cf8d0a347d6bd8275d6a8db20b8ea32c314150944dbb97a51d5a",
+      "nonvacuous_witness": "ReadabilityThreeBipartiteNpComplete.Sanity.thm1_nec_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match under [Finite V], IsBip G side, TwinFree G side, C4Free G, and ReadLe G side 3. IsGoodPartition G c encodes conditions (1)-(4) equivalently (confirmed independently by SpecEquivHelpers.good_iff_hasPartition); Sanity.c4Free_needed proves C4Free cannot be dropped."
+    },
+    {
+      "claim_id": "C7",
+      "is_main": false,
+      "informal_statement": "(<=) If girth(G) >= 8 and E has such a partition, then r(G) <= 3, by an explicit length-3 labeling.",
+      "lean_theorem": "ReadabilityThreeBipartiteNpComplete.thm1_suf",
+      "blind_theorem": "ReadabilityThreeBipartiteNpCompleteBlind.theorem1_sufficiency",
+      "equiv_bridge": "ReadabilityThreeBipartiteNpComplete.SpecEquiv.sufficiency_iff",
+      "lean_statement_sha256": "4c9fb2c9f7aedfd38e99fa77578cd5ad3be5c9de26a96acff58fd8272bbbcb67",
+      "nonvacuous_witness": "ReadabilityThreeBipartiteNpComplete.Sanity.thm1_suf_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match under [Finite V], IsBip G side, (8 : ℕ∞) ≤ G.egirth (avoiding SimpleGraph.girth = 0 on forests), and ∃ c, IsGoodPartition G c, concluding ReadLe G side 3. Theorem1.lean proves it via an explicit length-3 labeling [rho, tau, sig] / [sig, tau, rho]."
+    },
+    {
+      "claim_id": "C8",
+      "is_main": false,
+      "informal_statement": "**Theorem 2.** For every fixed integer g >= 8, READ<=3 restricted to connected, twin-free bipartite graphs G with girth(G) >= g and Delta(G) <= 4 is NP-complete.",
+      "fidelity": "unformalized",
+      "counts_as_lean": false,
+      "outside_lean_class": "external_literature_not_in_mathlib",
+      "outside_lean_barrier": "Complexity-class wrapper (\"NP-complete\", \"NP-hard\", \"unless P = NP\", NP-hardness of 3-SAT via Cook 1971 / Levin 1973 / Karp 1972, and polynomial running time of redCode and certCheck on a Turing machine): Mathlib v4.35.0 has no P or NP complexity classes, no polynomial-time many-one reducibility, and no Cook-Levin theorem; it defines Turing.TM2ComputableInPolyTime (Mathlib/Computability/TuringMachine/Computable.lean:174) but proves it only for the identity function (idComputableInPolyTime, line 216), while TM2ComputableInPolyTime.comp is an open proof_wanted (Wanted/Computability/TuringMachine/Computable.lean:20), leaving the polynomial-time TM claim outside Lean (estimated 400 to 700 hours of machine-library work; lean-factory ruling 2026-12-01 12:11Z).",
+      "notes": "Verified concrete and irreducible in Mathlib v4.35.0. All mathematical content of Theorem 2 and Corollary 2 (explicit polynomial-size reduction, 3|V|-symbol length-3 certificate, one-sided and two-sided approximation gaps) is formally proved in Lean under C1-C4."
+    },
+    {
+      "claim_id": "C9",
+      "is_main": false,
+      "informal_statement": "For every rooted tree $T$ and every root state $s$, we have $s \\in S(T)$ if and only if $T$ admits a good partition satisfying Conditions (1)–(4) whose root state at the root of $T$ is $s$.",
+      "lean_theorem": "ReadabilityThreeBipartiteNpComplete.automaton_exact",
+      "blind_theorem": "ReadabilityThreeBipartiteNpCompleteBlind.proposition_automaton_exact",
+      "equiv_bridge": "ReadabilityThreeBipartiteNpComplete.SpecEquiv.automaton_exact_iff",
+      "lean_statement_sha256": "28b116cad8778208bd8bd5415bf7061e26b6f55bad1f16f6129c3eaf7c68a91a",
+      "nonvacuous_witness": "ReadabilityThreeBipartiteNpComplete.Sanity.automaton_exact_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match to Proposition (Exactness of the 38-State Automaton) [prop:automaton]: universally quantifies over T : RTree and s : RootState and proves s ∈ T.states ↔ ∃ c : Sym2 (Fin (T.n + 1)) → Fin 3, IsGoodPartition T.graph c ∧ HasRootState T.graph c 0 s. All 38-state validity, lift, and merge rules match Section 3 verbatim and are proved bidirectionally equivalent to SpecBlind.proposition_automaton_exact in SpecEquiv.automaton_exact_iff."
+    },
+    {
+      "claim_id": "C10",
+      "is_main": false,
+      "informal_statement": "The 21-vertex rooted tree $G_{53}$ has surviving root-state set $S(G_{53}) = \\{(0, 0, M_L),\\; (0, L_2, 0),\\; (L_2, 0, 0)\\}$.",
+      "lean_theorem": "ReadabilityThreeBipartiteNpComplete.states_G53",
+      "blind_theorem": "ReadabilityThreeBipartiteNpCompleteBlind.lemma_g53_surviving_states",
+      "equiv_bridge": "ReadabilityThreeBipartiteNpComplete.SpecEquiv.states_G53_iff",
+      "lean_statement_sha256": "5171243b3dbb8f664a47c19a12c6bdd3bd2ae315428d8f7e7798ba7ab39d6ebb",
+      "nonvacuous_witness": null,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match to Lemma (Surviving States of G_53) [lem:g53]: proves both G53.n + 1 = 21 and G53.states = {(S1.zero, S2.zero, S3.ML), (S1.zero, S2.L2, S3.zero), (S1.L2, S2.zero, S3.zero)}. Unconditional 0-binder statement (no outer hypotheses, so nonvacuous_witness is null with no True := trivial stub); bidirectionally bridged to SpecBlind.lemma_g53_surviving_states via SpecEquiv.states_G53_iff."
+    },
+    {
+      "claim_id": "C11",
+      "is_main": false,
+      "informal_statement": "Let $G$ be a simple graph containing a privately attached copy $\\varphi$ of a rooted tree $T$, and let $c$ be a good partition of $G$. Then the restriction of $c$ to the edges of the attached copy has a root state at the root of $T$ belonging to $S(T)$.",
+      "lean_theorem": "ReadabilityThreeBipartiteNpComplete.rootState_attached",
+      "blind_theorem": "ReadabilityThreeBipartiteNpCompleteBlind.lemma_root_state_heritability",
+      "equiv_bridge": "ReadabilityThreeBipartiteNpComplete.SpecEquiv.rootState_attached_bridge",
+      "lean_statement_sha256": "846090d2a46fdaf8b1e7fcde1a5a2a03548dda1293a18aab48708a2627c2aa93",
+      "nonvacuous_witness": "ReadabilityThreeBipartiteNpComplete.Sanity.rootState_attached_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match to Lemma (Root-State Heritability) [lem:attached] over arbitrary vertex type {V : Type*} (strictly more general than finite V): IsAttached G T φ encodes an injective induced embedding with no external neighbors at non-root vertices φ i (i ≠ 0), and c ∘ Sym2.map φ restricts c to internal edges of T.graph, yielding ∃ s ∈ T.states, HasRootState T.graph (c ∘ Sym2.map φ) 0 s. Bridged via SpecEquiv.rootState_attached_bridge directly invoking hspec."
+    },
+    {
+      "claim_id": "C12",
+      "is_main": false,
+      "informal_statement": "Let $g$ be a $G_{53}$-node with outside neighbors $e_1 \\ne e_2$ in a graph $G$, and let $c$ be any good partition of $G$. Then exactly one of the following two cases holds: 1. *(Mode $1$)* The attached copy of $G_{53}$ has root state $(0, 0, M_L)$ at $g$, and both outside edges $(g, e_1)$ and $(g, e_2)$ lie in $E_1$. 2. *(Mode $0$)* The attached copy of $G_{53}$ has root state $(L_2, 0, 0)$ at $g$, and neither outside edge $(g, e_1)$ nor $(g, e_2)$ lies in $E_1$.",
+      "lean_theorem": "ReadabilityThreeBipartiteNpComplete.mode_dichotomy",
+      "blind_theorem": "ReadabilityThreeBipartiteNpCompleteBlind.lemma_mode_dichotomy",
+      "equiv_bridge": "ReadabilityThreeBipartiteNpComplete.SpecEquiv.mode_dichotomy_bridge",
+      "lean_statement_sha256": "eac1470843f84b38949520c27c3e1c563302f7b079c76690137f8c00cc8b3009",
+      "nonvacuous_witness": "ReadabilityThreeBipartiteNpComplete.Sanity.mode_dichotomy_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match to Lemma (Mode Dichotomy) [lem:dichotomy] over arbitrary {V : Type*}: IsG53Node G φ e₁ e₂ encodes a privately attached G53 copy with exactly two distinct outside neighbors {e₁, e₂}, and Xor' captures strict mutual exclusivity between Mode 1 (root state (0, 0, ML) and both outside edges in E₁) and Mode 0 (root state (L2, 0, 0) and neither outside edge in E₁). Bridged via SpecEquiv.mode_dichotomy_bridge directly invoking hspec."
+    },
+    {
+      "claim_id": "C13",
+      "is_main": false,
+      "informal_statement": "Let $g_1 \\ne g_2$ be two $G_{53}$-nodes joined through a degree-$2$ vertex $f$ with $N_G(f) = \\{g_1, g_2\\}$. In every good partition of $G$, the nodes $g_1$ and $g_2$ have opposite modes.",
+      "lean_theorem": "ReadabilityThreeBipartiteNpComplete.inverter",
+      "blind_theorem": "ReadabilityThreeBipartiteNpCompleteBlind.lemma_wire_inverter",
+      "equiv_bridge": "ReadabilityThreeBipartiteNpComplete.SpecEquiv.inverter_bridge",
+      "lean_statement_sha256": "e6268616ac6d636d2fe12f72b463aad5392a9e3f7dabfb23bc0db919f203e72a",
+      "nonvacuous_witness": "ReadabilityThreeBipartiteNpComplete.Sanity.inverter_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match to Lemma (Wire Inverter and Variable Hub) [lem:inverter] over arbitrary {V : Type*}: proves ModeOne G c (φ₁ 0) f a₁ ↔ ¬ModeOne G c (φ₂ 0) f a₂. Naming f as an outside neighbor in IsG53Node G φᵢ f aᵢ adds zero extra assumption because deg_G(f) = 2 ≤ 3 forces f outside the attached G53 copy (whose unique internal root neighbor has internal degree 4, formally proved in SpecEquivHelpers.g53_out_of_adj_of_encard_le_three). Bridged via SpecEquiv.inverter_bridge directly invoking hspec."
+    },
+    {
+      "claim_id": "C14",
+      "is_main": false,
+      "informal_statement": "In any good partition of a graph $G$ containing a fan-out junction, if $g_{\\mathrm{in}}$ is in mode $1$, then both $g_L$ and $g_R$ are also in mode $1$.",
+      "lean_theorem": "ReadabilityThreeBipartiteNpComplete.fanout_one",
+      "blind_theorem": "ReadabilityThreeBipartiteNpCompleteBlind.lemma_fanout_soundness_mode_one",
+      "equiv_bridge": "ReadabilityThreeBipartiteNpComplete.SpecEquiv.fanout_one_bridge",
+      "lean_statement_sha256": "e5a82b56c93990e9415d18102a66de02b21950701178c291feda53d728ce4a92",
+      "nonvacuous_witness": "ReadabilityThreeBipartiteNpComplete.Sanity.fanout_one_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match to Lemma (Fan-Out Soundness at Mode One) [lem:fanout-one] over arbitrary {V : Type*}: IsFanout encodes the degree-3 junction z with neighbors {g_in, fL, fR} and degree-2 ports fL, fR to gL, gR (with slightly weaker distinctness hypotheses than pairwise distinctness of all 6 vertices, and z/fL/fR automatically outside neighbors via deg ≤ 3). Bridged via SpecEquiv.fanout_one_bridge directly invoking hspec."
+    },
+    {
+      "claim_id": "C15",
+      "is_main": false,
+      "informal_statement": "In any good partition of a graph $G$ containing a fan-out junction, if $g_{\\mathrm{in}}$ is in mode $0$, then $g_L$ and $g_R$ cannot both be in mode $1$.",
+      "lean_theorem": "ReadabilityThreeBipartiteNpComplete.fanout_zero",
+      "blind_theorem": "ReadabilityThreeBipartiteNpCompleteBlind.lemma_fanout_exactness_mode_zero",
+      "equiv_bridge": "ReadabilityThreeBipartiteNpComplete.SpecEquiv.fanout_zero_bridge",
+      "lean_statement_sha256": "d1b9f6c44cf7b96770f827c1546c8451312140c94be8715f3bf8ab19d6bd393c",
+      "nonvacuous_witness": "ReadabilityThreeBipartiteNpComplete.Sanity.fanout_zero_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match to Lemma (Fan-Out Exactness at Mode Zero) [lem:fanout-zero] over arbitrary {V : Type*}: under IsFanout, IsGoodPartition G c, and ¬ModeOne G c (φ₀ 0) z x₀, proves ¬(ModeOne G c (φL 0) fL yL ∧ ModeOne G c (φR 0) fR yR) (exact negated conjunction matching 'cannot both be in mode 1'). Bridged via SpecEquiv.fanout_zero_bridge directly invoking hspec."
+    },
+    {
+      "claim_id": "C16",
+      "is_main": false,
+      "informal_statement": "In any good partition of a graph $G$ containing a clause gadget, the three terminal $G_{53}$-nodes $g_1, g_2, g_3$ cannot all be in mode $1$.",
+      "lean_theorem": "ReadabilityThreeBipartiteNpComplete.clause_sound",
+      "blind_theorem": "ReadabilityThreeBipartiteNpCompleteBlind.lemma_clause_soundness",
+      "equiv_bridge": "ReadabilityThreeBipartiteNpComplete.SpecEquiv.clause_sound_bridge",
+      "lean_statement_sha256": "df0d406fa33077681c10287b2d8aba8a3bfc50ccda7168324baa9a872a735047",
+      "nonvacuous_witness": "ReadabilityThreeBipartiteNpComplete.Sanity.clause_sound_nonvacuous",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match to Lemma (Clause Soundness) [lem:clause] over arbitrary {V : Type*}: degree-3 clause vertex q with three distinct degree-2 ports f₁, f₂, f₃ joined to G53-nodes g₁, g₂, g₃ (with fᵢ automatically outside neighbors via deg(fᵢ) = 2 ≤ 3), proving ¬(ModeOne₁ ∧ ModeOne₂ ∧ ModeOne₃). Bridged via SpecEquiv.clause_sound_bridge directly invoking hspec."
+    },
+    {
+      "claim_id": "C17",
+      "is_main": false,
+      "informal_statement": "The 20-vertex rooted tree $D = \\mathrm{merge}(P_2, P_3, L_C)$ satisfies $r(D) \\ge 3$ under every bipartition.",
+      "lean_theorem": "ReadabilityThreeBipartiteNpComplete.lower2_D",
+      "blind_theorem": "ReadabilityThreeBipartiteNpCompleteBlind.proposition_lower_bound_D",
+      "equiv_bridge": "ReadabilityThreeBipartiteNpComplete.SpecEquiv.lower2_D_iff",
+      "lean_statement_sha256": "a1c493c8f4d814155673022b4379c3aebd96a00b00a3dc1f21573fd7de9c2109",
+      "nonvacuous_witness": null,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match to Proposition (Length-2 Lower Bound on the Subtree D) [prop:lower2]: proves tD.n + 1 = 20 and ∀ side, IsBip tD.graph side → ¬ReadLe tD.graph side 2 (equivalent on finite Fin 20 to 3 ≤ readability tD.graph side, verified bidirectionally in SpecEquiv.lower2_D_iff). Unconditional 0-binder statement (nonvacuous_witness is null; bipartition existence is witnessed by Sanity.treeD_not_readLe_two_nonvacuous)."
+    },
+    {
+      "claim_id": "C18",
+      "is_main": false,
+      "informal_statement": "The 61-vertex rooted tree $T_{61} = \\mathrm{merge}(G_{53}, G_{53}, G_{53})$ satisfies $r(T_{61}) \\ge 4$ under every bipartition.",
+      "lean_theorem": "ReadabilityThreeBipartiteNpComplete.t61_read_ge_four",
+      "blind_theorem": "ReadabilityThreeBipartiteNpCompleteBlind.proposition_witness_T61",
+      "equiv_bridge": "ReadabilityThreeBipartiteNpComplete.SpecEquiv.t61_read_ge_four_iff",
+      "lean_statement_sha256": "fb7934823960e0e0098ad90ba71a4e34186ee9934f294415174c351d9c39ac85",
+      "nonvacuous_witness": null,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match to Proposition (61-Vertex Witness T_61) [prop:t61]: proves T61.n + 1 = 61 and ∀ side, IsBip T61.graph side → ¬ReadLe T61.graph side 3 (equivalent on finite Fin 61 to 4 ≤ readability T61.graph side, verified bidirectionally in SpecEquiv.t61_read_ge_four_iff). Unconditional 0-binder statement (nonvacuous_witness is null; bipartition existence is witnessed by Sanity.T61_not_readLe_three_nonvacuous)."
+    },
+    {
+      "claim_id": "C19",
+      "is_main": false,
+      "informal_statement": "The 32-vertex rooted tree $T_{32} = \\mathrm{merge}(P_2, L_B, L_B, L_B)$ satisfies $r(T_{32}) \\ge 4$ under every bipartition.",
+      "lean_theorem": "ReadabilityThreeBipartiteNpComplete.t32_read_ge_four",
+      "blind_theorem": "ReadabilityThreeBipartiteNpCompleteBlind.proposition_witness_T32",
+      "equiv_bridge": "ReadabilityThreeBipartiteNpComplete.SpecEquiv.t32_read_ge_four_iff",
+      "lean_statement_sha256": "44c43b722bd063b8aecfd4c941c481d1d3072620b75ceadb6ada14f5c3fe7f20",
+      "nonvacuous_witness": null,
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "notes": "Exact match to Proposition (32-Vertex Witness T_32) [prop:t32]: proves T32.n + 1 = 32 and ∀ side, IsBip T32.graph side → ¬ReadLe T32.graph side 3 (equivalent on finite Fin 32 to 4 ≤ readability T32.graph side, verified bidirectionally in SpecEquiv.t32_read_ge_four_iff). Unconditional 0-binder statement (nonvacuous_witness is null; bipartition existence is witnessed by Sanity.T32_not_readLe_three_nonvacuous)."
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "kind": "division_operator",
+      "declaration": "ReadabilityThreeBipartiteNpComplete.gap_one_sided",
+      "justification": "Real division (4 : ℝ) / 3 has constant nonzero denominator 3; exact real arithmetic with no truncation and no possibility of division by zero.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ReadabilityThreeBipartiteNpComplete.gap_two_sided",
+      "justification": "All divisions (4 / 3, readability / ρ, and 4 / ρ) are in ℝ; denominator 3 is a nonzero constant and ρ is explicitly guarded by h₀ : 0 < ρ, so ρ ≠ 0 and Lean's x / 0 = 0 junk value cannot occur.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ReadabilityThreeBipartiteNpComplete.padK",
+      "justification": "Natural-number Euclidean division (g + 7) / 8 by positive constant 8 intentionally computes ⌈g / 8⌉ exactly for all g : ℕ (verified in Sanity.padK_samples), and reduction directly proves the resulting girth (g : ℕ∞) ≤ (red Φ g).egirth and size bound.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ReadabilityThreeBipartiteNpCompleteBlind.corollary2_one_sided_red",
+      "justification": "Exact real division (4 : ℝ) / 3 with constant nonzero denominator 3; never truncates or divides by zero.",
+      "blocking": false
+    },
+    {
+      "kind": "division_operator",
+      "declaration": "ReadabilityThreeBipartiteNpCompleteBlind.corollary2_two_sided_red",
+      "justification": "Real divisions (4 : ℝ) / 3, (readability (G Φ) part : ℝ) / ρ, and 4 / ρ have constant nonzero denominator 3 and explicitly positive denominator ρ (guarded by 0 < ρ), so division by zero cannot occur.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ReadabilityThreeBipartiteNpComplete.HasS1",
+      "justification": "Uses Set.encard : Set V → ℕ∞, which returns ⊤ (never junk 0) on infinite sets and exact cardinality on finite sets, so 2 ≤ s.encard is exact on all sets. Directly used via HasRootState in automaton_exact (C9), rootState_attached (C11), and mode_dichotomy (C12), all evaluated on finite rooted-tree graphs Fin (T.n + 1) / Fin 21 where Set.encard equals exact finite degree.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ReadabilityThreeBipartiteNpComplete.HasS2",
+      "justification": "Uses Set.encard : Set V → ℕ∞, which has no infinite-set zero junk value (returns ⊤ on infinite sets), making 2 ≤ s.encard exact on all sets. Directly used via HasRootState in automaton_exact (C9), rootState_attached (C11), and mode_dichotomy (C12), all evaluated on finite rooted-tree graphs Fin (T.n + 1) / Fin 21 where Set.encard equals exact finite degree.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ReadabilityThreeBipartiteNpComplete.IsGoodPartition",
+      "justification": "Uses 2 ≤ ((colourClass G c 1).neighborSet y).encard in ℕ∞, which returns ⊤ (never junk 0) on infinite neighbor sets and equals exact finite degree on finite graphs (under [Finite V] in thm1_nec/thm1_suf, on finite Fin (T.n + 1) in automaton_exact, and on arbitrary {V : Type*} in C11–C16).",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ReadabilityThreeBipartiteNpComplete.MaxDegreeLe",
+      "justification": "Uses (G.neighborSet v).encard ≤ (d : ℕ∞), which returns ⊤ (making ≤ d false, unlike Set.ncard) for infinite-degree vertices and equals exact vertex degree on finite Fin n in reduction.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ReadabilityThreeBipartiteNpComplete.build",
+      "justification": "Both occurrences of leaves[t]! (Spec.lean:501, 505) execute inside for t in List.range leaves.length do, where t < leaves.length holds on every iteration, so getElem! is always in-bounds and never returns the default junk value 0.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ReadabilityThreeBipartiteNpComplete.readability",
+      "justification": "Nat.sInf {k | ReadLe G side k} is invoked in Spec.lean only on finite graphs red Φ g : SimpleGraph (Fin (redCode Φ g).1). Every finite graph with a side function admits a finite-length overlap labeling (proved in Padding.exists_readLe), so the set is always nonempty and sInf never returns the empty-set junk value 0.",
+      "blocking": false
+    },
+    {
+      "kind": "junk_value_api",
+      "declaration": "ReadabilityThreeBipartiteNpCompleteBlind.readability",
+      "justification": "Nat.sInf {k : ℕ | ReadabilityLe G part k} is invoked in SpecBlind.lean only on finite graphs G Φ : SimpleGraph (Fin (n Φ)) and the finite rooted trees treeD (Fin 20), treeT61 (Fin 61), and treeT32 (Fin 32), where the feasible-length set is always nonempty (proved in Padding.exists_readLe), so the empty-set junk value 0 cannot trigger.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ReadabilityThreeBipartiteNpComplete.attach",
+      "justification": "Both base + e.1 - 1 and base + e.2 - 1 occur exclusively in the else branch of if e.i = 0 then h else ..., guaranteeing e.i ≥ 1 and base + e.i ≥ 1, so ℕ subtraction never truncates or underflows.",
+      "blocking": false
+    },
+    {
+      "kind": "nat_truncating_sub",
+      "declaration": "ReadabilityThreeBipartiteNpComplete.overlapsB",
+      "justification": "x.length - (i + 1) runs inside (List.range (min x.length y.length)).any fun i => ..., guaranteeing i < min x.length y.length ≤ x.length and hence i + 1 ≤ x.length, so ℕ subtraction never underflows (also proved exact in Overlap.overlapsB_iff_aux and not referenced by any of the 18 Spec theorems).",
+      "blocking": false
+    },
+    {
+      "kind": "shadows_library_name",
+      "declaration": "ReadabilityThreeBipartiteNpCompleteBlind.CanLift",
+      "justification": "Defines the two-argument RootState transition predicate CanLift (u v : RootState) : Prop scoped inside namespace ReadabilityThreeBipartiteNpCompleteBlind (used solely by liftStates in SpecBlind.lean:503). Unrelated to Mathlib's CanLift typeclass, which is never referenced in SpecBlind.lean; zero ambiguity or interference with Spec.lean or any proof module.",
+      "blocking": false
+    },
+    {
+      "kind": "shadows_library_name",
+      "declaration": "ReadabilityThreeBipartiteNpCompleteBlind.RootedTree.shiftRight",
+      "justification": "Defines the vertex-index shift helper RootedTree.shiftRight (n₁ : ℕ) : ℕ → ℕ scoped inside ReadabilityThreeBipartiteNpCompleteBlind.RootedTree (invoked only qualified at SpecBlind.lean:389–390 and bridged by SpecEquivHelpers.shiftRight_eq). Does not shadow Nat.shiftRight globally or in Nat namespace, and Nat.shiftRight is unused throughout.",
+      "blocking": false
+    }
+  ],
+  "backtranslation": {
+    "path": "ReadabilityThreeBipartiteNpComplete/backtranslation.json",
+    "sha256": "f0bc6494f9d079440fbbbc0fdb2c09ee501c4be5240931dcdd24abebd425f1aa",
+    "agreement": "pass"
+  }
+}
