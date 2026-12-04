@@ -13,6 +13,12 @@ Lean 4 + Mathlib formalization packaged for the Palomar Registry.
 lake build
 ```
 
+## Prior Work and Antecedents
+
+- **R. Chikhi, P. Medvedev, M. Milanič, and S. Raskhodnikova**, *"On the readability of overlap digraphs"* (`https://arxiv.org/abs/1504.04616`) — Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Definition of bipartite overlap labeling and readability (arXiv v1 , pp. 2-3; non-proper overlaps allowed...
+- **R. Chikhi, V. Jovičić, S. Kratsch, P. Medvedev, et al.**, *"Bipartite graphs of small readability"* (`https://arxiv.org/abs/1805.04765`) — Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Definition of overlap labeling and readability (arXiv v1 , p. 1, and , p. 5, including Lemma 1 on twin...
+- **V. Jovičić**, *"Readability of digraphs and bipartite graphs"* (`https://arxiv.org/abs/1612.07113`) — Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Expository survey and ILP formulation noting that the complexity of computing readability of a digraph or...
+
 ## Provenance and Review Status
 
 Generated and checked by AI systems. No human mathematician has yet refereed the proof. Independent mechanical Lean checking and automated editorial review take place in the Palomar submission pipeline after this package is submitted.

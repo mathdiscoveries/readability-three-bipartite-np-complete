@@ -24,6 +24,42 @@ sources:
     relationship: formalizes
     author_endorsement: participated
     note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/readability-three-bipartite-np-complete."
+  - title: "On the readability of overlap digraphs"
+    authors:
+      - "R. Chikhi"
+      - "P. Medvedev"
+      - "M. Milanič"
+      - "S. Raskhodnikova"
+    id: "https://arxiv.org/abs/1504.04616"
+    type: paper
+    location: "Discrete Appl. Math. 205 (2016), 35-44 (cited from"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Definition of bipartite overlap labeling and readability (arXiv v1 , pp. 2-3; non-proper overlaps allowed, injectivity not required, uniform-length padding remark in , p. 5); Lemma 3.1."
+  - title: "Bipartite graphs of small readability"
+    authors:
+      - "R. Chikhi"
+      - "V. Jovičić"
+      - "S. Kratsch"
+      - "P. Medvedev"
+      - "M. Milanič"
+      - "S. Raskhodnikova"
+      - "N. Varma"
+    id: "https://arxiv.org/abs/1805.04765"
+    type: paper
+    location: "Theoret. Comput. Sci. 806 (2020), 402-415 (cited from"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Definition of overlap labeling and readability (arXiv v1 , p. 1, and , p. 5, including Lemma 1 on twin preservation and part reversal); polynomial-time recognition of r(G) <= 2."
+  - title: "Readability of digraphs and bipartite graphs"
+    authors:
+      - "V. Jovičić"
+    id: "https://arxiv.org/abs/1612.07113"
+    type: paper
+    location: "final project paper, University of Primorska (2016"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Expository survey and ILP formulation noting that the complexity of computing readability of a digraph or bipartite graph is unknown (abstract) and proving exact readability 3 for grids."
 
 related_formalizations: []
 
