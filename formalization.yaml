@@ -131,3 +131,5 @@ alignment:
       informal: "Proposition 18 (Readability-Four Witness T_61): the 61-vertex rooted tree `T_61` satisfies `r(T_61) ≥ 4` under every bipartition."
     - name: "t32_read_ge_four"
       informal: "Proposition 19 (Readability-Four Witness T_32): the 32-vertex rooted tree `T_32` satisfies `r(T_32) ≥ 4` under every bipartition."
+
+acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to R. Chikhi, and V. Jovičić and cited authors in sources."
