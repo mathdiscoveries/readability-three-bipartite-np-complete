@@ -60,6 +60,45 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Expository survey and ILP formulation noting that the complexity of computing readability of a digraph or bipartite graph is unknown (abstract) and proving exact readability 3 for grids."
+  - title: "Trees, paths, stars, caterpillars and spiders"
+    authors:
+      - "M. Jiang"
+    id: "https://doi.org/10.1007/s00453-016-0237-5"
+    type: paper
+    location: "Algorithmica 80 (2018)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Related background logged in prior-work search (paywalled full text unread; bibliographic metadata and snippet consulted); star-arboricity NP-completeness on bounded-degree high-girth graphs, not overlap labelings."
+  - title: "Classification of de Bruijn-based labeled digraphs"
+    authors:
+      - "M. Kasprzak"
+    id: "https://doi.org/10.1016/j.dam.2016.10.014"
+    type: paper
+    location: "Discrete Appl. Math. (2018)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Related background logged in prior-work search (paywalled full text unread; zbMATH keywords and bibliographic metadata consulted); classification of de Bruijn-based labeled digraph classes citing Chikhi et al. (2016)."
+  - title: "On star and caterpillar arboricity"
+    authors:
+      - "D. Gonçalves"
+      - "P. Ochem"
+    id: "https://doi.org/10.1016/j.disc.2008.01.041"
+    type: paper
+    location: "Discrete Math. 309 (2009), 3694-3702"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Related methodological background logged in prior-work search (paywalled full text unread; CORE/HAL abstract consulted); NP-completeness of star-arboricity partitions in high-girth bounded-degree graphs, not overlap labelings."
+  - title: "Recognizing DNA graphs is difficult"
+    authors:
+      - "R. Pendavingh"
+      - "P. Schuurman"
+      - "G. J. Woeginger"
+    id: "https://doi.org/10.1016/s0166-218x(02)00287-1"
+    type: paper
+    location: "Discrete Appl. Math. 127 (2003), 85-94"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Related background logged in prior-work search (paywalled full text unread; CORE abstract consulted); NP-hardness of DNA graphs over a fixed 4-letter alphabet (de Bruijn digraphs), distinct from unrestricted-alphabet overlap readability."
 
 related_formalizations: []
 
