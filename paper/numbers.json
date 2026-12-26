@@ -1,0 +1,636 @@
+{
+  "checks": [
+    {
+      "detail": "got 38",
+      "name": "valid_state_count_38",
+      "ok": true
+    },
+    {
+      "detail": "S(G53)=[('0', '0', 'ML'), ('0', 'L2', '0'), ('L2', '0', '0')]",
+      "name": "states_G53_exact",
+      "ok": true
+    },
+    {
+      "detail": "|S(T61)|=0",
+      "name": "states_T61_empty",
+      "ok": true
+    },
+    {
+      "detail": "|S(T32)|=0",
+      "name": "states_T32_empty",
+      "ok": true
+    },
+    {
+      "detail": "|S(2G53)|=1",
+      "name": "states_2G53_nonempty",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "D_twin_free_deg4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "G53_standalone_1_twin",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "T61_twin_free_deg4",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "T32_twin_free_deg4",
+      "ok": true
+    },
+    {
+      "detail": "backtrack=[(('0', '0', 'ML'), 1088), (('0', 'L2', '0'), 2880), (('L2', '0', '0'), 704)]",
+      "name": "g53_backtrack_matches_automaton",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "role_A_E1_or_E2_busy",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "role_B_E1_busy",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "role_C_E2_or_E3_busy",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "role_LA_kills",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "role_LB_kills",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "role_LC_kills",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "role_G53_kills",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mode_e2_killed",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mode_1_forces_E1E1",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "mode_0_forbids_E1",
+      "ok": true
+    },
+    {
+      "detail": "hub=[(0, 1), (1, 0)]",
+      "name": "hub_truth_table",
+      "ok": true
+    },
+    {
+      "detail": "fanout=[(0, 0, 0), (0, 0, 1), (0, 1, 0), (1, 1, 1)]",
+      "name": "fanout_truth_table",
+      "ok": true
+    },
+    {
+      "detail": "clause=[(0, 0, 0), (0, 0, 1), (0, 1, 0), (0, 1, 1), (1, 0, 0), (1, 0, 1), (1, 1, 0)]",
+      "name": "clause_truth_table",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "w_counterexample",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "c6_counterexample",
+      "ok": true
+    },
+    {
+      "detail": "got 459",
+      "name": "spec_size_459",
+      "ok": true
+    },
+    {
+      "detail": "got 412",
+      "name": "spec_size_412",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "connectify_sat_1_8",
+      "ok": true
+    },
+    {
+      "detail": "n=918, conn=True, twins=0, maxd=4, girth=16",
+      "name": "struct_$\\Phi_1$ (1 cl., 1 var., rep.)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "part_good_$\\Phi_1$ (1 cl., 1 var., rep.)",
+      "ok": true
+    },
+    {
+      "detail": "pairs=210680, miss=0, false=0, syms=1066",
+      "name": "label_exact_$\\Phi_1$ (1 cl., 1 var., rep.)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "connectify_sat_1_9",
+      "ok": true
+    },
+    {
+      "detail": "n=1182, conn=True, twins=0, maxd=4, girth=24",
+      "name": "struct_$\\Phi_1$ (padding $k=2$)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "part_good_$\\Phi_1$ (padding $k=2$)",
+      "ok": true
+    },
+    {
+      "detail": "pairs=349280, miss=0, false=0, syms=1372",
+      "name": "label_exact_$\\Phi_1$ (padding $k=2$)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "connectify_sat_2_8",
+      "ok": true
+    },
+    {
+      "detail": "n=1507, conn=True, twins=0, maxd=4, girth=16",
+      "name": "struct_$\\Phi_{\\mathrm{disc}}$ (disconn.)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "part_good_$\\Phi_{\\mathrm{disc}}$ (disconn.)",
+      "ok": true
+    },
+    {
+      "detail": "pairs=567762, miss=0, false=0, syms=1746",
+      "name": "label_exact_$\\Phi_{\\mathrm{disc}}$ (disconn.)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "connectify_sat_2_8",
+      "ok": true
+    },
+    {
+      "detail": "n=1966, conn=True, twins=0, maxd=4, girth=26",
+      "name": "struct_$\\Phi_2$ (2 cl., 3 var.)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "part_good_$\\Phi_2$ (2 cl., 3 var.)",
+      "ok": true
+    },
+    {
+      "detail": "pairs=966288, miss=0, false=0, syms=2279",
+      "name": "label_exact_$\\Phi_2$ (2 cl., 3 var.)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "connectify_sat_3_16",
+      "ok": true
+    },
+    {
+      "detail": "n=2888, conn=True, twins=0, maxd=4, girth=34",
+      "name": "struct_$\\Phi_3$ (3 cl., $g=16$)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "part_good_$\\Phi_3$ (3 cl., $g=16$)",
+      "ok": true
+    },
+    {
+      "detail": "pairs=2085136, miss=0, false=0, syms=3342",
+      "name": "label_exact_$\\Phi_3$ (3 cl., $g=16$)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "connectify_sat_2_8",
+      "ok": true
+    },
+    {
+      "detail": "n=1048, conn=True, twins=0, maxd=4, girth=16",
+      "name": "struct_$\\Phi_{\\mathrm{u}2}$ (UNSAT, 2 cl.)",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "connectify_sat_8_8",
+      "ok": true
+    },
+    {
+      "detail": "n=4250, conn=True, twins=0, maxd=4, girth=32",
+      "name": "struct_$\\Phi_{\\mathrm{all8}}$ (UNSAT, 8 cl.)",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "instances_table": "$\\Phi_1$ (1 cl., 1 var., rep.) & $8$ & $918$ & $920$ & $16$ & SAT, length-$3$ labeling (1066 sym.) \\\\\n$\\Phi_1$ (padding $k=2$) & $9$ & $1182$ & $1184$ & $24$ & SAT, length-$3$ labeling (1372 sym.) \\\\\n$\\Phi_{\\mathrm{disc}}$ (disconn.) & $8$ & $1507$ & $1512$ & $16$ & SAT, length-$3$ labeling (1746 sym.) \\\\\n$\\Phi_2$ (2 cl., 3 var.) & $8$ & $1966$ & $1972$ & $26$ & SAT, length-$3$ labeling (2279 sym.) \\\\\n$\\Phi_3$ (3 cl., $g=16$) & $16$ & $2888$ & $2896$ & $34$ & SAT, length-$3$ labeling (3342 sym.) \\\\\n$\\Phi_{\\mathrm{u}2}$ (UNSAT, 2 cl.) & $8$ & $1048$ & $1052$ & $16$ & UNSAT (structure only) \\\\\n$\\Phi_{\\mathrm{all8}}$ (UNSAT, 8 cl.) & $8$ & $4250$ & $4268$ & $32$ & UNSAT (structure only) \\\\",
+    "ladder_table": "$L$ & single vertex & 1 & 1 & base state $(0,0,0)$ \\\\\n$P_2$ & $\\mathrm{lift}(L)$ & 2 & 3 & $\\{(L_1,0,0),(0,L_{1F},0),(0,0,M_F)\\}$ \\\\\n$P_3$ & $\\mathrm{lift}(P_2)$ & 3 & 7 & full lifted set $H_7$ \\\\\n$A$ & $\\mathrm{merge}(P_2,P_3)$ & 4 & 11 & forces $E_1$ or $E_2$ busy \\\\\n$L_A$ & $\\mathrm{lift}(A)$ & 5 & 6 & kills $(0,L_{1F},0)$ \\\\\n$B$ & $\\mathrm{merge}(P_2,L_A,L_A)$ & 10 & 9 & forces $E_1$-degree $\\ge 1$ \\\\\n$L_B$ & $\\mathrm{lift}(B)$ & 11 & 5 & kills $(L_1,0,0)$ \\\\\n$C$ & $\\mathrm{merge}(P_2,L_A,L_B)$ & 16 & 7 & forces $E_2$ or $E_3$ busy \\\\\n$L_C$ & $\\mathrm{lift}(C)$ & 17 & 4 & kills $(0,0,M_F)$ \\\\\n$D$ & $\\mathrm{merge}(P_2,P_3,L_C)$ & 20 & 6 & twin-free, $r(D)\\ge 3$ \\\\\n$G_{53}$ & $\\mathrm{lift}(D)$ & 21 & 3 & kills $(0,L_{1L},0)$; 3 states left \\\\\n$T_{61}$ & $\\mathrm{merge}(G_{53},G_{53},G_{53})$ & 61 & 0 & twin-free, $\\Delta=4$, $r\\ge 4$ \\\\\n$T_{32}$ & $\\mathrm{merge}(P_2,L_B,L_B,L_B)$ & 32 & 0 & twin-free, $\\Delta=4$, $r\\ge 4$ \\\\"
+  },
+  "values": {
+    "benchmark_count": {
+      "auxiliary": false,
+      "key": "benchmark_count",
+      "note": "end-to-end red(Phi, g) instances verified",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "c6_false_overlaps": {
+      "auxiliary": false,
+      "key": "c6_false_overlaps",
+      "note": "false overlaps produced on C6 with (2,1,1,2,1,1)",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "clause_modes_ratio": {
+      "auxiliary": false,
+      "key": "clause_modes_ratio",
+      "note": "clause valid/total mode triples",
+      "ratio": "7/8",
+      "raw": "7/8",
+      "tex": "7/8",
+      "word": null
+    },
+    "fanout_modes_ratio": {
+      "auxiliary": false,
+      "key": "fanout_modes_ratio",
+      "note": "fan-out valid/total mode triples",
+      "ratio": "4/8",
+      "raw": "4/8",
+      "tex": "4/8",
+      "word": null
+    },
+    "g53_count_E2": {
+      "auxiliary": false,
+      "key": "g53_count_E2",
+      "note": "G53 partitions in (0,L2,0)",
+      "ratio": null,
+      "raw": "2880",
+      "tex": "2880",
+      "word": "two thousand eight hundred eighty"
+    },
+    "g53_count_L2": {
+      "auxiliary": false,
+      "key": "g53_count_L2",
+      "note": "G53 partitions in (L2,0,0)",
+      "ratio": null,
+      "raw": "704",
+      "tex": "704",
+      "word": "seven hundred four"
+    },
+    "g53_count_ML": {
+      "auxiliary": false,
+      "key": "g53_count_ML",
+      "note": "G53 partitions in (0,0,ML)",
+      "ratio": null,
+      "raw": "1088",
+      "tex": "1088",
+      "word": "one thousand eighty-eight"
+    },
+    "g53_total_partitions": {
+      "auxiliary": false,
+      "key": "g53_total_partitions",
+      "note": "exact count of good partitions of G53",
+      "ratio": null,
+      "raw": "4672",
+      "tex": "4672",
+      "word": "four thousand six hundred seventy-two"
+    },
+    "gadget_entries_checked": {
+      "auxiliary": false,
+      "key": "gadget_entries_checked",
+      "note": "total gadget mode combinations checked",
+      "ratio": null,
+      "raw": "20",
+      "tex": "20",
+      "word": "twenty"
+    },
+    "hub_modes_ratio": {
+      "auxiliary": false,
+      "key": "hub_modes_ratio",
+      "note": "hub valid/total mode pairs",
+      "ratio": "2/4",
+      "raw": "2/4",
+      "tex": "2/4",
+      "word": null
+    },
+    "lift_attempts": {
+      "auxiliary": false,
+      "key": "lift_attempts",
+      "note": "total ordered (valid state, colour) lift pairs",
+      "ratio": null,
+      "raw": "114",
+      "tex": "114",
+      "word": "one hundred fourteen"
+    },
+    "lift_pair_count": {
+      "auxiliary": false,
+      "key": "lift_pair_count",
+      "note": "total valid lift transitions",
+      "ratio": null,
+      "raw": "68",
+      "tex": "68",
+      "word": "sixty-eight"
+    },
+    "max_symbols_benchmark": {
+      "auxiliary": false,
+      "key": "max_symbols_benchmark",
+      "note": "maximum distinct symbols used across SAT labelings",
+      "ratio": null,
+      "raw": "3342",
+      "tex": "3342",
+      "word": "three thousand three hundred forty-two"
+    },
+    "max_verts_benchmark": {
+      "auxiliary": false,
+      "key": "max_verts_benchmark",
+      "note": "largest red(Phi, g) instance built",
+      "ratio": null,
+      "raw": "4250",
+      "tex": "4250",
+      "word": "four thousand two hundred fifty"
+    },
+    "merge_pair_count": {
+      "auxiliary": false,
+      "key": "merge_pair_count",
+      "note": "total ordered merge pairs",
+      "ratio": null,
+      "raw": "1444",
+      "tex": "1444",
+      "word": "one thousand four hundred forty-four"
+    },
+    "mode_0_pair_count": {
+      "auxiliary": false,
+      "key": "mode_0_pair_count",
+      "note": "valid outside edge colour pairs in mode 0",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "n_2G53": {
+      "auxiliary": false,
+      "key": "n_2G53",
+      "note": "|V(2 o G53)|",
+      "ratio": null,
+      "raw": "41",
+      "tex": "41",
+      "word": "forty-one"
+    },
+    "n_D": {
+      "auxiliary": false,
+      "key": "n_D",
+      "note": "|V(D)|",
+      "ratio": null,
+      "raw": "20",
+      "tex": "20",
+      "word": "twenty"
+    },
+    "n_G53": {
+      "auxiliary": false,
+      "key": "n_G53",
+      "note": "|V(G53)|",
+      "ratio": null,
+      "raw": "21",
+      "tex": "21",
+      "word": "twenty-one"
+    },
+    "n_G53_edges": {
+      "auxiliary": false,
+      "key": "n_G53_edges",
+      "note": "|E(G53)|",
+      "ratio": null,
+      "raw": "20",
+      "tex": "20",
+      "word": "twenty"
+    },
+    "n_S_2G53": {
+      "auxiliary": false,
+      "key": "n_S_2G53",
+      "note": "|S(2 o G53)|",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "n_S_G53": {
+      "auxiliary": false,
+      "key": "n_S_G53",
+      "note": "|S(G53)|",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "n_S_LA": {
+      "auxiliary": false,
+      "key": "n_S_LA",
+      "note": "|S(LA)|",
+      "ratio": null,
+      "raw": "6",
+      "tex": "6",
+      "word": "six"
+    },
+    "n_S_LB": {
+      "auxiliary": false,
+      "key": "n_S_LB",
+      "note": "|S(LB)|",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "n_S_LC": {
+      "auxiliary": false,
+      "key": "n_S_LC",
+      "note": "|S(LC)|",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "n_S_P3": {
+      "auxiliary": false,
+      "key": "n_S_P3",
+      "note": "|H7| = |S(P3)|",
+      "ratio": null,
+      "raw": "7",
+      "tex": "7",
+      "word": "seven"
+    },
+    "n_T32": {
+      "auxiliary": false,
+      "key": "n_T32",
+      "note": "|V(T32)|",
+      "ratio": null,
+      "raw": "32",
+      "tex": "32",
+      "word": "thirty-two"
+    },
+    "n_T61": {
+      "auxiliary": false,
+      "key": "n_T61",
+      "note": "|V(T61)|",
+      "ratio": null,
+      "raw": "61",
+      "tex": "61",
+      "word": "sixty-one"
+    },
+    "sanity_gphi_conn_verts": {
+      "auxiliary": false,
+      "key": "sanity_gphi_conn_verts",
+      "note": "|V(G(x v ~x v w, 1))| matching Lean",
+      "ratio": null,
+      "raw": "412",
+      "tex": "412",
+      "word": "four hundred twelve"
+    },
+    "sanity_gphi_rep_verts": {
+      "auxiliary": false,
+      "key": "sanity_gphi_rep_verts",
+      "note": "|V(G(x v x v x, 1))| matching Lean",
+      "ratio": null,
+      "raw": "459",
+      "tex": "459",
+      "word": "four hundred fifty-nine"
+    },
+    "sat_benchmark_count": {
+      "auxiliary": false,
+      "key": "sat_benchmark_count",
+      "note": "SAT instances with explicit length-3 labeling verified",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "total_pairs_checked": {
+      "auxiliary": false,
+      "key": "total_pairs_checked",
+      "note": "total (V_s x V_p) pairs exhaustively checked across SAT instances",
+      "ratio": null,
+      "raw": "4179146",
+      "tex": "4{,}179{,}146",
+      "word": null
+    },
+    "total_state_triples": {
+      "auxiliary": false,
+      "key": "total_state_triples",
+      "note": "4 * 5 * 3 root-state triples",
+      "ratio": null,
+      "raw": "60",
+      "tex": "60",
+      "word": "sixty"
+    },
+    "twins_D": {
+      "auxiliary": false,
+      "key": "twins_D",
+      "note": "twin pairs in D",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "twins_G53": {
+      "auxiliary": false,
+      "key": "twins_G53",
+      "note": "twin pairs in standalone G53",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "unsat_benchmark_count": {
+      "auxiliary": false,
+      "key": "unsat_benchmark_count",
+      "note": "UNSAT instances verified structurally",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "valid_merge_count": {
+      "auxiliary": false,
+      "key": "valid_merge_count",
+      "note": "valid ordered merge transitions",
+      "ratio": null,
+      "raw": "391",
+      "tex": "391",
+      "word": "three hundred ninety-one"
+    },
+    "valid_state_count": {
+      "auxiliary": false,
+      "key": "valid_state_count",
+      "note": "valid root states",
+      "ratio": null,
+      "raw": "38",
+      "tex": "38",
+      "word": "thirty-eight"
+    },
+    "w_edges": {
+      "auxiliary": false,
+      "key": "w_edges",
+      "note": "edges of twin-free C4 witness W",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "w_good_partitions": {
+      "auxiliary": false,
+      "key": "w_good_partitions",
+      "note": "good partitions of W",
+      "ratio": null,
+      "raw": "0",
+      "tex": "0",
+      "word": "zero"
+    },
+    "w_verts": {
+      "auxiliary": false,
+      "key": "w_verts",
+      "note": "vertices of twin-free C4 witness W",
+      "ratio": null,
+      "raw": "8",
+      "tex": "8",
+      "word": "eight"
+    }
+  }
+}
