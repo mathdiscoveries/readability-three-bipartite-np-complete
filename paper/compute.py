@@ -8,10 +8,13 @@ of any manuscript or manifest file, deterministic integer/set verification of:
      of the 20-edge tree G53 and exact checks on D, T61, T32, and 2 * G53).
   2. Exhaustive truth-table verification of all 20 gadget mode configurations
      (Mode Dichotomy, Hub/Inverter 2/4, Fan-Out 4/8, Clause 7/8).
-  3. Counterexamples to weakening Theorem 1: the 8-vertex C4-containing
-     twin-free graph W (exhaustive 3^11 search showing 0 good partitions despite
-     explicit length-3 labeling) and the C6 (2,1,1,2,1,1) girth-6 obstruction
-     (producing 2 false overlaps under the 3-layer labeling construction).
+  3. The 8-vertex C4-containing twin-free graph W, showing that Theorem 7
+     (necessity) needs C4-freeness (exhaustive 3^11 search: 0 good partitions
+     despite an explicit length-3 labeling), and the cycle C6 with partition
+     (2,1,1,2,1,1), on which the 3-layer construction in the proof of Theorem 8
+     produces 2 false overlaps (r(C6) = 2, so C6 is no counterexample to a
+     theorem). Theorem numbers follow the paper; "Theorem 1" in older comments
+     meant the characterization, Theorems 7-8.
   4. End-to-end exact construction of red(Phi, g) = G(connectify(Phi), ceil(g/8))
      across SAT and UNSAT 3-CNF benchmarks at g in {8, 9, 16}, verifying
      connectedness, bipartiteness, twin-freeness, Delta <= 4, exact BFS girth,
@@ -331,7 +334,7 @@ class SimpleGraph:
 
 
 def check_good_partition(g: SimpleGraph, col: dict[tuple[int, int], int]) -> bool:
-    """Verify Theorem 1 Conditions (1)-(4) directly on an edge partition."""
+    """Verify good-partition Conditions (1)-(4) (Theorems 7-8) directly on an edge partition."""
     n = g.n
     deg1 = [0] * n
     deg2 = [0] * n
@@ -510,7 +513,7 @@ def enumerate_tree_partitions_direct(t: tuple) -> dict[tuple[str, str, str], int
 
 
 # ---------------------------------------------------------------------------
-# 3. Theorem 1 (<=) 3-layer labeling and exhaustive overlap verification
+# 3. Theorem 8 3-layer labeling and exhaustive overlap verification
 
 
 def overlaps(x: tuple[int, ...], y: tuple[int, ...]) -> bool:
@@ -524,7 +527,7 @@ def overlaps(x: tuple[int, ...], y: tuple[int, ...]) -> bool:
 def build_labeling_from_partition(
     g: SimpleGraph, side: list[int], col: dict[tuple[int, int], int]
 ) -> dict[int, tuple[int, int, int]]:
-    """Construct the explicit length-3 overlap labeling of Theorem 1 (<=)."""
+    """Construct the explicit length-3 overlap labeling of Theorem 8."""
     fresh = itertools.count()
     n = g.n
     S: dict[int, list[int | None]] = {u: [None, None, None] for u in range(n) if side[u] == 0}
@@ -1099,20 +1102,20 @@ def build_gphi_and_partition(
     # (h_{r*}, f_{r*}) in E3; for each other literal r != r*:
     #   if TRUE (mode 0): (q, f_r) in E1, (h_r, f_r) in E3;
     #   if FALSE (mode 1): (q, f_r) in E3? Wait: only ONE E3 at q!
-    # Use the exact Lemma 6 completeness table:
+    # Use the completeness colouring of Theorem 1 (Table 2, clause paragraph of Section 5):
     #   Port r has mode m_r in {0, 1} (m_r = 0 iff literal is TRUE, m_r = 1 iff FALSE).
     #   Since at least one literal is TRUE, count of m_r = 0 is >= 1.
     #   Choose one index r_star with m_{r_star} = 0:
     #     (q, f_{r*}) = E3, (f_{r*}, h_{r*}) = E2? Check Cond (4): q has deg_E2(q) = 0?
     #     Wait: if ALL non-r* edges at q are E1 or E2:
-    #     Check Lemma 6 proof:
+    #     Check the Theorem 1 completeness proof (Section 5):
     #     Let all true ports get (f_r, h_r) in E3 (except possibly one) and false ports get (f_r, h_r) in E1!
     #     Specifically:
     #       - For FALSE literal (mode 1): (f_r, h_r) MUST be E1 (since h_r is mode 1, E1-center!).
     #         Then f_r cannot have another E1 edge -> (q, f_r) must be E2 or E3.
     #       - For TRUE literal (mode 0): (f_r, h_r) is in {E2, E3}.
     #         If (f_r, h_r) = E3, then deg_E2(f_r) = 0? No, if (q, f_r) = E2, Cond (4) needs deg_E2(h_r)=0,
-    #         wait h_r has its other wire edge! Let's check exact completeness colours of Lemma 6:
+    #         wait h_r has its other wire edge! Let's check exact completeness colours (Table 2, clause paragraph of Section 5):
     #       - Case 1 (at least one m_r = 0, say r0):
     #         * If (h_r, f_r) for every FALSE port (mode 1, at most two of them!) is E1,
     #           then give EVERY FALSE port's (q, f_r) colour E2 (wait: if two false ports, q is an E2-center,
@@ -1322,7 +1325,7 @@ def build_gphi_and_partition(
 
 
 # ---------------------------------------------------------------------------
-# 6. Counterexamples to weakening Theorem 1: W (C4-containing) and C6 (girth 6)
+# 6. W (Theorem 7 needs C4-freeness) and C6 (the Theorem 8 construction fails at girth 6)
 
 
 def verify_w_counterexample() -> tuple[int, int, int, int]:
@@ -1420,7 +1423,8 @@ def verify_w_counterexample() -> tuple[int, int, int, int]:
 
 
 def verify_c6_counterexample() -> tuple[int, int]:
-    """Verify the C6 (2,1,1,2,1,1) girth-6 obstruction to Theorem 1 (<=).
+    """Verify that the 3-layer construction of Theorem 8 fails on C6 (2,1,1,2,1,1);
+    r(C6) = 2, so this limits the construction, not the theorem.
     Cycle 0-1-2-3-4-5-0 with V_s={0,2,4}, V_p={1,3,5},
     E2 = {(0,1), (3,4)}, E1 = {(1,2), (2,3), (4,5), (5,0)}, E3 = empty.
     This partition satisfies Conditions (1)-(4), yet the 3-layer labeling
@@ -1619,7 +1623,7 @@ def main() -> None:
         note="total gadget mode combinations checked",
     )
 
-    # 4. Counterexamples to weakening Theorem 1: W (C4-containing) and C6 (girth 6)
+    # 4. W (Theorem 7 needs C4-freeness) and C6 (the Theorem 8 construction fails)
     w_n, w_m, w_girth, w_good = verify_w_counterexample()
     em.check("w_counterexample", w_n == 8 and w_girth == 4 and w_good == 0)
     em.emit("w_verts", w_n, note="vertices of twin-free C4 witness W")
@@ -1633,7 +1637,7 @@ def main() -> None:
     # 5. End-to-end exact reduction red(Phi, g) across benchmark formulas
     g53_m1_col, g53_m0_col = find_g53_mode_partitions(trees["G53"])
 
-    # Sanity match against Spec.lean Sanity.gadgetCode_sizes (459 and 412)
+    # Sanity match against Sanity.gadgetCode_sizes in Sanity.lean, lines 307-310 (459 and 412)
     g_s1, _ = build_gphi_and_partition(
         [((0, True), (0, True), (0, True))], 1, trees["G53"], g53_m1_col, g53_m0_col
     )
