@@ -9,7 +9,7 @@ public import ReadabilityThreeBipartiteNpComplete.Main
 
 set_option autoImplicit false
 
-/-! Exported supporting statements from `Spec.lean` (`C9`–`C19` non-colliding names), proved
+/-! Exported supporting statements from `Challenge.lean` (`C9`–`C19` non-colliding names), proved
 directly from the existing proofs in `Main.lean` and the internal proof modules. -/
 
 @[expose] public section

@@ -14,8 +14,9 @@ set_option autoImplicit false
 write the string of `x` as a triple `t x`. The overlap of `u ∈ V_s` onto `v ∈ V_p` of length 1,
 2 or 3 is equality of the keys `key1`, `key2` or `t` (for `u` the last symbol and the last two,
 for `v` the first symbol and the first two). An edge gets colour 2 if `t` agrees, else 1 if `key2`
-agrees, else 0 (the longest overlap). Each colour class is a union of key classes, so two edges
-`a - b`, `c - d` of one class with `b - c` in it give `a - d` in `G`, and `C₄`-freeness rules out
+agrees, else 0 (the longest overlap). The endpoints of each edge have equal keys for the overlap
+length assigned to that edge, so two edges `a - b`, `c - d` of one class with `b - c` in it give
+`a - d` in `G`, and `C₄`-freeness rules out
 `P₄`s; twin-freeness makes `E₃` a matching; the leaf rule and condition (4) are the source's two
 4-cycles. -/
 

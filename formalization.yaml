@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "NP-completeness of recognizing bipartite graphs of overlap readability at most 3"
-  description: "Let G = (V_s, V_p, E) be a finite simple bipartite graph. Its overlap readability r(G) is the least maximum string length in an unrestricted-alphabet labeling where edges are nonempty suffix-prefix overlaps from V_s to V_p. For every fixed g >= 8, deciding r(G) <= 3 is NP-complete on connected, twin-free bipartite graphs of girth at least g and maximum degree at most 4; thus computing r(G) is NP-hard with no polynomial-time (4/3 - eps)-approximation (one-sided) or (sqrt(4/3) - eps)-approximation (two-sided) unless P = NP. On twin-free graphs of girth >= 8, r(G) <= 3 is equivalent to partitioning E into two star forests and a matching with two local rules. A 38-state tree automaton isolates a 21-vertex forcing tree powering a polynomial-size 3-SAT reduction; constant k >= 4, variable k, fixed alphabets, and digraphs remain open. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page and archive: https://mathdiscoveries.org/results/readability-three-bipartite-np-complete"
+  description: "Let G = (V_s, V_p, E) be a finite simple bipartite graph; its overlap readability r(G) is the least maximum string length in an unrestricted-alphabet labeling where edges are nonempty suffix-prefix overlaps from V_s to V_p. For fixed g >= 8, the companion paper proves deciding r(G) <= 3 is NP-complete on connected, twin-free bipartite graphs of girth >= g and maximum degree <= 4, giving one-sided (4/3 - eps) and two-sided (sqrt(4/3) - eps) inapproximability unless P = NP. On twin-free bipartite graphs of girth >= 8, r(G) <= 3 holds iff E partitions into two star forests and a matching satisfying two local cross-colour compatibility rules (IsGoodPartition); a 38-state tree automaton isolates a 21-vertex forcing tree powering a polynomial-size 3-SAT reduction. This Lean 4 package proves 4 of 5 main results (18 of 19 recorded claims: reduction, vertex bound, certificate equivalence, and gap inequalities); Theorem 3 (claim C8, complexity-class and Turing-machine wrappers) remains outside Lean. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/readability-three-bipartite-np-complete"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -23,87 +23,91 @@ sources:
     location: "https://doi.org/10.5281/zenodo.24751116"
     relationship: formalizes
     author_endorsement: participated
-    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/readability-three-bipartite-np-complete."
+    note: "The companion paper states all 19 recorded claims including the NP-completeness and polynomial-time complexity conclusions. This Lean 4 package formalizes 18 of 19 claims (the graph-theoretic reduction, polynomial output-size bound, bounded-alphabet certificate characterization, approximation-gap inequalities, and supporting lemmas), leaving the complexity-class and Turing-machine polynomial-runtime wrapper (claim C8) outside Lean. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/readability-three-bipartite-np-complete."
   - title: "On the readability of overlap digraphs"
     authors:
-      - "R. Chikhi"
-      - "P. Medvedev"
-      - "M. Milanič"
-      - "S. Raskhodnikova"
+      - "Rayan Chikhi"
+      - "Paul Medvedev"
+      - "Martin Milanič"
+      - "Sofya Raskhodnikova"
     id: "https://arxiv.org/abs/1504.04616"
     type: paper
-    location: "Discrete Appl. Math. 205 (2016), 35-44 (cited from"
-    relationship: background
+    location: "Discrete Appl. Math. 205 (2016), 35-44"
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Definition of bipartite overlap labeling and readability (arXiv v1 , pp. 2-3; non-proper overlaps allowed, injectivity not required, uniform-length padding remark in , p. 5); Lemma 3.1."
+    note: "C5 (`padding`) adapts the uniform-length padding remark in Section 3.1 (arXiv v1, p. 5) to length 3. C6 (`thm1_nec`) adapts the P₄-rule of Lemma 3.1 by deriving the four partition conditions directly from overlaps in finite twin-free C₄-free bipartite graphs of readability at most 3. Section 2 (pp. 2–3) defines bipartite overlap labeling and readability, allowing whole-string overlaps and repeated labels."
   - title: "Bipartite graphs of small readability"
     authors:
-      - "R. Chikhi"
-      - "V. Jovičić"
-      - "S. Kratsch"
-      - "P. Medvedev"
-      - "M. Milanič"
-      - "S. Raskhodnikova"
-      - "N. Varma"
+      - "Rayan Chikhi"
+      - "Vladan Jovičić"
+      - "Stefan Kratsch"
+      - "Paul Medvedev"
+      - "Martin Milanič"
+      - "Sofya Raskhodnikova"
+      - "Nithin Varma"
     id: "https://arxiv.org/abs/1805.04765"
     type: paper
-    location: "Theoret. Comput. Sci. 806 (2020), 402-415 (cited from"
-    relationship: background
+    location: "Theoret. Comput. Sci. 806 (2020), 402-415"
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Definition of overlap labeling and readability (arXiv v1 , p. 1, and , p. 5, including Lemma 1 on twin preservation and part reversal); polynomial-time recognition of r(G) <= 2."
+    note: "The proofs of C17 (`lower2_D`) and C1 (`reduction`) adapt the string-reversal argument of Lemma 1(c) (arXiv v1, Section 2, p. 5). In these proofs, `CFH.readLe_flip` and `Red.readLe_flip`, respectively, show that swapping the two parts preserves a bound on label length. The paper also gives a polynomial-time recognition algorithm for readability at most 2."
   - title: "Readability of digraphs and bipartite graphs"
     authors:
-      - "V. Jovičić"
+      - "Vladan Jovičić"
     id: "https://arxiv.org/abs/1612.07113"
     type: paper
-    location: "final project paper, University of Primorska (2016"
+    location: "Final project paper, University of Primorska (2016)"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Expository survey and ILP formulation noting that the complexity of computing readability of a digraph or bipartite graph is unknown (abstract) and proving exact readability 3 for grids."
-  - title: "Trees, paths, stars, caterpillars and spiders"
-    authors:
-      - "M. Jiang"
-    id: "https://doi.org/10.1007/s00453-016-0237-5"
-    type: paper
-    location: "Algorithmica 80 (2018)"
-    relationship: background
-    author_endorsement: not-contacted
-    note: "Related background logged in prior-work search (paywalled full text unread; bibliographic metadata and snippet consulted); star-arboricity NP-completeness on bounded-degree high-girth graphs, not overlap labelings."
-  - title: "Classification of de Bruijn-based labeled digraphs"
-    authors:
-      - "M. Kasprzak"
-    id: "https://doi.org/10.1016/j.dam.2016.10.014"
-    type: paper
-    location: "Discrete Appl. Math. (2018)"
-    relationship: background
-    author_endorsement: not-contacted
-    note: "Related background logged in prior-work search (paywalled full text unread; zbMATH keywords and bibliographic metadata consulted); classification of de Bruijn-based labeled digraph classes citing Chikhi et al. (2016)."
+    note: "Background source that poses the problem or supplies definitions used in this formalization (distinct from the companion paper presenting the proof). Expository survey and ILP formulation noting that the complexity of computing readability of a digraph or bipartite graph is unknown (abstract) and proving exact readability 3 for m by n grids with m, n ≥ 3."
   - title: "On star and caterpillar arboricity"
     authors:
-      - "D. Gonçalves"
-      - "P. Ochem"
+      - "Daniel Gonçalves"
+      - "Pascal Ochem"
     id: "https://doi.org/10.1016/j.disc.2008.01.041"
     type: paper
     location: "Discrete Math. 309 (2009), 3694-3702"
     relationship: background
     author_endorsement: not-contacted
     note: "Related methodological background logged in prior-work search (paywalled full text unread; CORE/HAL abstract consulted); NP-completeness of star-arboricity partitions in high-girth bounded-degree graphs, not overlap labelings."
+  - title: "Trees, paths, stars, caterpillars and spiders"
+    authors:
+      - "Minghui Jiang"
+    id: "https://doi.org/10.1007/s00453-016-0237-5"
+    type: paper
+    location: "Algorithmica 80 (2018)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Related background logged in prior-work search (paywalled full text unread; bibliographic metadata and snippet consulted); star-arboricity NP-completeness on bounded-degree high-girth graphs, not overlap labelings."
   - title: "Recognizing DNA graphs is difficult"
     authors:
-      - "R. Pendavingh"
-      - "P. Schuurman"
-      - "G. J. Woeginger"
+      - "Rudi Pendavingh"
+      - "Petra Schuurman"
+      - "Gerhard J. Woeginger"
     id: "https://doi.org/10.1016/s0166-218x(02)00287-1"
     type: paper
     location: "Discrete Appl. Math. 127 (2003), 85-94"
     relationship: background
     author_endorsement: not-contacted
     note: "Related background logged in prior-work search (paywalled full text unread; CORE abstract consulted); NP-hardness of DNA graphs over a fixed 4-letter alphabet (de Bruijn digraphs), distinct from unrestricted-alphabet overlap readability."
+  - title: "Classification of de Bruijn-based labeled digraphs"
+    authors:
+      - "Marta Kasprzak"
+    id: "https://doi.org/10.1016/j.dam.2016.10.014"
+    type: paper
+    location: "Discrete Appl. Math. (2018)"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Related background logged in prior-work search (paywalled full text unread; zbMATH keywords and bibliographic metadata consulted); classification of de Bruijn-based labeled digraph classes citing Chikhi et al. (2016)."
 
-related_formalizations: []
+related_formalizations:
+  - id: "https://mathdiscoveries.org/results/readability-fixed-k-bipartite-reduction"
+    title: "High-girth P4-rule characterization and forcing-tree reductions from k = 3 to larger fixed-k bipartite and digraph readability"
+    url: "https://mathdiscoveries.org/results/readability-fixed-k-bipartite-reduction"
+    note: "Background. Later work, not used here and not formalized in this package. From the NP-completeness of r(G) <= 3 it derives NP-completeness of r(G) <= K for every fixed K >= 4 and of r(D) <= k for overlap digraphs for every fixed k >= 4. Unrefereed preprint."
 
 status:
-  scope: "Lean 4 + Mathlib formalization (zero sorry, zero native_decide, standard axioms only)."
+  scope: "Lean 4 + Mathlib formalization proving 18 of 19 recorded claims (all 18 compared theorems in Solution.lean and the proof library: zero sorry, zero native_decide, standard axioms only; Challenge.lean holds the intentional Palomar Comparator sorry placeholders). Formalizes the explicit 3-SAT reduction and polynomial vertex bound (|V| <= 32000 m(m + g)), bounded-alphabet certificate characterization, star-and-matching characterization, one-sided and two-sided approximation-gap inequalities, and supporting tree-automaton, gadget, and readability lower-bound theorems. Claim C8 (membership in NP, NP-completeness, NP-hardness, Cook-Levin, and polynomial Turing-machine running time of the reduction and certificate verifier) remains outside Lean because Mathlib lacks the complexity class NP and polynomial-time complexity infrastructure."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -113,23 +117,22 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "AI systems for mathematical discovery and Lean 4 formalization."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
-      prompting_notes: "Goal-directed mathematical discovery and Lean 4 formalization."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while local mechanical checking was performed by the Lean 4 kernel (lake build and Verify.lean axiom checks) and local specification comparisons. Independent Palomar Comparator verification is pending submission."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. No human mathematician has yet refereed the proof."
-
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 fidelity:
-  divergences: "None."
+  divergences: "4 of 5 main results (18 of 19 recorded claims) in ReadabilityThreeBipartiteNpComplete/fidelity.json are formalized and compared in Lean 4. Three scope/numbering notes apply: (1) Headline Theorem 3 (claim C8, the computational-complexity wrapper: membership in NP, NP-completeness, NP-hardness, Cook-Levin, < 4/3 and < sqrt(4/3) inapproximability, and polynomial Turing-machine runtime of the reduction and certificate checker) remains outside Lean due to Mathlib limitations; the Lean formalization proves the mathematical core (polynomial output vertex bound, certificate equivalence, and one-sided/two-sided approximation-gap inequalities) rather than formal complexity-class conclusions. (2) On claim C1, the compared theorem `ReadabilityThreeBipartiteNpComplete.reduction` proves the stronger connectified reduction `red Φ g = GPhi (connectify Φ) g` for every nonempty 3-CNF `Φ` (not only pre-connected instances), whereas the direct construction-specific `GPhi Φ g` structure and correctness theorems (`GPhi_*`) are proved separately as supporting theorems in `ReadabilityThreeBipartiteNpComplete/Main.lean`. (3) Docstrings inside `Challenge.lean` retain earlier theorem numbering (`Theorem 1` = characterization, `Theorem 2` = reduction, `Corollary 2` = gaps, `Lemma 1` = padding); `alignment.theorems` below uses the canonical companion-preprint numbering (`Theorem 1` = reduction, `Proposition 2` = certificate, `Propositions 4-5` = gaps, `Lemma 6` = padding, `Theorems 7-8` = characterization); its 18 entries do not include claim C8, which note (1) above identifies with Theorem 3."
 
 review:
   status: agent-reviewed
   reviewers:
-    - "AI systems (automated review)"
-  notes: "Checked via ReadabilityThreeBipartiteNpComplete/Verify.lean (zero sorry, zero native_decide, standard axioms only). No human mathematician has yet refereed the proof."
+    - "AI systems (automated statement-fidelity assessment)"
+  notes: "Locally checked via ReadabilityThreeBipartiteNpComplete/Verify.lean (zero sorry in Solution.lean and the proof library, zero native_decide, standard axioms only; Challenge.lean holds the intentional Palomar Comparator sorry placeholders) and local specification-comparison checks recorded in ReadabilityThreeBipartiteNpComplete/receipt.json. Independent Palomar Comparator verification and automated editorial review take place in the Palomar submission pipeline after submission. An automated statement-fidelity assessment mapped the 18 formalized Lean theorem statements (of 19 recorded claims; C8 is outside Lean) against their informal mathematical statements; the pinned ReadabilityThreeBipartiteNpComplete/fidelity.json records the claim-mapping ledger, hypothesis-satisfiability check references, and domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "ReadabilityThreeBipartiteNpComplete"
@@ -141,13 +144,13 @@ alignment:
     - name: "thm1_nec"
       informal: "Theorem 7 (Necessity of the Star-and-Matching Partition): a twin-free `C₄`-free bipartite graph with `r(G) ≤ 3` has a partition with conditions (1)-(4)."
     - name: "thm1_suf"
-      informal: "Theorem 8 (Sufficiency at Girth at Least Eight): a bipartite graph of girth at least 8 with a partition satisfying (1)-(4) has `r(G) ≤ 3`."
+      informal: "Theorem 8 (Sufficiency at Girth at Least Eight): a finite bipartite graph of girth at least 8 with a partition satisfying (1)-(4) has `r(G) ≤ 3`."
     - name: "reduction"
-      informal: "Theorem 1 (Polynomial-Size Reduction): for `g ≥ 8` and every 3-CNF `Φ` with at least one clause, the graph `red Φ g` is connected and bipartite; for every bipartition it is twin-free, has maximum degree at most 4 and girth at least `g`, satisfies `r ≤ 3` iff `Φ` is satisfiable, and has `r ≥ 3`; and it has at most `32000 m (m + g)` vertices for `m` clauses."
+      informal: "Theorem 1 (Connectified Polynomial-Size Reduction): for `g ≥ 8` and every nonempty 3-CNF `Φ`, the connectified reduction `red Φ g = GPhi (connectify Φ) g` is connected and bipartite; for every bipartition it is twin-free, has maximum degree at most 4 and girth at least `g`, satisfies `r ≤ 3` iff `Φ` is satisfiable, has `r ≥ 3`, and has at most `32000 m (m + g)` vertices for `m` clauses (direct `GPhi Φ g` structure and correctness theorems for connected instances are proved separately in `Main.lean`)."
     - name: "gap_one_sided"
-      informal: "Proposition 4 (One-Sided Gap Separation): an output `A` with `r ≤ A ≤ ρ r` and `ρ < 4/3` decides satisfiability by `A < 4`."
+      informal: "Proposition 4 (One-Sided Gap Separation). For any 3-CNF formula `Φ`, natural number `g ≥ 8` and bipartition `side` of `red Φ g`, let `r = readability (red Φ g) side`. For real numbers `ρ` and `A` with `ρ < 4/3` and `r ≤ A ≤ ρ r`, `Φ` is satisfiable iff `A < 4`."
     - name: "gap_two_sided"
-      informal: "Proposition 5 (Two-Sided Gap Separation): an output `A` with `r / ρ ≤ A ≤ ρ r` and `ρ² < 4/3` decides satisfiability by `A < 4 / ρ`."
+      informal: "Proposition 5 (Two-Sided Gap Separation). For any 3-CNF formula `Φ`, natural number `g ≥ 8` and bipartition `side` of `red Φ g`, let `r = readability (red Φ g) side`. For real numbers `ρ` and `A` with `0 < ρ`, `ρ² < 4/3` and `r / ρ ≤ A ≤ ρ r`, `Φ` is satisfiable iff `A < 4 / ρ`."
     - name: "automaton_exact"
       informal: "Proposition 9 (Exactness of the Root-State Automaton): for every rooted tree `T` and root state `s`, `s ∈ S(T)` iff `T` admits a good partition with root state `s`."
     - name: "states_G53"
@@ -171,4 +174,4 @@ alignment:
     - name: "t32_read_ge_four"
       informal: "Proposition 19 (Readability-Four Witness T_32): the 32-vertex rooted tree `T_32` satisfies `r(T_32) ≥ 4` under every bipartition."
 
-acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to R. Chikhi, and V. Jovičić and cited authors in sources."
+acknowledgements: "Built on Lean 4 and Mathlib; mathematical background and prior work credited to Rayan Chikhi, Vladan Jovičić, and cited authors in sources."

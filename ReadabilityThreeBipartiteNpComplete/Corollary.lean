@@ -10,10 +10,11 @@ public import Mathlib.Tactic.Linarith
 
 set_option autoImplicit false
 
-/-! Corollary 2, the arithmetic. Until lane (g)'s `GPhi_sat_iff` and `connectify_sat` are merged,
-the three Spec theorems are proved here from the correctness of the reduction taken as an
-explicit hypothesis `Sat Φ ↔ ReadLe (red Φ g) side 3` of internal lemmas; these lemmas are not
-Spec statements. -/
+/-! Arithmetic for Corollary 2. `CFH.sat_iff_readability_of` translates correctness of the
+reduction into a test for satisfiability using readability. `CFH.gap_one_sided_of` and
+`CFH.gap_two_sided_of` give the gap estimates for any proposition `P` equivalent to `r ≤ 3`
+with `r : ℕ`. `Gadget/Reduction.lean` applies these lemmas to the reduction graph, and
+`Main.lean` exports the results. -/
 
 @[expose] public section
 

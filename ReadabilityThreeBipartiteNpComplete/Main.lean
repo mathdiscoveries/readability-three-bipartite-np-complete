@@ -16,11 +16,13 @@ public import ReadabilityThreeBipartiteNpComplete.Theorem1Nec
 public import ReadabilityThreeBipartiteNpComplete.Trees
 
 set_option autoImplicit false
--- The Spec binder `hb` is kept by name in the restated statements, though no proof uses it.
+-- The restated statements keep the Spec binder `hb` by name. Some proofs, including
+-- `padding` and `readLe_three_iff_certificate`, do not use it.
 set_option linter.unusedVariables false
 
-/-! The theorems of `Spec.lean` proved so far, each restated with exactly its `Spec.lean`
-statement and proved from the proof modules. -/
+/-! This module proves 13 of the 18 theorems in `Challenge.lean` along with supporting results.
+`SupportingClaims.lean` proves the other five (`automaton_exact`, `rootState_attached`,
+`lower2_D`, `t61_read_ge_four` and `t32_read_ge_four`). -/
 
 @[expose] public section
 
@@ -57,13 +59,13 @@ theorem thm1_nec [Finite V] (G : SimpleGraph V) (side : V → Bool) (hb : IsBip 
     ∃ c, IsGoodPartition G c :=
   thm1_nec_aux G side hb ht h4 h
 
-/-- Theorem 1 (⇐): a bipartite graph of girth at least 8 with a partition satisfying (1)-(4)
+/-- Theorem 1 (⇐): a finite bipartite graph of girth at least 8 with a partition satisfying (1)-(4)
 has `r(G) ≤ 3`. -/
 theorem thm1_suf [Finite V] (G : SimpleGraph V) (side : V → Bool) (hb : IsBip G side)
     (h8 : (8 : ℕ∞) ≤ G.egirth) (h : ∃ c, IsGoodPartition G c) : ReadLe G side 3 :=
   thm1_suf_aux G side hb h8 h
 
-/-- Theorem 1 as a characterization: on twin-free bipartite graphs of girth at least 8,
+/-- Theorem 1 as a characterization: on finite twin-free bipartite graphs of girth at least 8,
 `r(G) ≤ 3` iff a partition with (1)-(4) exists. -/
 theorem thm1 [Finite V] (G : SimpleGraph V) (side : V → Bool) (hb : IsBip G side)
     (ht : TwinFree G side) (h8 : (8 : ℕ∞) ≤ G.egirth) :
@@ -285,16 +287,22 @@ theorem sat_iff_readability_le_three (Φ : CNF3) (g : ℕ) (hg : 8 ≤ g)
     Sat Φ ↔ readability (red Φ g) side ≤ 3 :=
   sat_iff_readability_le_three_aux Φ g hg side hb
 
-/-- Corollary 2, one-sided convention: an output `A` with `r ≤ A ≤ ρ r` and `ρ < 4/3` decides
-satisfiability by `A < 4`. -/
+/-- Corollary 2, one-sided convention.
+For any 3-CNF formula `Φ`, natural number `g ≥ 8` and bipartition
+`side` of `red Φ g`, let `r = readability (red Φ g) side`.
+For real numbers `ρ` and `A` with `ρ < 4/3` and `r ≤ A ≤ ρ r`,
+`Φ` is satisfiable iff `A < 4`. -/
 theorem gap_one_sided (Φ : CNF3) (g : ℕ) (hg : 8 ≤ g) (side : Fin (redCode Φ g).1 → Bool)
     (hb : IsBip (red Φ g) side) (ρ A : ℝ) (hρ : ρ < 4 / 3)
     (h₁ : (readability (red Φ g) side : ℝ) ≤ A) (h₂ : A ≤ ρ * readability (red Φ g) side) :
     Sat Φ ↔ A < 4 :=
   gap_one_sided_aux Φ g hg side hb ρ A hρ h₁ h₂
 
-/-- Corollary 2, two-sided convention: an output `A` with `r / ρ ≤ A ≤ ρ r` and `ρ² < 4/3`
-decides satisfiability by `A < 4 / ρ`. -/
+/-- Corollary 2, two-sided convention.
+For any 3-CNF formula `Φ`, natural number `g ≥ 8` and bipartition
+`side` of `red Φ g`, let `r = readability (red Φ g) side`.
+For real numbers `ρ` and `A` with `0 < ρ`, `ρ² < 4/3` and `r / ρ ≤ A ≤ ρ r`,
+`Φ` is satisfiable iff `A < 4 / ρ`. -/
 theorem gap_two_sided (Φ : CNF3) (g : ℕ) (hg : 8 ≤ g) (side : Fin (redCode Φ g).1 → Bool)
     (hb : IsBip (red Φ g) side) (ρ A : ℝ) (h₀ : 0 < ρ) (hρ : ρ ^ 2 < 4 / 3)
     (h₁ : (readability (red Φ g) side : ℝ) / ρ ≤ A) (h₂ : A ≤ ρ * readability (red Φ g) side) :

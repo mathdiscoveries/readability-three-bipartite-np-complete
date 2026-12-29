@@ -10,9 +10,14 @@ public import ReadabilityThreeBipartiteNpComplete.Sanity
 
 set_option autoImplicit false
 
-/-! Axiom footprints of every public theorem in the library's import closure.
-The kernel gate reads this output and requires only `propext`,
-`Classical.choice` and `Quot.sound` (`allow_native_decide: false`). -/
+/-! Axiom queries for the 940 declarations explicitly listed below across
+`ReadabilityThreeBipartiteNpComplete` and `Sanity.lean` (excluding public
+definitions and structures such as `Overlaps`, `IsGoodPartition`, and
+`readability`, which are tracked separately in the definition-surface audit).
+The list excludes `*.eq_1` lemmas and includes some compiler-generated results
+such as `RTree.lift.injEq` and the unfolding equation `RTree.edges.eq_def`. The kernel gate
+reads this output and requires only `propext`, `Classical.choice` and
+`Quot.sound` (`allow_native_decide: false`). -/
 
 #print axioms ReadabilityThreeBipartiteNpComplete.CFH.IsCopy.adj
 #print axioms ReadabilityThreeBipartiteNpComplete.CFH.IsCopy.big_iff

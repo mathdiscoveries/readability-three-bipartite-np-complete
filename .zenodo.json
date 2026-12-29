@@ -6,7 +6,7 @@
     }
   ],
   "title": "NP-completeness of recognizing bipartite graphs of overlap readability at most 3",
-  "description": "Lean 4 + Mathlib formalization (readability-three-bipartite-np-complete; zero sorry, zero native_decide, standard axioms only). AI-assisted proof and Lean 4 formalization. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/readability-three-bipartite-np-complete",
+  "description": "Lean 4 + Mathlib formalization (readability-three-bipartite-np-complete) proving 18 of 19 recorded claims (graph-theoretic 3-SAT reduction, polynomial vertex bound, bounded-alphabet certificate characterization, star-and-matching characterization, and approximation-gap inequalities) in Solution.lean and the audited proof library (zero sorry, zero native_decide, standard axioms only; Challenge.lean holds the intentional Palomar Comparator sorry placeholders). The complexity-class and Turing-machine polynomial-runtime wrapper (claim C8: NP-completeness, NP-hardness, and Cook-Levin) remains outside Lean. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/readability-three-bipartite-np-complete",
   "upload_type": "software",
   "access_right": "open",
   "license": "apache-2.0",
@@ -27,7 +27,27 @@
       "identifier": "https://mathdiscoveries.org/results/readability-three-bipartite-np-complete",
       "relation": "isSupplementTo",
       "resource_type": "other"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.disc.2008.01.041",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1007/s00453-016-0237-5",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/s0166-218x(02)00287-1",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.dam.2016.10.014",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
-  "notes": "Unrefereed AI-assisted Lean 4 formalization. No human mathematician has yet refereed the proof."
+  "notes": "Unrefereed formalization generated and checked by AI systems (18 of 19 recorded claims proved in Lean 4; complexity-class wrapper C8 outside Lean). No human mathematician has yet refereed the proof."
 }

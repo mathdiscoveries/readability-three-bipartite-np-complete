@@ -11,8 +11,9 @@ public import Mathlib.Data.Fintype.Powerset
 
 set_option autoImplicit false
 
-/-! Theorem 1 (⇐): on a bipartite graph of girth at least 8, a partition with conditions
-(1)-(4) gives an overlap labeling by strings of length 3.
+/-! Theorem 1 (⇐). On a finite bipartite graph of girth at least 8, a partition satisfying
+(1)-(4) gives readability at most 3, witnessed by an overlap labeling with every string of
+length exactly 3.
 
 Every vertex `x` gets three symbols `σ x`, `τ x`, `ρ x` (the source's layers 1, 2 and 3); a
 `V_s`-vertex is labelled `ρ τ σ` and a `V_p`-vertex `σ τ ρ`, so the overlaps of length 1, 2 and 3

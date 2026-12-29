@@ -111,7 +111,7 @@
       "configFile": "lakefile.toml"
     }
   ],
-  "name": "readability_three_bipartite_np_complete",
+  "name": "ReadabilityThreeBipartiteNpComplete",
   "lakeDir": ".lake",
   "fixedToolchain": false
 }

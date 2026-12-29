@@ -1,284 +1,1355 @@
 {
   "schema_version": 2,
-  "target": "ReadabilityThreeBipartiteNpComplete",
-  "pinned_commit": "45a4ef8",
-  "spec_commit": "188f27d",
-  "sources_sha256": "ae0923d4ed7b6f66df8c83ee810380c63776fb2cae06d527b17c3dca27451107",
+  "discipline": "tcs",
+  "sources_sha256": "8192e63a1547a95d637147b11f6a50ed47fc89960a5abd52cb909f8238373530",
   "scope": {
-    "ceiling": "Constant k = 3 case of \"is r(G) <= k?\" and the hardness direction of Problem 1 (Milanic, IWOCA 2015; Chikhi et al.) on connected twin-free bipartite graphs of girth >= g (any fixed g >= 8) and maximum degree <= 4.",
-    "covered": [
-      "Explicit polynomial-size reduction red Φ g = GPhi (connectify Φ) g from arbitrary nonempty 3-CNF Φ to connected, twin-free, bipartite graphs with Δ ≤ 4, girth ≥ g (for any g ≥ 8), |V| ≤ 32000 * m * (m + g), Sat Φ ↔ r(red Φ g) ≤ 3, and r(red Φ g) ≥ 3 (hence r = 3 iff Sat Φ and r ≥ 4 otherwise)",
-      "Polynomial-size NP certificate characterization: r(G) ≤ 3 iff G admits an exact-length-3 overlap labeling over at most 3|V| symbols (Fin (3 * Fintype.card V))",
-      "One-sided approximation-gap separation on red Φ g for every ρ < 4/3 (subsuming both feasible overlap labelings of maximum length L and real estimates A via threshold A < 4)",
-      "Two-sided approximation-gap separation on red Φ g for every 0 < ρ with ρ^2 < 4/3 (i.e. 0 < ρ < sqrt(4/3)) via threshold A < 4 / ρ",
-      "Lemma 1 (exact length-3 padding over unrestricted alphabet ℕ for finite bipartite graphs)",
-      "Theorem 1 characterization: necessity (twin-free, C4-free, r(G) ≤ 3 ⇒ good star-and-matching edge partition) and sufficiency (girth ≥ 8 and good partition ⇒ r(G) ≤ 3)",
-      "Paper Draft 1 supporting statements C9–C19: exactness of the 38-state rooted-tree automaton (automaton_exact), 21-vertex forcing tree G_53 surviving root states (states_G53), private-attachment root-state heritability (rootState_attached), G_53-node mode dichotomy (mode_dichotomy), binary gadget soundness for wire inverter / variable hub (inverter), fan-out mode-1 soundness and mode-0 exactness (fanout_one, fanout_zero), and clause soundness (clause_sound), plus explicit readability lower bounds r(D) ≥ 3 (20 vertices, lower2_D), r(T_61) ≥ 4 (61 vertices, t61_read_ge_four), and r(T_32) ≥ 4 (32 vertices, t32_read_ge_four)"
-    ],
-    "not_covered": [
-      "Constant k >= 4",
-      "Membership in NP of \"r(G) <= k\" with k part of the input",
-      "Fixed finite alphabet sizes",
-      "Directed graphs",
-      "Complexity-class and Turing-machine polynomial-time wrapper (P, NP, NP-completeness, NP-hardness, Cook-Levin, and TM2 polynomial runtime of redCode / certCheck), isolated in outside-Lean claim C8 due to Mathlib v4.35.0 limitations"
-    ]
+    "axiom_reports": 940,
+    "specification_definitions": 72,
+    "compared_theorems": 18,
+    "supporting": 922,
+    "note": "ReadabilityThreeBipartiteNpComplete/Verify.lean runs #print axioms on 940 declarations: the 18 compared theorems and 922 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit."
   },
   "claims": [
     {
-      "claim_id": "C1",
+      "id": "C1",
       "is_main": true,
-      "informal_statement": "From connected 3-SAT, the graph G(Phi) of source section 5 with padding k = ceil(g/8) is connected, bipartite, twin-free, has Delta <= 4 and girth >= g, has size polynomial in |Phi| for fixed g, and satisfies r(G(Phi)) <= 3 iff Phi is satisfiable. Moreover r(G(Phi)) >= 3 for every Phi (addendum section 5), so r(G(Phi)) = 3 iff Phi is satisfiable, and r(G(Phi)) >= 4 otherwise.",
+      "informal_statement": "Theorem 1 (Connectified Polynomial-Size Reduction): for `g ≥ 8` and every nonempty 3-CNF `Φ`, the connectified reduction `red Φ g = GPhi (connectify Φ) g` is connected and bipartite; for every bipartition it is twin-free, has maximum degree at most 4 and girth at least `g`, satisfies `r ≤ 3` iff `Φ` is satisfiable, has `r ≥ 3`, and has at most `32000 m (m + g)` vertices for `m` clauses (direct `GPhi Φ g` structure and correctness theorems for connected instances are proved separately in `Main.lean`).",
       "lean_theorem": "ReadabilityThreeBipartiteNpComplete.reduction",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "The graph is the output of connectify and the specified builder with ceiling padding. For nonempty input and g ≥ 8 the theorem proves connectedness, existence of a bipartition and the bound 32000 m(m + g) on its vertex count. For every bipartition it proves twin freedom, degree at most four, extended girth at least g, Sat iff ReadLe at three, and failure at two. By readLe_iff_readability_le the natural minimum is three on yes instances and at least four on no instances.",
       "lean_statement_sha256": "196ce935ff96c1b3e7c276faa645e5aec763e97b8dd2163fe6389cb60f555645",
-      "nonvacuous_witness": "ReadabilityThreeBipartiteNpComplete.Sanity.reduction_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ReadabilityThreeBipartiteNpComplete.Sanity.reduction_nonvacuous"
     },
     {
-      "claim_id": "C2",
+      "id": "C2",
       "is_main": true,
-      "informal_statement": "certificate: a length-3 labeling over at most 3|V| symbols",
+      "informal_statement": "Proposition 2 (Bounded-Alphabet Certificate): `r(G) ≤ 3` iff there is a labeling by strings of length 3 over the `3|V|` symbols `0, …, 3|V| - 1`.",
       "lean_theorem": "ReadabilityThreeBipartiteNpComplete.readLe_three_iff_certificate",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "The equivalence gives exactly three entries per vertex in Fin (3 * Fintype.card V). Mapping Fin.val preserves symbol equality. Any smaller alphabet embeds in that segment and unused symbols are immaterial. With no vertices the empty assignment suffices. Separately, certCheck_iff checks lengths at most three.",
       "lean_statement_sha256": "64247ef9130cbd20d47b391121474d903f08486fa6e609d0e304f606eb81f667",
-      "nonvacuous_witness": "ReadabilityThreeBipartiteNpComplete.Sanity.readLe_three_iff_certificate_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ReadabilityThreeBipartiteNpComplete.Sanity.readLe_three_iff_certificate_nonvacuous"
     },
     {
-      "claim_id": "C3",
+      "id": "C3",
       "is_main": true,
-      "informal_statement": "on every connected twin-free bipartite graph G with Delta(G) <= 4 and girth(G) >= g (any fixed g >= 8), returns either (a) a feasible overlap labeling of G of maximum length L with r(G) <= L <= rho r(G), or (b) a number A with r(G) <= A <= rho r(G).",
+      "informal_statement": "Proposition 4 (One-Sided Gap Separation). For any 3-CNF formula `Φ`, natural number `g ≥ 8` and bipartition `side` of `red Φ g`, let `r = readability (red Φ g) side`. For real numbers `ρ` and `A` with `ρ < 4/3` and `r ≤ A ≤ ρ r`, `Φ` is satisfiable iff `A < 4`.",
       "lean_theorem": "ReadabilityThreeBipartiteNpComplete.gap_one_sided",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "For every formula, including the empty list, and any bipartition at g ≥ 8, the natural minimum is cast to a real. The assumptions are ρ < 4/3 and r ≤ A ≤ ρr. The strict test A < 4 is equivalent to satisfiability without a positivity premise on ρ.",
       "lean_statement_sha256": "6544d78b7b8566e085d0f2e017025d5b9bc033bc7cf1de32bf50c1da3977f0cc",
-      "nonvacuous_witness": "ReadabilityThreeBipartiteNpComplete.Sanity.gap_one_sided_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ReadabilityThreeBipartiteNpComplete.Sanity.gap_one_sided_nonvacuous"
     },
     {
-      "claim_id": "C4",
+      "id": "C4",
       "is_main": true,
-      "informal_statement": "For an algorithm returning a two-sided estimate A with r(G)/rho <= A <= rho r(G), the same holds for every rho < sqrt(4/3).",
+      "informal_statement": "Proposition 5 (Two-Sided Gap Separation). For any 3-CNF formula `Φ`, natural number `g ≥ 8` and bipartition `side` of `red Φ g`, let `r = readability (red Φ g) side`. For real numbers `ρ` and `A` with `0 < ρ`, `ρ² < 4/3` and `r / ρ ≤ A ≤ ρ r`, `Φ` is satisfiable iff `A < 4 / ρ`.",
       "lean_theorem": "ReadabilityThreeBipartiteNpComplete.gap_two_sided",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "For all formulas and all bipartitions at g ≥ 8 the theorem requires 0 < ρ, ρ² < 4/3 and r/ρ ≤ A ≤ ρr over the reals, and proves the equivalence with A < 4/ρ. Both endpoints of the estimate interval are included.",
       "lean_statement_sha256": "bc6c18d5db0f9d1df07f75fd060f5b93f6c95a699891f9b30a0ad8cfda4eb952",
-      "nonvacuous_witness": "ReadabilityThreeBipartiteNpComplete.Sanity.gap_two_sided_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ReadabilityThreeBipartiteNpComplete.Sanity.gap_two_sided_nonvacuous"
     },
     {
-      "claim_id": "C5",
+      "id": "C5",
       "is_main": false,
-      "informal_statement": "**Lemma 1 (padding).** r(G) <= 3 iff G has an overlap labeling with every string of length exactly 3.",
+      "informal_statement": "Lemma 6 (Uniform Length-3 Padding): `r(G) ≤ 3` iff `G` has an overlap labeling with every string of length exactly 3.",
       "lean_theorem": "ReadabilityThreeBipartiteNpComplete.padding",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "For every finite graph with the specified bipartition the equivalence replaces the upper bound by equality to three at every vertex. Padding uses fresh symbols at opposite ends. All lists together use finitely many symbols and readLe_iff_readability_le identifies the original bound.",
       "lean_statement_sha256": "08770c775260976925a3a627c8ddd9b00cd2eb4d900bca103e2c04625774bc04",
-      "nonvacuous_witness": "ReadabilityThreeBipartiteNpComplete.Sanity.padding_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ReadabilityThreeBipartiteNpComplete.Sanity.padding_nonvacuous"
     },
     {
-      "claim_id": "C6",
+      "id": "C6",
       "is_main": false,
-      "informal_statement": "(=>) If G is twin-free and C4-free and r(G) <= 3, then E has a partition E1 u E2 u E3 with: (1) every component of (V, E1) is a star; (2) every component of (V, E2) is a star, and every leaf x of an E2-star with at least 2 edges has deg_E1(x) = 0; (3) E3 is a matching; (4) every (u, v) in E3 has min(deg_E2(u), deg_E2(v)) = 0.",
+      "informal_statement": "Theorem 7 (Necessity of the Star-and-Matching Partition): a twin-free `C₄`-free bipartite graph with `r(G) ≤ 3` has a partition with conditions (1)-(4).",
       "lean_theorem": "ReadabilityThreeBipartiteNpComplete.thm1_nec",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "The hypotheses include finiteness, a bipartition, same-part twin freedom, exclusion of a four-cycle as a subgraph and the length bound. IsGoodPartition assigns each edge one color and imposes both star conditions, the second-color leaf rule, the matching and its endpoint rule.",
       "lean_statement_sha256": "df7f82b737d2cf8d0a347d6bd8275d6a8db20b8ea32c314150944dbb97a51d5a",
-      "nonvacuous_witness": "ReadabilityThreeBipartiteNpComplete.Sanity.thm1_nec_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ReadabilityThreeBipartiteNpComplete.Sanity.thm1_nec_nonvacuous"
     },
     {
-      "claim_id": "C7",
+      "id": "C7",
       "is_main": false,
-      "informal_statement": "(<=) If girth(G) >= 8 and E has such a partition, then r(G) <= 3, by an explicit length-3 labeling.",
+      "informal_statement": "Theorem 8 (Sufficiency at Girth at Least Eight): a finite bipartite graph of girth at least 8 with a partition satisfying (1)-(4) has `r(G) ≤ 3`.",
       "lean_theorem": "ReadabilityThreeBipartiteNpComplete.thm1_suf",
-      "lean_statement_sha256": "4c9fb2c9f7aedfd38e99fa77578cd5ad3be5c9de26a96acff58fd8272bbbcb67",
-      "nonvacuous_witness": "ReadabilityThreeBipartiteNpComplete.Sanity.thm1_suf_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "justification": "The hypotheses require a finite bipartite graph, extended girth at least eight and a good partition, with no twin condition. The result type gives ReadLe at three. In Theorem1.lean, thm1_suf_aux explicitly maps [rho, tau, sig] and [sig, tau, rho] on the respective sides through an injective encoding. Each list has exactly three entries. The construction permits classical choices and gives no runtime guarantee.",
+      "lean_statement_sha256": "4c9fb2c9f7aedfd38e99fa77578cd5ad3be5c9de26a96acff58fd8272bbbcb67",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ReadabilityThreeBipartiteNpComplete.Sanity.thm1_suf_nonvacuous"
     },
     {
-      "claim_id": "C8",
-      "is_main": false,
-      "informal_statement": "**Theorem 2.** For every fixed integer g >= 8, READ<=3 restricted to connected, twin-free bipartite graphs G with girth(G) >= g and Delta(G) <= 4 is NP-complete.",
+      "id": "C8",
+      "is_main": true,
+      "informal_statement": "For every fixed integer $g \\ge 8$, the problem $\\mathrm{READ}{\\le}3$ restricted to connected, twin-free bipartite graphs $G$ with $\\mathrm{girth}(G) \\ge g$ and $\\Delta(G) \\le 4$ is $\\mathrm{NP}$-complete. Consequently, computing $r(G)$ is $\\mathrm{NP}$-hard. Furthermore, unless $\\mathrm{P} = \\mathrm{NP}$, for every fixed $g \\ge 8$ and every real $\\rho < 4/3$ there is no polynomial-time algorithm that, on every connected twin-free bipartite graph $G$ with $\\Delta(G) \\le 4$ and $\\mathrm{girth}(G) \\ge g$, returns either a feasible overlap labeling of maximum length $L$ with $r(G) \\le L \\le \\rho\\,r(G)$ or a real number $A$ with $r(G) \\le A \\le \\rho\\,r(G)$. For algorithms returning a two-sided estimate $A$ satisfying $r(G)/\\rho \\le A \\le \\rho\\,r(G)$, the same impossibility holds for every real $\\rho$ with $0 < \\rho < \\sqrt{4/3}$.",
+      "lean_theorem": null,
       "fidelity": "unformalized",
       "counts_as_lean": false,
-      "outside_lean_class": "external_literature_not_in_mathlib"
+      "justification": "The proved reduction bounds vertex count, the certificate characterizes feasibility, and the gaps compare real numbers. No compared theorem proves NP membership, NP-hardness, NP-completeness or any of the conditional algorithmic impossibilities.",
+      "outside_lean_class": "external_literature_not_in_mathlib",
+      "outside_lean_barrier": "The Cook–Levin–Karp NP-completeness theorem for 3-SAT and the needed P, NP and polynomial-time many-one reduction framework are absent from the cited Mathlib version. The package also lacks encoded polynomial-time bounds for redCode and certCheck and a formal composition with exact or approximate algorithms. A bound on graph order and arithmetic separation alone cannot supply these steps."
     },
     {
-      "claim_id": "C9",
+      "id": "C9",
       "is_main": false,
-      "informal_statement": "For every rooted tree $T$ and every root state $s$, we have $s \\in S(T)$ if and only if $T$ admits a good partition satisfying Conditions (1)–(4) whose root state at the root of $T$ is $s$.",
+      "informal_statement": "Proposition 9 (Exactness of the Root-State Automaton): for every rooted tree `T` and root state `s`, `s ∈ S(T)` iff `T` admits a good partition with root state `s`.",
       "lean_theorem": "ReadabilityThreeBipartiteNpComplete.automaton_exact",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "For every leaf, lift and merge expression and every triple, membership in the computed finset is equivalent to realization at index zero by a good coloring of the interpreted graph. This is the recursive universe of the paper. Any finite rooted shape is obtained by merging the lifts of its child subtrees. Validity is not an extra premise.",
       "lean_statement_sha256": "28b116cad8778208bd8bd5415bf7061e26b6f55bad1f16f6129c3eaf7c68a91a",
-      "nonvacuous_witness": "ReadabilityThreeBipartiteNpComplete.Sanity.automaton_exact_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ReadabilityThreeBipartiteNpComplete.Sanity.automaton_exact_nonvacuous"
     },
     {
-      "claim_id": "C10",
+      "id": "C10",
       "is_main": false,
-      "informal_statement": "The 21-vertex rooted tree $G_{53}$ has surviving root-state set $S(G_{53}) = \\{(0, 0, M_L),\\; (0, L_2, 0),\\; (L_2, 0, 0)\\}$.",
+      "informal_statement": "The 21-vertex rooted tree $G_{53}$ has surviving root-state set\n> $$\n> S(G_{53}) = \\{(0, 0, M_L),\\; (0, L_2, 0),\\; (L_2, 0, 0)\\}.\n> $$",
       "lean_theorem": "ReadabilityThreeBipartiteNpComplete.states_G53",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "The conjunction proves a vertex count of 21 for the lift of D and equality of the entire finset to the displayed three triples. This also excludes further states.",
       "lean_statement_sha256": "5171243b3dbb8f664a47c19a12c6bdd3bd2ae315428d8f7e7798ba7ab39d6ebb",
-      "nonvacuous_witness": null,
-      "fidelity": "exact",
-      "counts_as_lean": true
+      "witness_coverage": "inapplicable"
     },
     {
-      "claim_id": "C11",
+      "id": "C11",
       "is_main": false,
-      "informal_statement": "Let $G$ be a simple graph containing a privately attached copy $\\varphi$ of a rooted tree $T$, and let $c$ be a good partition of $G$. Then the restriction of $c$ to the edges of the attached copy has a root state at the root of $T$ belonging to $S(T)$.",
+      "informal_statement": "Lemma 11 (Root-State Heritability): in any good partition of a host graph containing a privately attached copy of a rooted tree `T`, the restriction to the copy has a root state in `S(T)`.",
       "lean_theorem": "ReadabilityThreeBipartiteNpComplete.rootState_attached",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "IsAttached enforces injection, induced adjacency and closure away from the root. For any good host coloring the witness belongs to T.states and is realized on T.graph by that same coloring composed with Sym2.map φ. The state counts internal edges at zero.",
       "lean_statement_sha256": "846090d2a46fdaf8b1e7fcde1a5a2a03548dda1293a18aab48708a2627c2aa93",
-      "nonvacuous_witness": "ReadabilityThreeBipartiteNpComplete.Sanity.rootState_attached_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ReadabilityThreeBipartiteNpComplete.Sanity.rootState_attached_nonvacuous"
     },
     {
-      "claim_id": "C12",
+      "id": "C12",
       "is_main": false,
-      "informal_statement": "Let $g$ be a $G_{53}$-node with outside neighbors $e_1 \\ne e_2$ in a graph $G$, and let $c$ be any good partition of $G$. Then exactly one of the following two cases holds: 1. *(Mode $1$)* The attached copy of $G_{53}$ has root state $(0, 0, M_L)$ at $g$, and both outside edges $(g, e_1)$ and $(g, e_2)$ lie in $E_1$. 2. *(Mode $0$)* The attached copy of $G_{53}$ has root state $(L_2, 0, 0)$ at $g$, and neither outside edge $(g, e_1)$ nor $(g, e_2)$ lies in $E_1$.",
+      "informal_statement": "Lemma 12 (Mode Dichotomy): in every good partition, every `G_53`-node is exclusively either in mode 1 (root state `(0, 0, M_L)` with both outside edges in `E_1`) or in mode 0 (root state `(L_2, 0, 0)` with neither outside edge in `E_1`).",
       "lean_theorem": "ReadabilityThreeBipartiteNpComplete.mode_dichotomy",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "The two alternatives form an exclusive disjunction. The pulled-back state is (0,0,ML) with both exits in the first color, or (L2,0,0) with each exit separately excluded from the first color. IsG53Node fixes exactly two distinct outside neighbors.",
       "lean_statement_sha256": "eac1470843f84b38949520c27c3e1c563302f7b079c76690137f8c00cc8b3009",
-      "nonvacuous_witness": "ReadabilityThreeBipartiteNpComplete.Sanity.mode_dichotomy_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ReadabilityThreeBipartiteNpComplete.Sanity.mode_dichotomy_nonvacuous"
     },
     {
-      "claim_id": "C13",
+      "id": "C13",
       "is_main": false,
-      "informal_statement": "Let $g_1 \\ne g_2$ be two $G_{53}$-nodes joined through a degree-$2$ vertex $f$ with $N_G(f) = \\{g_1, g_2\\}$. In every good partition of $G$, the nodes $g_1$ and $g_2$ have opposite modes.",
+      "informal_statement": "Lemma 13 (Wire Inverter and Variable Hub): two `G_53`-nodes joined through a degree-2 vertex take opposite modes in every good partition.",
       "lean_theorem": "ReadabilityThreeBipartiteNpComplete.inverter",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "The roots are distinct and form the entire neighborhood of f. Its incidence is external to each copy as stipulated for the links. This also follows from degree two since the internal neighbor has degree at least four. The iff between ModeOne and its negation at the other end gives opposite modes by the dichotomy.",
       "lean_statement_sha256": "e6268616ac6d636d2fe12f72b463aad5392a9e3f7dabfb23bc0db919f203e72a",
-      "nonvacuous_witness": "ReadabilityThreeBipartiteNpComplete.Sanity.inverter_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ReadabilityThreeBipartiteNpComplete.Sanity.inverter_nonvacuous"
     },
     {
-      "claim_id": "C14",
+      "id": "C14",
       "is_main": false,
-      "informal_statement": "In any good partition of a graph $G$ containing a fan-out junction, if $g_{\\mathrm{in}}$ is in mode $1$, then both $g_L$ and $g_R$ are also in mode $1$.",
+      "informal_statement": "Lemma 14 (Fan-Out Soundness at Mode One): in a fan-out junction under any good partition, if `g_in` is in mode 1 then both `g_L` and `g_R` are in mode 1.",
       "lean_theorem": "ReadabilityThreeBipartiteNpComplete.fanout_one",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "IsFanout fixes the input, the two branches and their exact junction neighborhoods. Under goodness and the two first-color exits of the input, the result is the conjunction of ModeOne at the left and right outputs. No extra disjointness assumption narrows the implication.",
       "lean_statement_sha256": "e5a82b56c93990e9415d18102a66de02b21950701178c291feda53d728ce4a92",
-      "nonvacuous_witness": "ReadabilityThreeBipartiteNpComplete.Sanity.fanout_one_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ReadabilityThreeBipartiteNpComplete.Sanity.fanout_one_nonvacuous"
     },
     {
-      "claim_id": "C15",
+      "id": "C15",
       "is_main": false,
-      "informal_statement": "In any good partition of a graph $G$ containing a fan-out junction, if $g_{\\mathrm{in}}$ is in mode $0$, then $g_L$ and $g_R$ cannot both be in mode $1$.",
+      "informal_statement": "Lemma 15 (Fan-Out Exactness at Mode Zero): in a fan-out junction under any good partition, if `g_in` is in mode 0 then `g_L` and `g_R` cannot both be in mode 1.",
       "lean_theorem": "ReadabilityThreeBipartiteNpComplete.fanout_zero",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "On the same junction, failure of ModeOne at the input excludes the conjunction of the two output ModeOne predicates. The dichotomy identifies this input with mode zero. The statement permits mixed outputs.",
       "lean_statement_sha256": "d1b9f6c44cf7b96770f827c1546c8451312140c94be8715f3bf8ab19d6bd393c",
-      "nonvacuous_witness": "ReadabilityThreeBipartiteNpComplete.Sanity.fanout_zero_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ReadabilityThreeBipartiteNpComplete.Sanity.fanout_zero_nonvacuous"
     },
     {
-      "claim_id": "C16",
+      "id": "C16",
       "is_main": false,
-      "informal_statement": "In any good partition of a graph $G$ containing a clause gadget, the three terminal $G_{53}$-nodes $g_1, g_2, g_3$ cannot all be in mode $1$.",
+      "informal_statement": "Lemma 16 (Clause Soundness): in a clause gadget under any good partition, the three terminal `G_53`-nodes cannot all be in mode 1.",
       "lean_theorem": "ReadabilityThreeBipartiteNpComplete.clause_sound",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "The hypotheses specify exactly three distinct ports at q, exactly q and the respective root at each port, and a private node with that outside link at each terminal. The result negates simultaneous mode one at all three terminals for every good coloring.",
       "lean_statement_sha256": "df0d406fa33077681c10287b2d8aba8a3bfc50ccda7168324baa9a872a735047",
-      "nonvacuous_witness": "ReadabilityThreeBipartiteNpComplete.Sanity.clause_sound_nonvacuous",
-      "fidelity": "exact",
-      "counts_as_lean": true
+      "witness_coverage": "required",
+      "nonvacuous_witness": "ReadabilityThreeBipartiteNpComplete.Sanity.clause_sound_nonvacuous"
     },
     {
-      "claim_id": "C17",
+      "id": "C17",
       "is_main": false,
-      "informal_statement": "The 20-vertex rooted tree $D = \\mathrm{merge}(P_2, P_3, L_C)$ satisfies $r(D) \\ge 3$ under every bipartition.",
+      "informal_statement": "Proposition 17 (Length-2 Lower Bound on the Subtree D): the 20-vertex rooted tree `D` satisfies `r(D) ≥ 3` under every bipartition.",
       "lean_theorem": "ReadabilityThreeBipartiteNpComplete.lower2_D",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "justification": "The specified merge tD has 20 vertices. For every bipartition the theorem rules out ReadLe at two. The finite minimum bridge readLe_iff_readability_le converts this exclusion to readability at least three.",
       "lean_statement_sha256": "a1c493c8f4d814155673022b4379c3aebd96a00b00a3dc1f21573fd7de9c2109",
-      "nonvacuous_witness": null,
-      "fidelity": "exact",
-      "counts_as_lean": true
+      "witness_coverage": "inapplicable"
     },
     {
-      "claim_id": "C18",
+      "id": "C18",
       "is_main": false,
-      "informal_statement": "The 61-vertex rooted tree $T_{61} = \\mathrm{merge}(G_{53}, G_{53}, G_{53})$ satisfies $r(T_{61}) \\ge 4$ under every bipartition.",
+      "informal_statement": "Proposition 18 (Readability-Four Witness T_61): the 61-vertex rooted tree `T_61` satisfies `r(T_61) ≥ 4` under every bipartition.",
       "lean_theorem": "ReadabilityThreeBipartiteNpComplete.t61_read_ge_four",
-      "lean_statement_sha256": "fb7934823960e0e0098ad90ba71a4e34186ee9934f294415174c351d9c39ac85",
-      "nonvacuous_witness": null,
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "justification": "T61 identifies the roots of three G53 copies. The theorem counts 61 vertices and excludes ReadLe at three on every bipartition. By readLe_iff_readability_le its natural readability is at least four.",
+      "lean_statement_sha256": "fb7934823960e0e0098ad90ba71a4e34186ee9934f294415174c351d9c39ac85",
+      "witness_coverage": "inapplicable"
     },
     {
-      "claim_id": "C19",
+      "id": "C19",
       "is_main": false,
-      "informal_statement": "The 32-vertex rooted tree $T_{32} = \\mathrm{merge}(P_2, L_B, L_B, L_B)$ satisfies $r(T_{32}) \\ge 4$ under every bipartition.",
+      "informal_statement": "Proposition 19 (Readability-Four Witness T_32): the 32-vertex rooted tree `T_32` satisfies `r(T_32) ≥ 4` under every bipartition.",
       "lean_theorem": "ReadabilityThreeBipartiteNpComplete.t32_read_ge_four",
-      "lean_statement_sha256": "44c43b722bd063b8aecfd4c941c481d1d3072620b75ceadb6ada14f5c3fe7f20",
-      "nonvacuous_witness": null,
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "justification": "T32 merges P2 with three lifts of B. The conjunction proves size 32 and excludes every labeling of maximum length at most three for each bipartition. The finite minimum bridge gives the claimed lower bound of four.",
+      "lean_statement_sha256": "44c43b722bd063b8aecfd4c941c481d1d3072620b75ceadb6ada14f5c3fe7f20",
+      "witness_coverage": "inapplicable"
     }
   ],
   "footgun_signoffs": [
     {
-      "kind": "division_operator",
-      "declaration": "ReadabilityThreeBipartiteNpComplete.gap_one_sided",
-      "justification": "Real division (4 : ℝ) / 3 has constant nonzero denominator 3; exact real arithmetic with no truncation and no possibility of division by zero.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "ReadabilityThreeBipartiteNpComplete.gap_two_sided",
-      "justification": "All divisions (4 / 3, readability / ρ, and 4 / ρ) are in ℝ; denominator 3 is a nonzero constant and ρ is explicitly guarded by h₀ : 0 < ρ, so ρ ≠ 0 and Lean's x / 0 = 0 junk value cannot occur.",
-      "blocking": false
-    },
-    {
-      "kind": "division_operator",
-      "declaration": "ReadabilityThreeBipartiteNpComplete.padK",
-      "justification": "Natural-number Euclidean division (g + 7) / 8 by positive constant 8 intentionally computes ⌈g / 8⌉ exactly for all g : ℕ (verified in Sanity.padK_samples), and reduction directly proves the resulting girth (g : ℕ∞) ≤ (red Φ g).egirth and size bound.",
-      "blocking": false
-    },
-    {
-      "kind": "junk_value_api",
       "declaration": "ReadabilityThreeBipartiteNpComplete.HasS1",
-      "justification": "Uses Set.encard : Set V → ℕ∞, which returns ⊤ (never junk 0) on infinite sets and exact cardinality on finite sets, so 2 ≤ s.encard is exact on all sets. Directly used via HasRootState in automaton_exact (C9), rootState_attached (C11), and mode_dichotomy (C12), all evaluated on finite rooted-tree graphs Fin (T.n + 1) / Fin 21 where Set.encard equals exact finite degree.",
-      "blocking": false
+      "kind": "junk_value_api",
+      "justification": "HasS1 compares extended cardinality with two at the sole neighbor in L2 and at the root in C. An infinite neighborhood counts as infinity and passes either lower bound."
     },
     {
-      "kind": "junk_value_api",
       "declaration": "ReadabilityThreeBipartiteNpComplete.HasS2",
-      "justification": "Uses Set.encard : Set V → ℕ∞, which has no infinite-set zero junk value (returns ⊤ on infinite sets), making 2 ≤ s.encard exact on all sets. Directly used via HasRootState in automaton_exact (C9), rootState_attached (C11), and mode_dichotomy (C12), all evaluated on finite rooted-tree graphs Fin (T.n + 1) / Fin 21 where Set.encard equals exact finite degree.",
-      "blocking": false
+      "kind": "junk_value_api",
+      "justification": "HasS2 tests for two or more neighbors in the second graph by encard, including infinite neighborhoods. The two single-edge load cases check emptiness in the first graph directly."
     },
     {
-      "kind": "junk_value_api",
       "declaration": "ReadabilityThreeBipartiteNpComplete.IsGoodPartition",
-      "justification": "Uses 2 ≤ ((colourClass G c 1).neighborSet y).encard in ℕ∞, which returns ⊤ (never junk 0) on infinite neighbor sets and equals exact finite degree on finite graphs (under [Finite V] in thm1_nec/thm1_suf, on finite Fin (T.n + 1) in automaton_exact, and on arbitrary {V : Type*} in C11–C16).",
-      "blocking": false
+      "kind": "junk_value_api",
+      "justification": "In the second star forest, two distinct neighbors at y trigger the leaf rule at x. Extended cardinality preserves that test for infinite sets as well, as in two_le_iff_big."
     },
     {
-      "kind": "junk_value_api",
       "declaration": "ReadabilityThreeBipartiteNpComplete.MaxDegreeLe",
-      "justification": "Uses (G.neighborSet v).encard ≤ (d : ℕ∞), which returns ⊤ (making ≤ d false, unlike Set.ncard) for infinite-degree vertices and equals exact vertex degree on finite Fin n in reduction.",
-      "blocking": false
-    },
-    {
       "kind": "junk_value_api",
-      "declaration": "ReadabilityThreeBipartiteNpComplete.build",
-      "justification": "Both occurrences of leaves[t]! (the formal specification:501, 505) execute inside for t in List.range leaves.length do, where t < leaves.length holds on every iteration, so getElem! is always in-bounds and never returns the default junk value 0.",
-      "blocking": false
+      "justification": "A natural upper bound on encard excludes infinite neighbor sets. For finite neighbors this compares their actual number to d."
     },
     {
-      "kind": "junk_value_api",
-      "declaration": "ReadabilityThreeBipartiteNpComplete.readability",
-      "justification": "Nat.sInf {k | ReadLe G side k} is invoked in the formal specification only on finite graphs red Φ g : SimpleGraph (Fin (redCode Φ g).1). Every finite graph with a side function admits a finite-length overlap labeling (proved in Padding.exists_readLe), so the set is always nonempty and sInf never returns the empty-set junk value 0.",
-      "blocking": false
-    },
-    {
-      "kind": "nat_truncating_sub",
       "declaration": "ReadabilityThreeBipartiteNpComplete.attach",
-      "justification": "Both base + e.1 - 1 and base + e.2 - 1 occur exclusively in the else branch of if e.i = 0 then h else ..., guaranteeing e.i ≥ 1 and base + e.i ≥ 1, so ℕ subtraction never truncates or underflows.",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "justification": "Zero is handled by the root branch. In the other branch i ≥ 1 implies base + i ≥ 1, so natural subtraction by one gives the intended consecutive index without truncation."
     },
     {
-      "kind": "nat_truncating_sub",
+      "declaration": "ReadabilityThreeBipartiteNpComplete.build",
+      "kind": "junk_value_api",
+      "justification": "Both forced leaf reads occur with t in List.range leaves.length. A missing optional port deliberately selects the pendant path. length_portsOf_le and length_leavesOf show there are enough leaves."
+    },
+    {
+      "declaration": "ReadabilityThreeBipartiteNpComplete.gap_one_sided",
+      "kind": "division_operator",
+      "justification": "The fraction 4/3 has nonzero real denominator three. No division by the unrestricted ratio occurs, including in the nonpositive case handled by gap_one_sided_of."
+    },
+    {
+      "declaration": "ReadabilityThreeBipartiteNpComplete.gap_two_sided",
+      "kind": "division_operator",
+      "justification": "The strict premise 0 < ρ excludes division by zero in r/ρ and 4/ρ. The square bound uses real division by three."
+    },
+    {
       "declaration": "ReadabilityThreeBipartiteNpComplete.overlapsB",
-      "justification": "x.length - (i + 1) runs inside (List.range (min x.length y.length)).any fun i => ..., guaranteeing i < min x.length y.length ≤ x.length and hence i + 1 ≤ x.length, so ℕ subtraction never underflows (also proved exact in Overlap.overlapsB_iff_aux and not referenced by any of the 18 the formal specification theorems).",
-      "blocking": false
+      "kind": "nat_truncating_sub",
+      "justification": "A tested index i is below both list lengths, so i + 1 fits and the natural drop count cannot underflow. Zero drop permits a full suffix. An empty range gives false."
+    },
+    {
+      "declaration": "ReadabilityThreeBipartiteNpComplete.padK",
+      "kind": "division_operator",
+      "justification": "For every natural g, floor((g + 7)/8) equals the ceiling of g/8. The divisor is the fixed natural eight, including at g = 0."
+    },
+    {
+      "declaration": "ReadabilityThreeBipartiteNpComplete.readability",
+      "kind": "junk_value_api",
+      "justification": "The empty natural infimum would give zero. On finite inputs exists_readLe supplies a feasible bound and readLe_iff_readability_le_aux uses Nat.sInf_mem to identify the minimum."
     }
-  ]
+  ],
+  "omitted_internal_footgun_signoffs": 5,
+  "domain_model_checks": [
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.Overlaps",
+      "discipline": "tcs",
+      "canonical_reference": "Chikhi, Jovicic, Kratsch, Medvedev, Milanic, Raskhodnikova, Varma, “Bipartite graphs of small readability”, TCS 806 (2020), arXiv:1805.04765. The paper’s graph and string definitions for Theorems 1 and 7 and Proposition 2. See the frozen specification (source-only), Overlaps.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A nonempty list must be a suffix of x and a prefix of y. Either match can cover the entire list."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.IsLabeling",
+      "discipline": "tcs",
+      "canonical_reference": "Chikhi, Jovicic, Kratsch, Medvedev, Milanic, Raskhodnikova, Varma, “Bipartite graphs of small readability”, TCS 806 (2020), arXiv:1805.04765. The paper’s graph and string definitions for Theorems 1 and 7 and Proposition 2. See the frozen specification (source-only), IsLabeling.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For each false-side u and true-side v, adjacency is equivalent to overlap from the list at u to the list at v. It imposes no injectivity or same-side test."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.ReadLe",
+      "discipline": "tcs",
+      "canonical_reference": "Chikhi, Jovicic, Kratsch, Medvedev, Milanic, Raskhodnikova, Varma, “Bipartite graphs of small readability”, TCS 806 (2020), arXiv:1805.04765. The paper’s graph and string definitions for Theorems 1 and 7 and Proposition 2. See the frozen specification (source-only), ReadLe.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "There must be a labeling by natural-number lists with length at most the natural bound k at each vertex. The bound may be zero."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.readability",
+      "discipline": "tcs",
+      "canonical_reference": "Chikhi, Jovicic, Kratsch, Medvedev, Milanic, Raskhodnikova, Varma, “Bipartite graphs of small readability”, TCS 806 (2020), arXiv:1805.04765. The paper’s graph and string definitions for Theorems 1 and 7 and Proposition 2. See the frozen specification (source-only), readability.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "This is the natural infimum of the bounds satisfying ReadLe for G and side. It gives zero for an empty set of bounds and assumes no finiteness."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.TwinFree",
+      "discipline": "tcs",
+      "canonical_reference": "Chikhi, Jovicic, Kratsch, Medvedev, Milanic, Raskhodnikova, Varma, “Bipartite graphs of small readability”, TCS 806 (2020), arXiv:1805.04765. The paper’s graph and string definitions for Theorems 1 and 7 and Proposition 2. See the frozen specification (source-only), TwinFree.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Two vertices with equal side values and equal open neighborhoods must coincide, including when the neighborhoods are empty."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.IsBip",
+      "discipline": "tcs",
+      "canonical_reference": "Diestel, Graph Theory, Springer, Chapter 1. The paper’s graph conventions and the hypotheses of Theorems 1 and 7. See the frozen specification (source-only), IsBip.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The inverse images of false and true under side give the two parts for the bipartite graph predicate. Neither part has to be inhabited."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.C4Free",
+      "discipline": "tcs",
+      "canonical_reference": "Diestel, Graph Theory, Springer, Chapter 1. The paper’s graph conventions and the hypotheses of Theorems 1 and 7. See the frozen specification (source-only), C4Free.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The cycle graph of order four is forbidden as a subgraph. A copy need not be induced."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.MaxDegreeLe",
+      "discipline": "tcs",
+      "canonical_reference": "Diestel, Graph Theory, Springer, Chapter 1. The paper’s graph conventions and the hypotheses of Theorems 1 and 7. See the frozen specification (source-only), MaxDegreeLe.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Every neighbor set has extended cardinality at most d. An infinite set has cardinality infinity and fails this finite upper bound."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.IsStarForest",
+      "discipline": "tcs",
+      "canonical_reference": "Diestel, Graph Theory, Springer, Chapter 1. The paper’s star conditions in Theorems 7 and 8. See the frozen specification (source-only), IsStarForest.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Each connected component admits a vertex incident to every edge of that component. The edge condition is vacuous for an isolated vertex."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.colourClass",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Good partitions, Conditions (1)–(4) of Theorems 7 and 8. See the frozen specification (source-only), colourClass.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "This simple graph retains exactly the edges of G whose unordered pair receives index i from c. Values on nonedges have no effect."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.IsGoodPartition",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Good partitions, Conditions (1)–(4) of Theorems 7 and 8. See the frozen specification (source-only), IsGoodPartition.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Colors zero and one give star forests. Along a color-one edge xy, if y has at least two color-one neighbors then x has no color-zero neighbor. Extended cardinality includes infinite neighborhoods here. Color two has at most one neighbor per vertex and each of its edges has an endpoint without color-one neighbors."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.Lit",
+      "discipline": "tcs",
+      "canonical_reference": "Sipser, Introduction to the Theory of Computation, 3rd edition, Cengage Learning, §7.4. The paper’s 3-CNF convention for Theorem 1, allowing repeated and complementary literals. See the frozen specification (source-only), Lit.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A literal is a pair consisting of a natural index and a Boolean sign."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.Clause",
+      "discipline": "tcs",
+      "canonical_reference": "Sipser, Introduction to the Theory of Computation, 3rd edition, Cengage Learning, §7.4. The paper’s 3-CNF convention for Theorem 1, allowing repeated and complementary literals. See the frozen specification (source-only), Clause.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "An ordered triple of literals has three slots with no distinctness constraint."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.CNF3",
+      "discipline": "tcs",
+      "canonical_reference": "Sipser, Introduction to the Theory of Computation, 3rd edition, Cengage Learning, §7.4. The paper’s 3-CNF convention for Theorem 1, allowing repeated and complementary literals. See the frozen specification (source-only), CNF3.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A formula is a list of clauses. The list may be empty or contain repetitions."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.Sat",
+      "discipline": "tcs",
+      "canonical_reference": "Sipser, Introduction to the Theory of Computation, 3rd edition, Cengage Learning, §7.4. The paper’s 3-CNF convention for Theorem 1, allowing repeated and complementary literals. See the frozen specification (source-only), Sat.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "One Boolean assignment on the natural indices must agree with the sign of some literal in each listed clause. The empty list satisfies the universal condition."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.Clause.lits",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 5, formula preparation and the construction in Theorem 1. See the frozen specification (source-only), Clause.lits.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Reading the first, second and third entries produces a list in slot order, preserving duplicates."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.vars",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 5, formula preparation and the construction in Theorem 1. See the frozen specification (source-only), vars.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The flattened clause entries contribute their variable indices, then list deduplication removes repetitions of indices."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.connectify",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 5, formula preparation and the construction in Theorem 1. See the frozen specification (source-only), connectify.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The original list is followed by one triple for each occurring variable, using both signs of that variable and the same positive literal indexed by one plus the maximum folded from zero."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.maxOcc",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 5, formula preparation and the construction in Theorem 1. See the frozen specification (source-only), maxOcc.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Counts each signed literal in the flattened list and takes the maximum with initial value zero. The empty list therefore returns zero."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.depth",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 5, formula preparation and the construction in Theorem 1. See the frozen specification (source-only), depth.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The depth is the maximum of one and the natural ceiling logarithm to base two of maxOcc. It returns one at occurrence count zero."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.padK",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 5, formula preparation and the construction in Theorem 1. See the frozen specification (source-only), padK.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Natural division of g + 7 by eight rounds g/8 up. This includes g = 0, which gives zero."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.Bld",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 5, graph construction and edge-list representation in Theorem 1. See the frozen specification (source-only), Bld.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A state computation carries a natural counter and a list of ordered pairs of natural numbers."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.fresh",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 5, graph construction and edge-list representation in Theorem 1. See the frozen specification (source-only), fresh.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The result is the incoming counter. The updated counter is its successor and the edge list stays unchanged."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.edge",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 5, graph construction and edge-list representation in Theorem 1. See the frozen specification (source-only), edge.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The action prepends the pair (a,b) without testing the endpoints and leaves the counter unchanged."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.attach",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 5, graph construction and edge-list representation in Theorem 1. See the frozen specification (source-only), attach.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The counter advances by T.n. In each copied edge, zero maps to h and any other index i maps to the old counter plus i minus one. The latter sum is at least one before natural subtraction."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.node",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 5, graph construction and edge-list representation in Theorem 1. See the frozen specification (source-only), node.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The action takes a fresh index, attaches G53 at that index and returns it."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.wire",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 5, graph construction and edge-list representation in Theorem 1. See the frozen specification (source-only), wire.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Starting from leaf, each of 2k iterations adds an intermediate vertex and a node linked in sequence. The last edge goes to port, directly from leaf when k is zero."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.fanout",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 5, graph construction and edge-list representation in Theorem 1. See the frozen specification (source-only), fanout.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "At depth zero the result is the singleton list of the supplied root. A successor step adds a junction and two branches through intermediate vertices to new nodes, then concatenates the left and right recursive leaf lists."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.build",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 5, graph construction and edge-list representation in Theorem 1. See the frozen specification (source-only), build.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Each clause gets a vertex and a port per literal. Each variable gets two nodes joined through a fresh vertex. For each sign the action grows a fan-out and scans its leaves, wiring each to the corresponding filtered port with padding k or adding a two-edge tail if that port is absent."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.gadgetCode",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 5, graph construction and edge-list representation in Theorem 1. See the frozen specification (source-only), gadgetCode.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Runs build on the given formula and padding from counter zero and an empty list, returning the final counter and edge list."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.edgeGraph",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 5, graph construction and edge-list representation in Theorem 1. See the frozen specification (source-only), edgeGraph.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "On Fin n, two different vertices are adjacent when their indices appear as a pair in either order. Loops, multiplicities and pairs outside the vertex range add no edges."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.redCode",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 5, graph construction and edge-list representation in Theorem 1. See the frozen specification (source-only), redCode.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Applies gadgetCode to the connectified formula with padding padK g. There is no nonemptiness or girth premise on the inputs."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.red",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 5, graph construction and edge-list representation in Theorem 1. See the frozen specification (source-only), red.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Interprets the count and edge list returned by redCode as a simple graph on the corresponding finite index type."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.RTree",
+      "discipline": "tcs",
+      "canonical_reference": "Diestel, Graph Theory, Springer, Chapter 1. Section 3, the paper’s recursive representation of rooted trees for Proposition 9. See the frozen specification (source-only), RTree.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The inductive expressions start with a leaf and close under unary lift and binary merge. There is no fixed bound on nesting."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.RTree.leaf",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, the leaf, lift and merge construction of Proposition 9. See the frozen specification (source-only), RTree.leaf.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The nullary constructor supplies the base rooted tree expression."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.RTree.lift",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, the leaf, lift and merge construction of Proposition 9. See the frozen specification (source-only), RTree.lift.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The unary constructor forms a lift expression from a single rooted tree argument."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.RTree.merge",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, the leaf, lift and merge construction of Proposition 9. See the frozen specification (source-only), RTree.merge.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The binary constructor records a left and a right rooted tree in a merge expression."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.RTree.rec",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, the leaf, lift and merge construction of Proposition 9. See the frozen specification (source-only), RTree.rec.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Structural elimination supplies a leaf case, a lift step with one recursive result and a merge step with two recursive results."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.RTree.n",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, the leaf, lift and merge construction of Proposition 9. See the frozen specification (source-only), RTree.n.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The count of nonroot vertices starts at zero, increases by one on a lift and adds across a merge."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.RTree.edges",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, the leaf, lift and merge construction of Proposition 9. See the frozen specification (source-only), RTree.edges.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A leaf has no edges. A lift prepends (0,1) and shifts both old endpoints up by one. A merge appends the right list after shifting its nonzero indices by the left nonroot count."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.RTree.graph",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, the leaf, lift and merge construction of Proposition 9. See the frozen specification (source-only), RTree.graph.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The edge list of T defines a simple graph on the indices from zero through T.n inclusive."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.S1",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, root coordinates in Proposition 9. See the frozen specification (source-only), S1.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The first coordinate type has the four constructors zero, L1, L2 and C."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.S1.zero",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, root coordinates in Proposition 9. See the frozen specification (source-only), S1.zero.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The zero constructor of S1 denotes absence of first-color incidence."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.S1.L1",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, root coordinates in Proposition 9. See the frozen specification (source-only), S1.L1.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The L1 symbol of S1 designates the single-edge case in the first color."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.S1.L2",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, root coordinates in Proposition 9. See the frozen specification (source-only), S1.L2.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The L2 symbol of S1 designates the leaf of a larger first-color star."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.S1.C",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, root coordinates in Proposition 9. See the frozen specification (source-only), S1.C.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The C constructor is the center symbol of the first coordinate."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.S1.rec",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, root coordinates in Proposition 9. See the frozen specification (source-only), S1.rec.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Elimination on S1 provides a branch for each of zero, L1, L2 and C."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.instDecidableEqS1",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, root coordinates in Proposition 9. See the frozen specification (source-only), instDecidableEqS1.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Equality of two first-coordinate symbols is decided by their S1 constructors."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.S2",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, root coordinates in Proposition 9. See the frozen specification (source-only), S2.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The second coordinate has five symbols, distinguishing L1F from L1L alongside zero, L2 and C."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.S2.zero",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, root coordinates in Proposition 9. See the frozen specification (source-only), S2.zero.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "This constructor is the no-incidence symbol for the second coordinate."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.S2.L1F",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, root coordinates in Proposition 9. See the frozen specification (source-only), S2.L1F.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "L1F is the free single-edge symbol in S2."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.S2.L1L",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, root coordinates in Proposition 9. See the frozen specification (source-only), S2.L1L.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "L1L is the loaded single-edge symbol in S2."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.S2.L2",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, root coordinates in Proposition 9. See the frozen specification (source-only), S2.L2.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "L2 is the second-coordinate symbol for a leaf of a larger star."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.S2.C",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, root coordinates in Proposition 9. See the frozen specification (source-only), S2.C.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "This is the center symbol in the second coordinate."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.S2.rec",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, root coordinates in Proposition 9. See the frozen specification (source-only), S2.rec.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The S2 eliminator has separate cases for zero, L1F, L1L, L2 and C."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.instDecidableEqS2",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, root coordinates in Proposition 9. See the frozen specification (source-only), instDecidableEqS2.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The derived equality test for S2 distinguishes all five constructors, including the two L1 variants."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.S3",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, root coordinates in Proposition 9. See the frozen specification (source-only), S3.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The third coordinate type comprises zero and the two symbols MF and ML."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.S3.zero",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, root coordinates in Proposition 9. See the frozen specification (source-only), S3.zero.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The third coordinate’s zero symbol denotes the unmatched case."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.S3.MF",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, root coordinates in Proposition 9. See the frozen specification (source-only), S3.MF.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "MF is the free-partner symbol of S3."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.S3.ML",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, root coordinates in Proposition 9. See the frozen specification (source-only), S3.ML.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "ML is the loaded-partner symbol of S3."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.S3.rec",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, root coordinates in Proposition 9. See the frozen specification (source-only), S3.rec.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The eliminator on S3 selects the case for zero, MF or ML."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.instDecidableEqS3",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, root coordinates in Proposition 9. See the frozen specification (source-only), instDecidableEqS3.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Equality on S3 is decidable by comparing the constructors zero, MF and ML."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.RootState",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, root coordinates in Proposition 9. See the frozen specification (source-only), RootState.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The product S1 × S2 × S3 contains all coordinate triples, without a validity test."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.RootState.Valid",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, root coordinates in Proposition 9. See the frozen specification (source-only), RootState.Valid.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A second coordinate L2 forces a zero first coordinate. A third coordinate ML forces a zero second coordinate."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.instDecidablePredRootStateValid",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, root coordinates in Proposition 9. See the frozen specification (source-only), instDecidablePredRootStateValid.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The instance decides the conjunction of the implications from L2 in the second position and ML in the third."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.HasS1",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, root coordinates in Proposition 9. See the frozen specification (source-only), HasS1.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The first graph’s root neighborhood is empty for zero, a singleton with a singleton back for L1, a singleton whose neighbor has at least two neighbors for L2, or of size at least two for C. Infinite sets count as infinity in these comparisons."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.HasS2",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, root coordinates in Proposition 9. See the frozen specification (source-only), HasS2.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "In the second graph, zero requires no root neighbor and C requires at least two. A unique neighbor with at least two neighbors gives L2. For a singleton back, L1F and L1L distinguish empty and nonempty first-graph neighborhoods at that neighbor. Extended cardinality counts infinite sets as infinity."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.HasS3",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, root coordinates in Proposition 9. See the frozen specification (source-only), HasS3.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Zero requires no third-graph neighbor. MF and ML require a unique third-graph neighbor with respectively empty or nonempty neighborhood in the second graph."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.HasRootState",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, root coordinates in Proposition 9. See the frozen specification (source-only), HasRootState.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "At the specified vertex, the three components must satisfy HasS1, HasS2 and HasS3 on the indicated color classes of G under c. No goodness premise is built in."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.liftStates",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, lift and merge transitions in Proposition 9. See the frozen specification (source-only), liftStates.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For a first-color lift neither of the first two coordinates may be L2. A second-color lift excludes L2 and L1L in the second coordinate and ML in the third. A third-color lift requires a zero third coordinate. Each permitted output records the old incidence and load in the selected coordinate and zeros elsewhere."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.merge1",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, lift and merge transitions in Proposition 9. See the frozen specification (source-only), merge1.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Zero passes through the other S1 input. Two nonzero inputs yield C exactly when both belong to {L1,C}, and otherwise fail."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.merge2",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, lift and merge transitions in Proposition 9. See the frozen specification (source-only), merge2.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A zero S2 input returns the other symbol. With two nonzero inputs, both must be in {L1F,C} and the result is C."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.merge3",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, lift and merge transitions in Proposition 9. See the frozen specification (source-only), merge3.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A zero S3 input permits the other symbol to survive. Two nonzero inputs give no result."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.mergeState",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, lift and merge transitions in Proposition 9. See the frozen specification (source-only), mergeState.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The three partial coordinate merges must all succeed and their combined output must satisfy RootState.Valid. The input triples have no validity premise."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.RTree.states",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, lift and merge transitions in Proposition 9. See the frozen specification (source-only), RTree.states.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The leaf contributes the all-zero triple. A lift unions the finite sets of lift outputs and a merge collects successful results over the Cartesian product of the two state sets."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.tP2",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, the rooted trees leading to Lemma 10 and Proposition 17. See the frozen specification (source-only), tP2.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A lift of the single-vertex expression forms P₂."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.tP3",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, the rooted trees leading to Lemma 10 and Proposition 17. See the frozen specification (source-only), tP3.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The lift of P₂ forms P₃."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.tA",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, the rooted trees leading to Lemma 10 and Proposition 17. See the frozen specification (source-only), tA.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The expression for A merges P₂ and P₃."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.tLA",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, the rooted trees leading to Lemma 10 and Proposition 17. See the frozen specification (source-only), tLA.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "L_A adds a root by lifting A."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.tB",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, the rooted trees leading to Lemma 10 and Proposition 17. See the frozen specification (source-only), tB.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "B merges P₂ with the merge of two copies of L_A."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.tLB",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, the rooted trees leading to Lemma 10 and Proposition 17. See the frozen specification (source-only), tLB.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "L_B is a single lift of B."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.tC",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, the rooted trees leading to Lemma 10 and Proposition 17. See the frozen specification (source-only), tC.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "C merges P₂ with the merge of L_A and L_B."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.tLC",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, the rooted trees leading to Lemma 10 and Proposition 17. See the frozen specification (source-only), tLC.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "L_C lifts the expression C once."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.tD",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, the rooted trees leading to Lemma 10 and Proposition 17. See the frozen specification (source-only), tD.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "D merges P₂ with the merge of P₃ and L_C."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.G53",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 3, the rooted trees leading to Lemma 10 and Proposition 17. See the frozen specification (source-only), G53.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The forcing tree is the lift of D."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.T61",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Propositions 18 and 19, the two explicit rooted witnesses. See the frozen specification (source-only), T61.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A copy of G₅₃ is merged with the merge of two more copies of G₅₃."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.T32",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Propositions 18 and 19, the two explicit rooted witnesses. See the frozen specification (source-only), T32.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The expression merges P₂ and three copies of L_B with right-associated binary merges."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.IsAttached",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Sections 3 and 4, private attachments and the gadgets of Lemmas 11–16. See the frozen specification (source-only), IsAttached.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The map from tree indices into G must be injective, preserve and reflect adjacency, and contain every neighbor of each nonroot image vertex in its range."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.IsAttached.mk",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Sections 3 and 4, private attachments and the gadgets of Lemmas 11–16. See the frozen specification (source-only), IsAttached.mk.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The constructor packages proofs of injectivity, the adjacency equivalence and closure at every nonzero index into an attachment."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.IsG53Node",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Sections 3 and 4, private attachments and the gadgets of Lemmas 11–16. See the frozen specification (source-only), IsG53Node.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "A private G₅₃ copy has exactly the two specified distinct vertices in the root neighborhood outside the image."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.ModeOne",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Sections 3 and 4, private attachments and the gadgets of Lemmas 11–16. See the frozen specification (source-only), ModeOne.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The two indicated pairs from g to e₁ and e₂ must both be adjacent in color zero. The predicate itself does not require a node or distinct endpoints."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.IsFanout",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Sections 3 and 4, private attachments and the gadgets of Lemmas 11–16. See the frozen specification (source-only), IsFanout.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Three node predicates specify the outside links. The junction has exactly the distinct input root and two branch vertices as neighbors. Each branch has exactly the junction and its corresponding output root as distinct neighbors. No additional pairwise disjointness test is imposed."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.GPhi",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. Section 5, graph construction for Theorem 1. See the frozen specification (source-only), GPhi.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "For any formula Φ and natural number g, gadgetCode takes Φ directly with padding padK g. Its vertex count and edge list determine the simple graph via edgeGraph."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.certCheck",
+      "discipline": "tcs",
+      "canonical_reference": "Defined by this work. The edge-list verifier accompanying Proposition 2 (Bounded-Alphabet Certificate). See the frozen specification (source-only), certCheck, and Main.lean, certCheck_iff.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Checks that every supplied label has length at most three and that for every u on the false side and v on the true side, adjacency in edgeGraph n E agrees with overlapsB on their labels in that order. It takes the side map as given and imposes no bound on symbol values."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.incidenceGraph",
+      "discipline": "tcs",
+      "canonical_reference": "Samer, Szeider, “Algorithms for propositional model counting”, Journal of Discrete Algorithms 8 (2010), 50–64. Section 5, formula preparation for Theorem 1. See the frozen specification (source-only), incidenceGraph.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "The two parts index clause positions and distinct variables occurring in Φ. A clause position is adjacent to a variable exactly when that variable occurs in the clause, regardless of sign or multiplicity."
+    },
+    {
+      "decl": "ReadabilityThreeBipartiteNpComplete.overlapsB",
+      "discipline": "tcs",
+      "canonical_reference": "Chikhi, Jovicic, Kratsch, Medvedev, Milanic, Raskhodnikova, Varma, “Bipartite graphs of small readability”, TCS 806 (2020), arXiv:1805.04765. The paper’s graph and string definitions for Proposition 2. See the frozen specification (source-only), overlapsB.",
+      "restrictions": [],
+      "stated_in": [
+        "definition"
+      ],
+      "fidelity": "exact",
+      "notes": "Tests whether a suffix of x equals a prefix of y of the same positive length. The search includes the full length of the shorter list and returns false if either list is empty."
+    }
+  ],
+  "shipped_source_files": 38,
+  "omitted_internal_source_files": 4
 }

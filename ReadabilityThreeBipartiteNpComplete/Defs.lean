@@ -18,9 +18,9 @@ public import Mathlib.Data.Set.Card
 
 set_option autoImplicit false
 
-/-! The definitions of `Spec.lean`, byte-identical and in the same order, with its theorems
-removed. The proof modules import this file; `Main.lean` restates each proved theorem of
-`Spec.lean` with exactly its statement. -/
+/-! The definitions of `Challenge.lean`, byte-identical and in the same order, with its theorems
+removed. The proof modules import this file. `Main.lean` and `SupportingClaims.lean` together
+restate and prove the 18 theorems of `Challenge.lean`. -/
 
 @[expose] public section
 

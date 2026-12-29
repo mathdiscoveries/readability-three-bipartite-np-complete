@@ -56,9 +56,9 @@ namespace ReadabilityThreeBipartiteNpComplete.Sanity
 
 open ReadabilityThreeBipartiteNpComplete SimpleGraph
 
-/-! ## Non-vacuity witnesses, one per statement of Spec
-Each `foo_nonvacuous` proves the hypotheses of `foo` jointly satisfiable (at universe `Type`),
-or `True` where `foo` has no hypotheses. -/
+/-! ## Hypothesis witnesses and binder inhabitation
+Each `foo_nonvacuous` supplies values for the binders of `foo` and satisfies its hypotheses
+jointly (at universe `Type`). Statements with no outer binders have no `True` stubs. -/
 
 /-- Non-vacuity of `padding`: `K₂`. -/
 theorem padding_nonvacuous :

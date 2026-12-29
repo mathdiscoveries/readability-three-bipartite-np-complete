@@ -27,13 +27,15 @@ A bipartite graph is a `SimpleGraph V` with parts given by `side : V → Bool` (
 labeling uses finitely many of its symbols. An overlap of `x` onto `y` is a nonempty suffix of
 `x` equal to a nonempty prefix of `y`; the whole string counts.
 
-Contents, in the order of the source: Lemma 1 (padding); Proposition 1 as a certificate of a
-length-3 labeling over at most `3|V|` symbols with a decidable checker; Theorem 1 both directions;
-the rooted-tree automaton of Section 3 with its 38 valid states, the elimination ladder and
-Lemma 2 (`S(G53)`); the gadget Lemmas 3, 4, 5 and 6 (soundness parts); the explicit graph `G(Φ)`
-with padding `k = ⌈g/8⌉`, its structure, size, connectedness, correctness and `r(G(Φ)) ≥ 3`; the
-connectifying step; and the arithmetic of Corollary 2 in both output conventions. Mathlib has no
-class NP, and polynomial running time on a Turing machine is omitted from this formalization;
+This file states the padding lemma, the bounded-alphabet certificate equivalence and both
+directions of Theorem 1. It defines the Boolean checker `certCheck`. For a nonempty 3-CNF
+formula `Φ` and a natural number `g ≥ 8`, `reduction` states the structural properties, size
+bound and correctness of `red Φ g`, including `r ≥ 3` for every bipartition. Corollary 2 covers
+both approximation conventions. Supporting statements C9–C19 cover automaton exactness,
+the surviving states of `G₅₃`, root states of attached trees, the mode dichotomy, inverter,
+fan-out and clause soundness, and readability lower bounds for `D`, `T₆₁` and `T₃₂`.
+
+Mathlib has no class NP, and polynomial running time on a Turing machine is omitted from this formalization;
 complexity-theoretic runtime bounds remain outside the formalized scope. -/
 
 @[expose] public section
@@ -130,7 +132,7 @@ theorem thm1_nec [Finite V] (G : SimpleGraph V) (side : V → Bool) (hb : IsBip 
     ∃ c, IsGoodPartition G c := by
   sorry
 
-/-- Theorem 1 (⇐): a bipartite graph of girth at least 8 with a partition satisfying (1)-(4)
+/-- Theorem 1 (⇐): a finite bipartite graph of girth at least 8 with a partition satisfying (1)-(4)
 has `r(G) ≤ 3`. -/
 theorem thm1_suf [Finite V] (G : SimpleGraph V) (side : V → Bool) (hb : IsBip G side)
     (h8 : (8 : ℕ∞) ≤ G.egirth) (h : ∃ c, IsGoodPartition G c) : ReadLe G side 3 := by
@@ -537,16 +539,22 @@ theorem reduction (Φ : CNF3) (hΦ : Φ ≠ []) (g : ℕ) (hg : 8 ≤ g) :
 
 /-! ## Corollary 2 -/
 
-/-- Corollary 2, one-sided convention: an output `A` with `r ≤ A ≤ ρ r` and `ρ < 4/3` decides
-satisfiability by `A < 4`. -/
+/-- Corollary 2, one-sided convention.
+For any 3-CNF formula `Φ`, natural number `g ≥ 8` and bipartition
+`side` of `red Φ g`, let `r = readability (red Φ g) side`.
+For real numbers `ρ` and `A` with `ρ < 4/3` and `r ≤ A ≤ ρ r`,
+`Φ` is satisfiable iff `A < 4`. -/
 theorem gap_one_sided (Φ : CNF3) (g : ℕ) (hg : 8 ≤ g) (side : Fin (redCode Φ g).1 → Bool)
     (hb : IsBip (red Φ g) side) (ρ A : ℝ) (hρ : ρ < 4 / 3)
     (h₁ : (readability (red Φ g) side : ℝ) ≤ A) (h₂ : A ≤ ρ * readability (red Φ g) side) :
     Sat Φ ↔ A < 4 := by
   sorry
 
-/-- Corollary 2, two-sided convention: an output `A` with `r / ρ ≤ A ≤ ρ r` and `ρ² < 4/3`
-decides satisfiability by `A < 4 / ρ`. -/
+/-- Corollary 2, two-sided convention.
+For any 3-CNF formula `Φ`, natural number `g ≥ 8` and bipartition
+`side` of `red Φ g`, let `r = readability (red Φ g) side`.
+For real numbers `ρ` and `A` with `0 < ρ`, `ρ² < 4/3` and `r / ρ ≤ A ≤ ρ r`,
+`Φ` is satisfiable iff `A < 4 / ρ`. -/
 theorem gap_two_sided (Φ : CNF3) (g : ℕ) (hg : 8 ≤ g) (side : Fin (redCode Φ g).1 → Bool)
     (hb : IsBip (red Φ g) side) (ρ A : ℝ) (h₀ : 0 < ρ) (hρ : ρ ^ 2 < 4 / 3)
     (h₁ : (readability (red Φ g) side : ℝ) / ρ ≤ A) (h₂ : A ≤ ρ * readability (red Φ g) side) :
