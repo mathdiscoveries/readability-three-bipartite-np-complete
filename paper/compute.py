@@ -18,9 +18,10 @@ of any manuscript or manifest file, deterministic integer/set verification of:
   4. End-to-end exact construction of red(Phi, g) = G(connectify(Phi), ceil(g/8))
      across SAT and UNSAT 3-CNF benchmarks at g in {8, 9, 16}, verifying
      connectedness, bipartiteness, twin-freeness, Delta <= 4, exact BFS girth,
-     the polynomial vertex bound 32000 * m * (m + g), explicit completeness
-     partitions + Conditions (1)-(4), explicit 3-layer length-3 overlap
-     labelings, and exhaustive all-pairs (V_s x V_p) string overlap checking.
+     the polynomial vertex bound 32000 * m * (m + g), and, for SAT runs only,
+     explicit completeness partitions + Conditions (1)-(4), explicit 3-layer
+     length-3 overlap labelings, and exhaustive all-pairs (V_s x V_p) string
+     overlap checking.
 """
 
 from __future__ import annotations
@@ -1098,76 +1099,28 @@ def build_gphi_and_partition(
     # Colour clause edges if we have a satisfying assignment:
     # A literal is TRUE -> mode 0 at terminal -> (terminal, port) in E2 or E3;
     # A literal is FALSE -> mode 1 at terminal -> (terminal, port) in E1.
-    # For each clause, pick one true literal r_star: give (q, f_{r*}) in E2,
-    # (h_{r*}, f_{r*}) in E3; for each other literal r != r*:
-    #   if TRUE (mode 0): (q, f_r) in E1, (h_r, f_r) in E3;
-    #   if FALSE (mode 1): (q, f_r) in E3? Wait: only ONE E3 at q!
-    # Use the completeness colouring of Theorem 1 (Table 2, clause paragraph of Section 5):
+    # Use the completeness colouring of Theorem 1 (Table 2 and the clause paragraph of Section 5):
     #   Port r has mode m_r in {0, 1} (m_r = 0 iff literal is TRUE, m_r = 1 iff FALSE).
-    #   Since at least one literal is TRUE, count of m_r = 0 is >= 1.
-    #   Choose one index r_star with m_{r_star} = 0:
-    #     (q, f_{r*}) = E3, (f_{r*}, h_{r*}) = E2? Check Cond (4): q has deg_E2(q) = 0?
-    #     Wait: if ALL non-r* edges at q are E1 or E2:
-    #     Check the Theorem 1 completeness proof (Section 5):
-    #     Let all true ports get (f_r, h_r) in E3 (except possibly one) and false ports get (f_r, h_r) in E1!
-    #     Specifically:
-    #       - For FALSE literal (mode 1): (f_r, h_r) MUST be E1 (since h_r is mode 1, E1-center!).
-    #         Then f_r cannot have another E1 edge -> (q, f_r) must be E2 or E3.
-    #       - For TRUE literal (mode 0): (f_r, h_r) is in {E2, E3}.
-    #         If (f_r, h_r) = E3, then deg_E2(f_r) = 0? No, if (q, f_r) = E2, Cond (4) needs deg_E2(h_r)=0,
-    #         wait h_r has its other wire edge! Let's check exact completeness colours (Table 2, clause paragraph of Section 5):
-    #       - Case 1 (at least one m_r = 0, say r0):
-    #         * If (h_r, f_r) for every FALSE port (mode 1, at most two of them!) is E1,
-    #           then give EVERY FALSE port's (q, f_r) colour E2 (wait: if two false ports, q is an E2-center,
-    #           then leaf rule forbids deg_E1(f_r) > 0, contradiction!).
-    #         * THEREFORE at q, AT MOST ONE false port can get (q, f_r) = E2 (and then q has deg_E2(q) = 1),
-    #           and AT MOST ONE false port can get (q, f_r) = E3 (with deg_E2(f_r) = 0 and deg_E2(q) <= 1...
-    #           wait if deg_E2(q) = 1 and deg_E2(f_r) = 0, Cond (4) IS satisfied!).
-    #         * And for EVERY TRUE port (mode 0): set (q, f_r) = E1 and (f_r, h_r) = E2 (or E3)!
-    #           Let's check ALL 4 conditions with that clean rule:
-    #             - False ports (0, 1, or 2 of them):
-    #               * first false port: (q, f) = E2, (f, h) = E1.
-    #                 (q has E2-deg 1, f has E2-deg 1 -> NOT an E2-star of >= 2 edges, so leaf rule does NOT fire!)
-    #               * second false port (if any): (q, f) = E3, (f, h) = E1.
-    #                 (deg_E2(f) = 0, so Cond (4) holds even with deg_E2(q) = 1!)
-    #             - True ports (1, 2, or 3 of them):
-    #               * (q, f) = E1, (f, h) = E3!
-    #                 (q has E1-deg in {1,2,3}, each f has E1-deg 1 and E2-deg 0;
-    #                  and h is in mode 0 with wire edge (u_{2k}, h) = E2 -> WAIT: if (u_{2k}, h) = E2
-    #                  then deg_E2(h) = 1, and deg_E2(f) = 0, so Cond (4) STILL HOLDS on (f, h) = E3!!
-    #                  AND h has E3-deg = 1, E2-deg = 1, E1-deg = 1 (from G53 L2) -> VALID!
-    #                  AND q has E1-star (deg 1..3), at most one E2 edge (deg 0 or 1), at most one E3 edge (deg 0 or 1)!)
-    #     HOLD ON! That rule works uniformly for ALL 7 non-(1,1,1) patterns!
-    #     Let's double check:
-    #       - At q: E1-edges go to true f_r (each has E1-deg 1 -> star at q!).
-    #         E2-edge (at most 1) goes to first false f_r (E2-deg 1 at both q and f_r -> K2 component!).
-    #         E3-edge (at most 1) goes to second false f_r (deg_E2(f_r) = 0 -> Cond (4) holds!).
-    #       - At every true f_r: (q, f_r) = E1, (f_r, h_r) = E3. deg_E2(f_r) = 0 -> Cond (4) holds on (f_r, h_r)!
-    #       - At every false f_r: (f_r, h_r) = E1, (q, f_r) in {E2, E3}. h_r is mode 1 (E1-center),
-    #         f_r has E1-deg 1, E2-deg <= 1 (and q has E2-deg <= 1 so no E2-star of size >= 2!).
-    #       - At every terminal h_r:
-    #         * If FALSE (mode 1): both wire edge (u_{2k}, h_r) and (h_r, f_r) are E1!
-    #         * If TRUE (mode 0): wire edge (u_{2k}, h_r) is E2 (wait: check u_{2k}!), and (h_r, f_r) is E3!
-    #     CHECK the wire alternating pattern (2k inverter blocks from leaf h_0 to terminal h_{2k}):
-    #       * If leaf h_0 is FALSE (mode 1): h_0, h_2, ..., h_{2k} are mode 1; h_1, h_3, ..., h_{2k-1} are mode 0.
-    #         In block (h_{even}=mode 1) - u - (h_{odd}=mode 0): (h_{even}, u) = E1, (u, h_{odd}) = E3!
-    #         In block (h_{odd}=mode 0) - u' - (h_{even}=mode 1): (h_{odd}, u') = E2, (u', h_{even}) = E1!
-    #         Check every vertex on wire:
-    #           - h_{even} (mode 1): both outside edges are E1 -> E1-center!
-    #           - u: (h_{even}, u)=E1, (u, h_{odd})=E3 -> deg_E2(u)=0, so Cond (4) holds even if deg_E2(h_{odd})=1!
-    #           - h_{odd} (mode 0): (u, h_{odd})=E3, (h_{odd}, u')=E2 -> deg_E2=1, deg_E3=1!
-    #           - u': (h_{odd}, u')=E2, (u', h_{even})=E1 -> K2 in E2 (deg_E2=1 at both h_{odd} and u'), so leaf rule does NOT fire!
-    #       * If leaf h_0 is TRUE (mode 0): h_0, h_2, ..., h_{2k} are mode 0; h_1, h_3, ..., h_{2k-1} are mode 1.
-    #         In block (h_{even}=mode 0) - u - (h_{odd}=mode 1): (h_{even}, u) = E2, (u, h_{odd}) = E1!
-    #         In block (h_{odd}=mode 1) - u' - (h_{even}=mode 0): (h_{odd}, u') = E1, (u', h_{even}) = E2?
-    #         Wait: at h_{even} (mode 0), we want ONE E2 and ONE E3 (so h_{even} is not an E2-center with E2-deg 2, or wait:
-    #         at h_{even}, if BOTH outside edges are E2, then u and u' have deg_E1 = 1 which VIOLATES the leaf rule!).
-    #         SO at h_{even} (mode 0) in a TRUE wire, we simply alternate:
-    #           - (h_{even}, u) = E2, (u, h_{odd}) = E1  (at u: E2 and E1, K2 in E2!)
-    #           - (h_{odd}, u') = E1, (u', h_{next}) = E3 (at u': E1 and E3, deg_E2(u') = 0!)
-    #         Then EVERY h_{2t} (t >= 1) gets incoming E3 (from u'_{2t}) and outgoing E2 (to u_{2t+1}),
-    #         and terminal h_{2k} gets incoming E3 (from u'_{2k}) and outgoing (h_{2k}, f_r) = E2 -> wait:
-    #         at f_r we want (q, f_r) = E1 and (h_{2k}, f_r) = E2! Check that!
+    #   Since at least one literal is TRUE, there are 0, 1, or 2 false ports and 1, 2, or 3 true ports:
+    #     - False ports (mode 1):
+    #       * first false port: (q, f) = E2, (f, h_{2k}) = E1
+    #         (q and f both have E2-deg 1 -> K2 in E2, so the leaf rule does not fire).
+    #       * second false port (if any): (q, f) = E3, (f, h_{2k}) = E1
+    #         (deg_E2(f) = 0, so Condition (4) holds even when deg_E2(q) = 1).
+    #     - True ports (mode 0):
+    #       * (q, f) = E1, (f, h_{2k}) = E2.
+    #         For a true terminal h_{2k} (mode 0), the incoming wire edge is E3 and the edge to the port is E2.
+    #   Wire alternating pattern (2k inverter blocks from leaf h_0 to terminal h_{2k};
+    #   for t = 0, ..., k - 1, write u_{2t+1} for the odd-block connector and u'_{2t+2} for the even-block connector):
+    #     - FALSE wire (leaf h_0 in mode 1): h_{2t} (0 <= t <= k) are mode 1, h_{2t+1} (0 <= t < k) are mode 0.
+    #       * (h_{2t}, u_{2t+1}) = E1, (u_{2t+1}, h_{2t+1}) = E3  (deg_E2(u_{2t+1}) = 0 -> Cond (4) holds).
+    #       * (h_{2t+1}, u'_{2t+2}) = E2, (u'_{2t+2}, h_{2t+2}) = E1  (K2 in E2).
+    #       Thus terminal h_{2k} (mode 1) has both wire edge (u'_{2k}, h_{2k}) and port edge (h_{2k}, f_r) in E1.
+    #     - TRUE wire (leaf h_0 in mode 0, incoming E3 from parent): h_{2t} (0 <= t <= k) are mode 0, h_{2t+1} (0 <= t < k) are mode 1.
+    #       * (h_{2t}, u_{2t+1}) = E2, (u_{2t+1}, h_{2t+1}) = E1  (K2 in E2).
+    #       * (h_{2t+1}, u'_{2t+2}) = E1, (u'_{2t+2}, h_{2t+2}) = E3  (deg_E2(u'_{2t+2}) = 0 -> Cond (4) holds).
+    #       Thus every h_{2t} (1 <= t <= k) receives incoming E3 from u'_{2t} and sends outgoing E2,
+    #       and terminal h_{2k} (mode 0) receives incoming E3 from u'_{2k} and sends outgoing (h_{2k}, f_r) = E2.
     #         At f_r: (q, f_r) = E1 (deg_E1(f_r) = 1), (h_{2k}, f_r) = E2 (deg_E2(f_r) = 1, deg_E2(h_{2k}) = 1)!
     #         Neither h_{2k} nor f_r has deg_E2 >= 2, so K2 in E2 -> leaf rule does NOT fire!
     #         AND at h_{2k} (mode 0): incoming E3 from u'_{2k} (deg_E2(u'_{2k}) = 0 -> Cond (4) holds!), outgoing E2 to f_r!
