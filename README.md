@@ -1,4 +1,4 @@
-# NP-completeness of recognizing bipartite graphs of overlap readability at most 3
+# NP-completeness of testing overlap readability at most 3
 
 Lean 4 + Mathlib formalization packaged for the Palomar Registry (**4 of 5 main results** / **18 of 19 recorded claims** proved in pure-kernel Lean 4; headline Theorem 3, the complexity-class and Turing-machine polynomial-runtime wrapper [claim C8], remains outside Lean).
 

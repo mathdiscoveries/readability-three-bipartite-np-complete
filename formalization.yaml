@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "NP-completeness of recognizing bipartite graphs of overlap readability at most 3"
+  name: "NP-completeness of testing overlap readability at most 3"
   description: "Let G = (V_s, V_p, E) be a finite simple bipartite graph; its overlap readability r(G) is the least maximum string length in an unrestricted-alphabet labeling where edges are nonempty suffix-prefix overlaps from V_s to V_p. For fixed g >= 8, the companion paper proves deciding r(G) <= 3 is NP-complete on connected, twin-free bipartite graphs of girth >= g and maximum degree <= 4, giving one-sided (4/3 - eps) and two-sided (sqrt(4/3) - eps) inapproximability unless P = NP. On twin-free bipartite graphs of girth >= 8, r(G) <= 3 holds iff E partitions into two star forests and a matching satisfying two local cross-colour compatibility rules (IsGoodPartition); a 38-state tree automaton isolates a 21-vertex forcing tree powering a polynomial-size 3-SAT reduction. This Lean 4 package proves 4 of 5 main results (18 of 19 recorded claims: reduction, vertex bound, certificate equivalence, and gap inequalities); Theorem 3 (claim C8, complexity-class and Turing-machine wrappers) remains outside Lean. Generated and checked by AI systems. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/readability-three-bipartite-np-complete"
   authors:
     - "Tyler B. Hughes"
@@ -15,7 +15,7 @@ classification:
   msc2020: ["05C62", "68Q17"]
 
 sources:
-  - title: "NP-completeness of recognizing bipartite graphs of overlap readability at most 3"
+  - title: "NP-completeness of testing overlap readability at most 3"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.24751116"
